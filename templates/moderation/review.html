@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}İlan incelemesi{% endblock %}
+{% block content %}
+<p><a href="/yonetim/">‹ Yönetime dön</a></p>
+<h1>{{ listing.title|default:"Başlıksız" }}</h1>
+<p><span class="tag">{{ listing.status_label }}</span> · {{ listing.get_kind_display }} · Sahip: {{ listing.owner.public_name }} (üyelik {{ listing.owner.created_at|month }})</p>
+{% if error %}<p class="notice notice-error" role="alert" tabindex="-1" data-error-summary>{{ error }}</p>{% endif %}
+{% for f in flags %}<p class="notice notice-warn"><strong>Uyarı:</strong> {{ flag_labels|get:f }}</p>{% endfor %}
+{% if problems %}<div class="notice notice-error"><p>İlan eksik:</p><ul>{% for k, v in problems.items %}<li>{{ v }}</li>{% endfor %}</ul></div>{% endif %}
+{% if hide_reason %}<p class="notice">Gizleme gerekçesi: {{ hide_reason.reason }}</p>{% endif %}
+<div class="two-col">
+<section aria-labelledby="alanlar"><h2 id="alanlar">Alanlar</h2>
+  <p class="price">{{ price.summary|default:"Fiyat yok" }}</p>
+  {% if sale_mode %}<p>{{ sale_mode }}</p>{% endif %}
+  <p>{% if listing.district_id %}{{ listing.district.name }}/{{ listing.district.province.name }}{% else %}Yer yok{% endif %}</p>
+  <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+  <h3>Açıklama</h3><p class="prose">{{ listing.description|linebreaksbr }}</p>
+</section>
+<section aria-labelledby="medya"><h2 id="medya">Medya</h2>
+  {% if media %}<ul class="review-media plain">{% for m in media %}<li>
+    {% if m.state == "ready" and m.kind == "image" %}<a href="{{ m.full_url }}"><img src="{{ m.card_url }}" alt="{{ m.alt }}, {{ forloop.counter }}. dosya" loading="lazy" width="480" height="360"></a>
+    {% elif m.state == "ready" %}<video controls muted playsinline preload="none" poster="{{ m.thumb_url }}" aria-label="İlan videosu"><source src="{{ m.full_url }}" type="video/mp4"></video>
+    {% else %}<p class="tag tag-warn">{{ m.get_kind_display }}: {{ m.get_state_display }}</p>{% endif %}</li>{% endfor %}</ul>
+  {% else %}<p class="muted">Medya yok.</p>{% endif %}
+</section>
+</div>
+<section class="panel" aria-labelledby="karar"><h2 id="karar">Karar</h2>
+{% if own %}<p class="notice">Bu ilan sana ait. Kendi ilanını inceleyemezsin.</p>
+{% else %}
+<form method="post">{% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}">
+  <div class="field"><label for="reason">Gerekçe</label><textarea id="reason" name="reason" rows="3" maxlength="500"></textarea><p class="help">Ret, gizleme ve fiyat uyarılı onayda zorunlu. Sahibine gösterilir.</p></div>
+  {% if listing.status == "pending" %}
+  <div class="field"><label for="field">Düzeltilecek alan (ret için)</label><select id="field" name="field"><option value="">Belirtme</option>{% for k, v in reject_fields %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select></div>
+  <button class="btn btn-primary" name="action" value="approve">Onayla</button> <button class="btn" name="action" value="reject">Gerekçeyle reddet</button> <button class="btn btn-danger" name="action" value="hide">Gizle</button>
+  {% elif listing.status == "active" %}<button class="btn btn-danger" name="action" value="hide">Gizle</button>
+  {% elif listing.status == "hidden" %}<button class="btn btn-primary" name="action" value="review">Geri incelemeye al</button>
+  {% else %}<p class="muted">Bu durumda yapılacak işlem yok.</p>{% endif %}
+</form>
+{% endif %}
+</section>
+{% endblock %}

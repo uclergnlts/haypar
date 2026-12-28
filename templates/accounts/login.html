@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Giriş yap{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Giriş yap</h1>
+  {% if next %}<p class="notice">Devam etmek için giriş yap. Girişten sonra kaldığın sayfaya dönersin.</p>{% endif %}
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>
+    {% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% field form.email %}{% field form.password %}
+    <button class="btn btn-primary btn-block">Giriş yap</button>
+  </form>
+  <p><a href="/sifremi-unuttum/">Parolamı unuttum</a></p>
+  <p>Hesabın yok mu? <a href="/kayit/{% if next %}?next={{ next|urlencode }}{% endif %}">Üye ol</a></p>
+</section>
+{% endblock %}

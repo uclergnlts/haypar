@@ -1,0 +1,7 @@
+Merhaba {{ user.display_name }},
+
+{{ BRAND }} hesabını kullanmaya başlamak için e-posta adresini doğrula:
+
+{{ link }}
+
+Bağlantı 24 saat geçerlidir ve yalnız bir kez kullanılabilir. Bu hesabı sen açmadıysan bu e-postayı dikkate alma.

@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Parolamı unuttum{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Parolamı unuttum</h1>
+  <p>E-posta adresini yaz. Hesabın varsa 30 dakika geçerli bir yenileme bağlantısı göndeririz.</p>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>{% csrf_token %}{% field form.email %}<button class="btn btn-primary btn-block">Bağlantı gönder</button></form>
+</section>
+{% endblock %}

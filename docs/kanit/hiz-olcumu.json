@@ -1,0 +1,19 @@
+{
+  "active_listings": 10027,
+  "requests": 100,
+  "p50_ms": 34.3,
+  "p95_ms": 72.4,
+  "max_ms": 95.5,
+  "sql_queries_per_page": {
+    "/ilanlar/?species=sheep&province=06&max_price=2500000": 4,
+    "/ilanlar/?q=merinos&sort=price_asc": 4,
+    "/ilanlar/?species=cattle&purpose=milk&min_qty=2&page=3": 4,
+    "/ilanlar/": 4
+  },
+  "environment": {
+    "python": "3.12.3",
+    "postgres": "16.16 (Ubuntu 16.16-0ubuntu0.24.04.1)",
+    "machine": "x86_64",
+    "cpus": 4
+  }
+}

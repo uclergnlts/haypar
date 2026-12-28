@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}{{ owner.public_name }}{% endblock %}
+{% block content %}
+<h1>{{ owner.public_name }}</h1>
+{% if owner.farm_name %}<p class="muted">Çiftlik adı üyenin kendi beyanıdır.</p>{% endif %}
+{% if owner.bio %}<p class="prose">{{ owner.bio }}</p>{% endif %}
+<p class="muted">Üyelik: {{ owner.created_at|month }}</p>
+<h2>Yayındaki ilanları</h2>
+{% if items %}<div class="grid grid-4">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>{% else %}<p class="state">Şu anda yayında ilanı yok.</p>{% endif %}
+{% endblock %}

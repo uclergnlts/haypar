@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}İlan yayında değil{% endblock %}
+{% block content %}
+<section class="state">
+  <h1>Bu ilan artık yayında değil</h1>
+  <p>Durum: <strong>{{ listing.status_label }}</strong></p>
+  <p><a class="btn btn-primary" href="{% if listing.kind == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}?species={{ listing.species.slug }}">Benzer ilanlara bak</a></p>
+</section>
+{% if similar %}<section aria-labelledby="benzer"><h2 id="benzer">Benzer ilanlar</h2><div class="grid grid-4">{% for item in similar %}{% include "components/card.html" %}{% endfor %}</div></section>{% endif %}
+{% endblock %}

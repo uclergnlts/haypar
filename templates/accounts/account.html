@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Hesabım{% endblock %}
+{% block content %}
+<h1>Hesabım</h1>
+{% if not user.verified_at %}
+<section class="notice notice-warn" {% if needs_verification %}role="alert"{% endif %}>
+  <h2>E-posta adresin doğrulanmadı</h2>
+  <p>İlan vermek, mesaj göndermek ve favori eklemek için önce <strong>{{ user.email }}</strong> adresine gelen bağlantıyla doğrulama yap.</p>
+  <form method="post" action="/hesabim/dogrulama-gonder/">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="btn btn-primary">Doğrulama e-postasını yeniden gönder</button></form>
+</section>
+{% endif %}
+<nav class="subnav" aria-label="Hesap bölümleri">
+  <a href="/hesabim/ilanlar/">İlanlarım</a><a href="/favoriler/">Favorilerim</a><a href="/mesajlar/">Mesajlarım</a><a href="/bildirimler/">Bildirimlerim</a>{% if user.is_staff_role %}<a href="/yonetim/">Yönetim</a>{% endif %}
+</nav>
+<div class="two-col">
+<section>
+  <h2>Profil</h2>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% field form.display_name %}{% field form.farm_name %}{% field form.bio %}
+    <h3>Bildirim tercihi</h3>
+    {% field form.match_opt_in %}{% field form.notify_email %}
+    <button class="btn btn-primary">Kaydet</button>
+  </form>
+  <p class="muted">Üyelik: {{ user.created_at|month }} · E-posta: {{ user.email }}{% if user.verified_at %} (doğrulandı){% endif %}</p>
+  {% if user.verified_at %}<p><a href="/uretici/{{ user.pk }}/">Herkese açık profilimi gör</a></p>{% endif %}
+</section>
+<section>
+  <h2>Engellediklerim</h2>
+  {% if blocks %}<ul class="plain">{% for b in blocks %}<li class="row">{{ b.blocked.public_name }}
+    <form method="post" action="/engelle/{{ b.blocked_id }}/" class="inline">{% csrf_token %}<input type="hidden" name="enabled" value="false"><input type="hidden" name="next" value="/hesabim/"><button class="btn btn-small">Engeli kaldır</button></form></li>{% endfor %}</ul>
+  {% else %}<p class="muted">Engellediğin kimse yok. Bir konuşmadan kullanıcıyı engelleyebilirsin.</p>{% endif %}
+  <h2>Verilerim</h2>
+  <p>Hesabına ait verilerin bir kopyasını parolanı doğrulayarak indirebilirsin.</p>
+  <p><a class="btn" href="/hesabim/veri/">Verilerimi iste</a></p>
+  <h2>Hesabı kapat</h2>
+  <p>Hesabını kapatırsan oturumların sonlanır, ilanların yayından kalkar ve mesajlaşma durur.</p>
+  <p><a class="btn btn-danger" href="/hesabim/kapat/">Hesabımı kapat</a></p>
+  <form method="post" action="/cikis/">{% csrf_token %}<button class="btn">Çıkış yap</button></form>
+</section>
+</div>
+{% endblock %}

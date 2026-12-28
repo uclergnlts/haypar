@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{% if status == 404 %}Sayfa bulunamadı{% elif status == 403 %}Yetkin yok{% elif status == 429 %}Çok fazla deneme{% else %}Bir sorun oluştu{% endif %}{% endblock %}
+{% block content %}
+<section class="narrow state">
+  {% if status == 404 %}
+    <h1>Sayfa bulunamadı</h1>
+    <p>Aradığın ilan silinmiş, yayından kalkmış ya da adres hatalı olabilir.</p>
+  {% elif status == 403 %}
+    <h1>Bu sayfaya erişimin yok</h1>
+    <p>{% if csrf %}Güvenlik doğrulaması başarısız oldu. Sayfayı yenileyip tekrar dene.{% else %}{{ error.message|default:"Bu işlem için yetkin yok." }}{% endif %}</p>
+  {% elif status == 409 %}
+    <h1>İşlem tamamlanamadı</h1>
+    <p>{{ error.message }}</p>
+  {% elif status == 410 %}
+    <h1>Bağlantı artık geçerli değil</h1>
+    <p>{{ error.message }}</p>
+  {% elif status == 429 %}
+    <h1>Çok fazla deneme</h1>
+    <p>{{ error.message }}{% if retry_after %} Yaklaşık {{ retry_after }} saniye sonra tekrar deneyebilirsin.{% endif %}</p>
+  {% elif status == 503 %}
+    <h1>Şu anda yanıt veremiyoruz</h1>
+    <p>{{ error.message|default:"Hizmet geçici olarak kullanılamıyor." }}</p>
+  {% elif status == 500 %}
+    <h1>Bir sorun oluştu</h1>
+    <p>Hata bizde. İşlemin kaydedilmemiş olabilir. Biraz sonra tekrar dene.</p>
+  {% else %}
+    <h1>İstek anlaşılamadı</h1>
+    <p>{{ error.message|default:"Gönderilen bilgi eksik ya da hatalı." }}</p>
+  {% endif %}
+  <p class="actions"><a class="btn btn-primary" href="{{ request.get_full_path }}">Yeniden dene</a> <a class="btn" href="/">Ana sayfaya dön</a></p>
+</section>
+{% endblock %}

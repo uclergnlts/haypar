@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Karşılaştır{% endblock %}
+{% block content %}
+<h1>Karşılaştır</h1>
+{% if not items %}
+<div class="state"><p>Karşılaştırma listen boş. İlan kartındaki “Karşılaştır” düğmesiyle en çok üç aynı tür ilanı ekleyebilirsin.</p><p><a class="btn btn-primary" href="/ilanlar/">İlanlara git</a></p></div>
+{% else %}
+<div class="compare-scroll">
+<table class="compare">
+  <caption class="sr">Seçilen ilanların karşılaştırması</caption>
+  <thead><tr><th scope="col">Özellik</th>{% for i in items %}<th scope="col">
+    <a href="{{ i.get_absolute_url }}">{{ i.title }}</a>{% if not i.is_public %}<br><span class="tag tag-warn">Artık yayında değil</span>{% endif %}
+    <form method="post" action="/islem/kiyasla/">{% csrf_token %}<input type="hidden" name="listing_id" value="{{ i.pk }}"><input type="hidden" name="enabled" value="false"><button class="btn btn-small" aria-label="Karşılaştırmadan çıkar: {{ i.title }}">Çıkar</button></form>
+  </th>{% endfor %}</tr></thead>
+  <tbody>{% for label, values in rows %}<tr><th scope="row">{{ label }}</th>{% for v in values %}<td data-title="{{ forloop.counter }}. ilan">{{ v }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+</table>
+</div>
+<p class="muted">İstenen fiyatlar, satış sonucu değildir.</p>
+{% endif %}
+{% endblock %}

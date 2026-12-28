@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}E-postanı kontrol et{% endblock %}
+{% block content %}
+<section class="narrow state">
+  <h1>E-postanı kontrol et</h1>
+  {% if mail_error %}<p class="notice notice-error" role="alert">{{ mail_error }}</p><p><a class="btn" href="/sifremi-unuttum/">Tekrar dene</a></p>
+  {% else %}<p>Bu adresle bir hesap varsa parola yenileme bağlantısı gönderildi. Bağlantı 30 dakika geçerlidir.</p>{% endif %}
+  <p><a href="/giris/">Giriş sayfasına dön</a></p>
+</section>
+{% endblock %}

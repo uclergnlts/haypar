@@ -1,0 +1,5 @@
+-c base.txt
+ruff
+pip-audit
+playwright
+axe-playwright-python

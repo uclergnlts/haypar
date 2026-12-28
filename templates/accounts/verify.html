@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}E-posta doğrulama{% endblock %}
+{% block content %}
+<section class="narrow state">
+  <h1>E-posta adresini doğrula</h1>
+  <p>Doğrulamayı tamamlamak için düğmeye bas.</p>
+  <form method="post">{% csrf_token %}<input type="hidden" name="next" value="{{ next }}"><button class="btn btn-primary">E-postamı doğrula</button></form>
+</section>
+{% endblock %}

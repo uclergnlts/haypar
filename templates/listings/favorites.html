@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Favorilerim{% endblock %}
+{% block content %}
+<h1>Favorilerim</h1>
+{% if items %}
+<div class="grid grid-4">{% for item in items %}
+  <div class="fav-wrap">{% if not item.is_public %}<p class="tag tag-warn">Artık yayında değil</p>{% endif %}{% include "components/card.html" %}
+  {% if not item.is_public %}<form method="post" action="/islem/{{ item.pk }}/favori/">{% csrf_token %}<input type="hidden" name="enabled" value="false"><input type="hidden" name="next" value="/favoriler/"><button class="btn btn-small">Favorilerden çıkar</button></form>{% endif %}</div>
+{% endfor %}</div>
+{% else %}<div class="state"><p>Henüz favorin yok. İlan kartındaki kalp düğmesiyle ekleyebilirsin.</p><p><a class="btn btn-primary" href="/ilanlar/">İlanlara git</a></p></div>{% endif %}
+{% endblock %}

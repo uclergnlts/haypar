@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block description %}{{ listing.description|truncatechars:150 }}{% endblock %}
+{% block og %}{% if listing.is_public %}<meta property="og:title" content="{{ listing.title }}"><meta property="og:type" content="website"><meta property="og:url" content="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}">{% if listing.cover %}<meta property="og:image" content="{{ PUBLIC_ORIGIN }}{{ listing.cover.card_url }}">{% endif %}{% endif %}{% endblock %}
+{% block body_class %}has-actionbar{% endblock %}
+{% block content %}
+<nav class="detail-top" aria-label="İlan işlemleri">
+  <a href="{% if listing.kind == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}" data-back>‹ Listeye dön</a>
+  <span class="spacer"></span>
+  <button type="button" class="btn btn-small" data-share="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}" data-share-title="{{ listing.title }}">Paylaş</button>
+  {% if not is_owner and listing.is_public %}<a class="btn btn-small" href="/bildir/?listing_id={{ listing.pk }}&amp;next={{ listing.get_absolute_url|urlencode }}">Şikâyet et</a>{% endif %}
+</nav>
+<p class="share-status" role="status" aria-live="polite" data-share-status></p>
+{% if not listing.is_public %}<p class="notice notice-warn">Bu ilan şu anda herkese açık değil. Durum: <strong>{{ listing.status_label }}</strong>.</p>{% endif %}
+<div class="detail">
+  <div class="detail-main">
+    {% if listing.kind == "sale" %}
+    <section class="gallery" aria-label="Fotoğraflar">
+      {% if images %}
+      <a class="gallery-main" href="{{ images.0.full_url }}" data-gallery-main><img src="{{ images.0.full_url }}" alt="{{ images.0.alt }}, 1. fotoğraf" width="1600" height="1200"></a>
+      {% if images|length > 1 %}<ul class="thumbs">{% for m in images %}<li><a href="{{ m.full_url }}" data-gallery-thumb {% if forloop.first %}aria-current="true"{% endif %}><img src="{{ m.thumb_url }}" alt="{{ m.alt }}, {{ forloop.counter }}. fotoğraf" loading="lazy" width="120" height="90"></a></li>{% endfor %}</ul>{% endif %}
+      {% else %}<p class="card-noimg">Fotoğraf yok</p>{% endif %}
+      {% if video %}<h2 class="sr">Video</h2><video class="video" controls muted playsinline preload="none" poster="{{ video.thumb_url }}" aria-label="İlan videosu, sessiz"><source src="{{ video.full_url }}" type="video/mp4">Tarayıcın videoyu oynatamıyor.</video>{% endif %}
+    </section>
+    {% endif %}
+    <section aria-labelledby="ozellikler"><h2 id="ozellikler">Özellikler</h2>
+      <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
+      {% if listing.kind == "want" %}<div><dt>Arama alanı</dt><dd>{% if listing.radius_km %}{{ listing.district.name }} merkezine yaklaşık {{ listing.radius_km }} km{% else %}Yalnız {{ listing.district.name }}{% endif %}</dd></div>{% endif %}</dl>
+    </section>
+    <section aria-labelledby="aciklama"><h2 id="aciklama">Açıklama</h2><p class="prose">{{ listing.description|linebreaksbr }}</p>
+      <p class="muted">İlan bilgilerini {% if listing.kind == "sale" %}satıcı{% else %}alıcı{% endif %} beyan eder. {{ BRAND }} sağlık, kimlik ya da belge doğrulaması yapmaz.</p></section>
+    {% if listing.kind == "sale" %}
+    <section aria-labelledby="kiyas" class="panel"><h2 id="kiyas">Fiyat kıyası</h2>
+      {% if listing.compare.enough %}
+      <p>Benzer ilanlarda ortanca: <strong>{{ listing.compare.text }}</strong>. Bu ilan: <strong>{{ listing.price.unit }}</strong> ({{ listing.compare.position|lower }}).</p>
+      <p class="muted">{{ listing.compare.n }} ilan, {{ listing.compare.date|day }} itibarıyla. Aynı il, tür, amaç, ırk ve satış biçimi, son 30 gün. İstenen fiyatlar, satış sonucu değildir.</p>
+      {% else %}<p>Yeterli veri yok.</p><p class="muted">Kıyas için aynı il, tür, amaç, ırk ve satış biçiminde en az 5 başka ilan gerekir{% if listing.compare %} (şu an {{ listing.compare.n }}){% endif %}. İstenen fiyatlar, satış sonucu değildir.</p>{% endif %}
+    </section>
+    {% endif %}
+    {% if matches or is_owner and listing.kind == "want" %}
+    <section aria-labelledby="eslesme"><h2 id="eslesme">Talebine uyan ilanlar</h2>
+      {% if matches %}<div class="grid grid-3">{% for item in matches %}{% include "components/card.html" with compare_ids=None %}{% endfor %}</div>
+      {% else %}<p class="muted">Şu anda talebine uyan yayında ilan yok. Uygun ilan çıkınca bildirim alırsın.</p>{% endif %}
+    </section>
+    {% endif %}
+  </div>
+  <aside class="detail-side">
+    <div class="panel">
+      {% if listing.kind == "want" %}<p class="tag">Alım talebi</p>{% endif %}
+      <p class="price">{{ listing.price.unit }}</p>
+      {% if listing.price.total %}<p class="card-total">{{ listing.price.total }}</p>{% endif %}
+      {% if sale_mode %}<p><strong>{{ sale_mode }}</strong></p>{% endif %}
+      <p>{{ listing.qty }} {{ listing.unit_label }}</p>
+      <h1 class="detail-title">{{ listing.title }}</h1>
+      <p>{{ listing.district.name }}/{{ listing.district.province.name }}</p>
+      <p class="muted">Yayın: {{ listing.published_at|day|default:"henüz yayınlanmadı" }}</p>
+      <p>{% if listing.kind == "sale" %}Satıcı{% else %}Alıcı{% endif %}: <a href="/uretici/{{ listing.owner_id }}/">{{ listing.owner.public_name }}</a><br><span class="muted">Üyelik: {{ listing.owner.created_at|month }}</span></p>
+      {% if is_owner %}
+        <p><a class="btn btn-primary btn-block" href="/hesabim/ilanlar/?sekme={% if listing.is_public %}yayinda{% else %}bekleyen{% endif %}">İlanı yönet</a></p>
+      {% elif listing.is_public %}
+        {% if listing.kind == "sale" %}
+        <form method="post" action="/islem/kiyasla/">{% csrf_token %}<input type="hidden" name="listing_id" value="{{ listing.pk }}"><input type="hidden" name="next" value="{{ listing.get_absolute_url }}">
+          {% if listing.pk|stringformat:"s" in compare_ids %}<input type="hidden" name="enabled" value="false"><button class="btn btn-block">Karşılaştırmadan çıkar</button>{% else %}<input type="hidden" name="enabled" value="true"><button class="btn btn-block">Karşılaştırmaya ekle</button>{% endif %}</form>
+        {% if user.is_authenticated %}
+        <form method="post" action="/islem/{{ listing.pk }}/favori/">{% csrf_token %}<input type="hidden" name="next" value="{{ listing.get_absolute_url }}"><input type="hidden" name="enabled" value="{% if listing.is_favorite %}false{% else %}true{% endif %}">
+          <button class="btn btn-block" aria-pressed="{% if listing.is_favorite %}true{% else %}false{% endif %}">{% if listing.is_favorite %}♥ Favorilerden çıkar{% else %}♡ Favorilere ekle{% endif %}</button></form>
+        {% else %}<p><a class="btn btn-block" href="/giris/?next={{ listing.get_absolute_url|urlencode }}">♡ Favorilere ekle</a></p>{% endif %}
+        {% endif %}
+      {% endif %}
+    </div>
+    {% if not is_owner and listing.is_public %}
+    <section class="panel" id="mesaj" aria-labelledby="mesaj-baslik">
+      <h2 id="mesaj-baslik">{% if listing.kind == "sale" %}Mesaj gönder{% else %}Teklif gönder{% endif %}</h2>
+      <p class="notice notice-warn">Hayvanı yerinde görmeden kapora göndermeyin. İlan bilgilerini satıcı beyan eder.</p>
+      {% if not user.is_authenticated %}
+        <p><a class="btn btn-primary btn-block" href="/giris/?next={{ listing.get_absolute_url|urlencode }}%23mesaj">Mesaj için giriş yap</a></p>
+        <p class="muted">Girişten sonra bu ilana dönersin. Mesajın kendiliğinden gönderilmez.</p>
+      {% elif not user.is_verified_member %}
+        <p>Mesaj göndermek için önce e-posta adresini doğrula.</p><p><a class="btn btn-primary" href="/hesabim/?dogrulama=1">Hesabıma git</a></p>
+      {% elif blocked %}
+        <p>Bu kullanıcıyla iletişim kapalı.</p>
+      {% elif thread %}
+        <p>Bu ilan için bir konuşman var.</p><p><a class="btn btn-primary btn-block" href="/mesajlar/{{ thread.pk }}/">Konuşmaya git</a></p>
+      {% elif listing.kind == "want" and not offers %}
+        <p>Teklif için bu talebe uyan, yayında bir ilanın olmalı.</p><p><a class="btn btn-primary btn-block" href="/ilan-ver/?tur=sale">İlan taslağı oluştur</a></p>
+      {% else %}
+        <form method="post" action="/islem/{{ listing.pk }}/mesaj/">
+          {% csrf_token %}<input type="hidden" name="client_uuid" value="{{ client_uuid }}">
+          {% if listing.kind == "want" %}
+          <div class="field"><label for="offer">Teklif edeceğin ilan</label><select id="offer" name="offer_listing_id" required>{% for o in offers %}<option value="{{ o.pk }}">{{ o.title }}</option>{% endfor %}</select></div>
+          {% endif %}
+          <div class="field"><label for="body">Mesajın</label><textarea id="body" name="body" rows="4" maxlength="1500" required></textarea><p class="help">Göndermeden önce metni düzenleyebilirsin. En çok 1500 karakter.</p></div>
+          <button class="btn btn-primary btn-block">{% if listing.kind == "sale" %}Mesajı gönder{% else %}Teklifi gönder{% endif %}</button>
+        </form>
+      {% endif %}
+    </section>
+    {% endif %}
+  </aside>
+</div>
+{% if similar %}
+<section aria-labelledby="benzer"><h2 id="benzer">{% if listing.kind == "sale" %}Yakındaki benzer ilanlar{% else %}Benzer alım talepleri{% endif %}</h2>
+  <div class="grid grid-4">{% for item in similar %}{% include "components/card.html" %}{% endfor %}</div></section>
+{% endif %}
+{% endblock %}
+{% block bottomnav %}
+{% if not is_owner and listing.is_public %}
+<div class="action-bar"><a class="btn btn-primary btn-block" href="{% if thread %}/mesajlar/{{ thread.pk }}/{% else %}#mesaj{% endif %}">{% if thread %}Konuşmaya git{% elif listing.kind == "sale" %}Mesaj gönder{% else %}Teklif gönder{% endif %}</a></div>
+{% else %}{{ block.super }}{% endif %}
+{% endblock %}

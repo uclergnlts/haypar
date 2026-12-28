@@ -1,0 +1,7 @@
+Merhaba {{ user.display_name }},
+
+{{ BRAND }} parolanı yenilemek için aşağıdaki bağlantıyı kullan:
+
+{{ link }}
+
+Bağlantı 30 dakika geçerlidir ve yalnız bir kez kullanılabilir. Bu isteği sen yapmadıysan parolan değişmez, bu e-postayı dikkate alma.

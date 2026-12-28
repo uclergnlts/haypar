@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Yakınındaki hayvanları bul{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Yakınındaki hayvanları bul</h1>
+  <div class="tabs" role="group" aria-label="Arama türü">
+    <a href="/" {% if tab == "sale" %}aria-current="true"{% endif %}>Satılık</a>
+    <a href="/?sekme=talep" {% if tab == "want" %}aria-current="true"{% endif %}>Alım talepleri</a>
+  </div>
+  <form class="hero-form" method="get" action="{% if tab == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}" role="search">
+    <div class="field"><label for="q">Irk veya ilan ara</label><input id="q" name="q" type="search" maxlength="80" autocomplete="off"></div>
+    <div class="field"><label for="province">İl</label>
+      <select id="province" name="province"><option value="">Tüm iller</option>{% for p in provinces %}<option value="{{ p.code }}">{{ p.name }}</option>{% endfor %}</select></div>
+    <button class="btn btn-primary">Ara</button>
+  </form>
+</section>
+<nav class="species-row" aria-label="Türler">
+  {% for s in species %}<a class="chip" href="{% if tab == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}?species={{ s.slug }}">{{ s.title }}</a>{% endfor %}
+</nav>
+<section aria-labelledby="yeni">
+  <h2 id="yeni">En yeni ilanlar</h2>
+  {% if latest %}
+  <div class="grid grid-4">{% for item in latest %}{% include "components/card.html" %}{% endfor %}</div>
+  <p class="actions"><a class="btn" href="/ilanlar/">Tüm ilanları gör</a></p>
+  {% else %}
+  <div class="state"><p>Bu bölgede henüz ilan yok.</p><p><a class="btn btn-primary" href="/ilan-ver/?tur=want">Alım talebi oluştur</a></p></div>
+  {% endif %}
+</section>
+{% endblock %}

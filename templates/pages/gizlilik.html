@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="narrow prose">
+  <h1>Gizlilik ve kişisel veriler</h1>
+  {% if APP_ENV != "production" %}<p class="notice notice-warn">Deneme ortamı. Bu metin ürünün nasıl çalıştığını anlatır, hukuki uygunluk belgesi değildir. Canlıya çıkmadan önce veri sorumlusu bilgileri, saklama süreleri ve metinler işletme sorumlusunca onaylanmalıdır.</p>{% endif %}
+  <h2>Hangi verileri tutuyoruz?</h2>
+  <ul>
+    <li>Hesap: e-posta adresi, görünen ad, isteğe bağlı çiftlik adı ve tanıtım, parola özeti.</li>
+    <li>İlanlar: yazdığın bilgiler, ilçe düzeyinde konum, yüklediğin fotoğraf ve video. Fotoğraflar yeniden kodlanır, konum ve cihaz bilgisi (EXIF) silinir.</li>
+    <li>Mesajlar: site içi konuşmaların. Yalnız konuşmanın iki tarafı görür. Bir mesajı şikâyet edersen moderatör yalnız o mesajı görür.</li>
+    <li>İşlem kayıtları: ilan durumu değişiklikleri ve moderasyon kararları.</li>
+  </ul>
+  <h2>Neleri tutmuyoruz?</h2>
+  <p>Konum izni istemeyiz. Ödeme bilgisi almayız. E-posta adresin diğer üyelere gösterilmez. Ölçüm kayıtlarında mesaj içeriği ya da iletişim bilgisi yer almaz.</p>
+  <h2>Haklarını nasıl kullanırsın?</h2>
+  <ul>
+    <li><a href="/hesabim/veri/">Verilerimi iste</a>: parolanı doğrulayarak verilerinin bir kopyasını indirirsin.</li>
+    <li><a href="/hesabim/kapat/">Hesabı kapat</a>: oturumların sonlanır, ilanların yayından kalkar, iletişim durur. Saklama süresi dolunca kayıtların anonimleştirilir. Açık bir itiraz varsa ilgili kayıt sonuçlanana kadar korunur.</li>
+  </ul>
+  <h2>İletişim</h2>
+  <p>Kişisel verilerinle ilgili başvurular için <a href="/iletisim/">iletişim sayfasına</a> bak.</p>
+</article>
+{% endblock %}

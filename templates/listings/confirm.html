@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ label }}{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{{ label }}</h1>
+  <p>“<strong>{{ listing.title|default:"Başlıksız taslak" }}</strong>” {{ question }}</p>
+  <form method="post" action="/islem/{{ listing.pk }}/durum/">
+    {% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}"><input type="hidden" name="action" value="{{ action }}">
+    <button class="btn {% if action == 'delete' %}btn-danger{% else %}btn-primary{% endif %}">Evet, {{ label|lower }}</button>
+    <a class="btn" href="/hesabim/ilanlar/">Vazgeç</a>
+  </form>
+</section>
+{% endblock %}

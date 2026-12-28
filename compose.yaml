@@ -1,0 +1,100 @@
+# Yerel ve tek sunuculu kurulum: web, db, worker, caddy, mailpit.
+name: mera
+
+x-app: &app
+  build:
+    context: .
+    target: base
+  image: mera-app:1.0.0
+  env_file: .env
+  environment: &app-env
+    DATABASE_URL: postgresql://mera:${POSTGRES_PASSWORD:?make setup calistir}@db:5432/mera
+    MEDIA_ROOT: /data/media
+    STATIC_ROOT: /data/static
+    BACKUP_DIR: /data/backups
+    SMTP_HOST: ${SMTP_HOST:-mailpit}
+    SMTP_PORT: ${SMTP_PORT:-1025}
+    TRUSTED_PROXIES: ${TRUSTED_PROXIES:-172.16.0.0/12}
+  volumes:
+    - media:/data/media
+    - backups:/data/backups
+  depends_on:
+    db:
+      condition: service_healthy
+  restart: unless-stopped
+
+services:
+  db:
+    image: postgres:16-bookworm
+    environment:
+      POSTGRES_USER: mera
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?make setup calistir}
+      POSTGRES_DB: mera
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mera -d mera"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  web:
+    <<: *app
+    command: ["web"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=3).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  worker:
+    <<: *app
+    command: ["worker"]
+    depends_on:
+      web:
+        condition: service_healthy
+
+  caddy:
+    image: caddy:2-alpine
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    ports:
+      - "${HTTP_PORT:-8000}:80"
+    volumes:
+      - ./ops/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:${MAILPIT_PORT:-8025}:8025"
+    restart: unless-stopped
+
+  # make test, make e2e ve make check bu servisi kullanır
+  tests:
+    build:
+      context: .
+      target: dev
+    image: mera-dev:1.0.0
+    profiles: ["test"]
+    env_file: .env
+    environment:
+      <<: *app-env
+      MEDIA_ROOT: /tmp/media
+      STATIC_ROOT: /tmp/static
+    volumes:
+      - ./var:/app/var
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  media:
+  backups:
+  caddy_data:

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}İkinci adım doğrulaması{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>İkinci adım doğrulaması</h1>
+  {% if setup %}
+  <p>Yönetim ekranı için ikinci adım zorunludur. Bir doğrulama uygulamasına (TOTP) aşağıdaki anahtarı ekle, sonra uygulamanın gösterdiği 6 haneli kodu yaz.</p>
+  <p>Anahtar: <code class="secret">{{ secret }}</code></p>
+  <p class="muted break">Uygulama bağlantısı: {{ otpauth }}</p>
+  {% else %}<p>Doğrulama uygulamandaki 6 haneli kodu yaz.</p>{% endif %}
+  <form method="post" novalidate>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    <div class="field{% if error %} has-error{% endif %}"><label for="token">Doğrulama kodu</label><input id="token" name="token" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required {% if error %}aria-invalid="true" aria-describedby="token-error"{% endif %}>
+    {% if error %}<p class="field-error" id="token-error" role="alert"><span aria-hidden="true">! </span>{{ error }}</p>{% endif %}</div>
+    <button class="btn btn-primary">Doğrula</button>
+  </form>
+</section>
+{% endblock %}

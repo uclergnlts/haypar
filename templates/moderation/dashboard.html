@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}Yönetim{% endblock %}
+{% block content %}
+<h1>Yönetim</h1>
+<nav class="tabs tabs-scroll" aria-label="Yönetim bölümleri">{% for key, label in tabs %}<a href="/yonetim/?sekme={{ key }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+{% if tab == "bekleyen" or tab == "fiyat" or tab == "gizli" %}
+  {% if items %}
+  <table class="table"><caption class="sr">İlanlar, en eski önce</caption>
+    <thead><tr><th scope="col">İlan</th><th scope="col">Sahip</th><th scope="col">Uyarılar</th><th scope="col">Tarih</th><th scope="col">İşlem</th></tr></thead>
+    <tbody>{% for l in items %}<tr>
+      <td>{{ l.title }}<br><span class="muted">{{ l.get_kind_display }} · {{ l.species.title }} · {{ l.qty }} {{ l.unit_label }} · {{ l.price_summary }}</span></td>
+      <td>{{ l.owner.public_name }}</td>
+      <td>{% for f in l.review_flags %}<span class="tag tag-warn">{{ flag_labels|get:f }}</span> {% empty %}<span class="muted">Yok</span>{% endfor %}</td>
+      <td>{{ l.updated_at|daytime }}</td>
+      <td><a class="btn btn-small" href="/yonetim/ilan/{{ l.pk }}/">İncele</a></td></tr>{% endfor %}</tbody></table>
+  {% else %}<p class="state">Bu listede kayıt yok.</p>{% endif %}
+{% elif tab == "sikayet" %}
+  {% for r in reports %}
+  <article class="panel">
+    <h2>{{ r.get_reason_display }}</h2>
+    <p class="muted">Bildiren: {{ r.reporter.public_name }} · {{ r.created_at|daytime }}</p>
+    {% if r.note %}<p>Not: {{ r.note }}</p>{% endif %}
+    {% if r.listing_id %}<p>İlan: <a href="/yonetim/ilan/{{ r.listing_id }}/">{{ r.listing.title }}</a> ({{ r.listing.status_label }}) · Sahip: {{ r.listing.owner.public_name }}</p>
+    {% else %}<p>Bildirilen mesaj ({{ r.message.author.public_name }}):</p><blockquote>{{ r.message.body|linebreaksbr }}</blockquote><p class="muted">Yalnız bildirilen mesaj gösterilir, konuşmanın geri kalanı açılmaz.</p>{% endif %}
+    <form method="post" action="/yonetim/sikayet/{{ r.pk }}/">{% csrf_token %}
+      <div class="field"><label for="r-{{ r.pk }}">Karar gerekçesi</label><textarea id="r-{{ r.pk }}" name="reason" rows="2" maxlength="500" required></textarea></div>
+      {% if r.listing_id %}<div class="field check"><label><input type="checkbox" name="hide_listing" value="true"> <span>İlanı yayından kaldır</span></label></div>{% endif %}
+      <button class="btn btn-primary" name="decision" value="resolved">İşlem yap</button> <button class="btn" name="decision" value="dismissed">Şikâyeti reddet</button>
+    </form>
+  </article>
+  {% empty %}<p class="state">Açık şikâyet yok.</p>{% endfor %}
+{% elif tab == "itiraz" %}
+  {% for a in appeals %}
+  <article class="panel">
+    <h2>{{ a.listing.title }}</h2>
+    <p class="muted">İtiraz eden: {{ a.user.public_name }} · {{ a.created_at|daytime }}</p>
+    <blockquote>{{ a.note|linebreaksbr }}</blockquote>
+    <p><a href="/yonetim/ilan/{{ a.listing_id }}/">İlanı ve gizleme gerekçesini gör</a></p>
+    {% if a.original_actor_id == user.pk %}<p class="notice">Bu kararı sen verdin. İtirazı farklı bir yetkili incelemeli.</p>
+    {% else %}
+    <form method="post" action="/yonetim/itiraz/{{ a.pk }}/">{% csrf_token %}
+      <div class="field"><label for="a-{{ a.pk }}">Karar gerekçesi</label><textarea id="a-{{ a.pk }}" name="reason" rows="2" maxlength="500" required></textarea></div>
+      <button class="btn btn-primary" name="decision" value="overturned">Kararı geri al, yeniden incelemeye aç</button> <button class="btn" name="decision" value="upheld">Kararı koru</button>
+    </form>{% endif %}
+  </article>
+  {% empty %}<p class="state">Açık itiraz yok.</p>{% endfor %}
+{% elif tab == "gecmis" %}
+  <table class="table"><caption class="sr">Son işlemler</caption>
+    <thead><tr><th scope="col">Zaman</th><th scope="col">Kim</th><th scope="col">İşlem</th><th scope="col">Hedef</th><th scope="col">Durum</th><th scope="col">Gerekçe</th></tr></thead>
+    <tbody>{% for h in history %}<tr><td>{{ h.created_at|daytime }}</td><td>{{ h.actor_name }}</td><td>{{ h.action }}</td><td>{{ h.target_type }} <span class="muted break">{{ h.target_id }}</span></td><td>{{ h.old_state|default:"–" }} → {{ h.new_state|default:"–" }}</td><td>{{ h.reason|default:"–" }}</td></tr>{% endfor %}</tbody></table>
+{% elif tab == "uyeler" %}
+  <form method="get" action="/yonetim/" class="row-form" role="search"><input type="hidden" name="sekme" value="uyeler"><div class="field"><label for="uq">E-posta ya da ad ara</label><input id="uq" name="q" value="{{ q }}"></div><button class="btn">Ara</button></form>
+  <table class="table"><caption class="sr">Üyeler</caption>
+    <thead><tr><th scope="col">Üye</th><th scope="col">Rol</th><th scope="col">Durum</th><th scope="col">İşlem</th></tr></thead>
+    <tbody>{% for u in users %}<tr><td>{{ u.display_name }}<br><span class="muted">{{ u.email }}</span></td><td>{{ u.get_role_display }}</td><td>{{ u.get_status_display }}</td>
+      <td>{% if u.pk != user.pk and u.status != "closed" %}<form method="post" action="/yonetim/uye/{{ u.pk }}/" class="row-form">{% csrf_token %}
+        <label class="sr" for="u-{{ u.pk }}">Gerekçe</label><input id="u-{{ u.pk }}" name="reason" placeholder="Gerekçe" maxlength="500" required>
+        {% if u.status == "active" %}<button class="btn btn-small btn-danger" name="action" value="suspend">Askıya al</button>{% else %}<button class="btn btn-small" name="action" value="restore">Geri aç</button>{% endif %}</form>{% else %}–{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% elif tab == "olcum" %}
+  <p class="muted">Demo ve test kayıtları hariçtir. Hedefler varsayımdır, sonuç değildir. Ölçüm zamanı: {{ metrics.at|daytime }}</p>
+  <dl class="specs">
+    <div><dt>Gerçek aktif ilan</dt><dd>{{ metrics.active_listings }} <span class="muted">(30 günlük hedef {{ metrics.targets.active_listings }})</span></dd></div>
+    <div><dt>Farklı satıcı</dt><dd>{{ metrics.sellers }} <span class="muted">(hedef {{ metrics.targets.sellers }})</span></dd></div>
+    <div><dt>7 günde mesaj alan ilan oranı</dt><dd>{% if metrics.contact_rate is None %}Henüz tam 7 gün gözlenen ilan yok{% else %}%{{ metrics.contact_rate }} ({{ metrics.contacted }}/{{ metrics.observed }}){% endif %} <span class="muted">(hedef %{{ metrics.targets.contact_rate }})</span></dd></div>
+    <div><dt>İlk mesaja kadar geçen süre (ortanca)</dt><dd>{% if metrics.median_hours_to_first_message is None %}Veri yok{% else %}{{ metrics.median_hours_to_first_message }} saat{% endif %}</dd></div>
+    <div><dt>Yanıtsız ilan (7 gün gözlenen)</dt><dd>{{ metrics.unanswered }}</dd></div>
+    <div><dt>Son 30 günde sonuçsuz arama</dt><dd>{{ metrics.empty_searches }}</dd></div>
+  </dl>
+{% elif tab == "isler" %}
+  {% if warnings %}<div class="notice notice-error"><ul>{% for w in warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>{% else %}<p class="notice">İşletim uyarısı yok.</p>{% endif %}
+  <p>Sırada bekleyen iş: {{ queued }}</p>
+  <h2>Kalıcı olarak başarısız işler</h2>
+  {% if failed_jobs %}<table class="table"><thead><tr><th scope="col">Tür</th><th scope="col">Hata kodu</th><th scope="col">Deneme</th><th scope="col">Son deneme</th></tr></thead>
+    <tbody>{% for j in failed_jobs %}<tr><td>{{ j.kind }}</td><td>{{ j.error_code }}</td><td>{{ j.attempts }}</td><td>{{ j.updated_at|daytime }}</td></tr>{% endfor %}</tbody></table>{% else %}<p class="muted">Yok.</p>{% endif %}
+{% endif %}
+{% endblock %}

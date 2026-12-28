@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Verilerimi iste{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Verilerimi iste</h1>
+  <p>Parolanı doğruladıktan sonra profilin, ilanların, yazdığın mesajlar, favorilerin, engellediklerin ve şikâyetlerin tek bir dosya olarak iner. Başka kişilerin verisi bu dosyada yer almaz.</p>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate data-download>{% csrf_token %}{% field form.password %}<button class="btn btn-primary">Verilerimi indir</button> <a class="btn" href="/hesabim/">Geri dön</a></form>
+</section>
+{% endblock %}

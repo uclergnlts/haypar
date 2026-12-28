@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Hesabı kapat{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Hesabını kapat</h1>
+  <p>Bu işlemle tüm oturumların sonlanır, yayındaki ve incelemedeki ilanların geri çekilir, konuşmaların salt okunur olur ve herkese açık profilin kapanır. Kayıtların saklama süresi dolunca anonimleştirilir.</p>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>{% csrf_token %}{% field form.password %}<button class="btn btn-danger">Hesabımı kalıcı olarak kapat</button> <a class="btn" href="/hesabim/">Vazgeç</a></form>
+</section>
+{% endblock %}

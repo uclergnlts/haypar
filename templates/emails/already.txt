@@ -1,0 +1,8 @@
+Merhaba {{ user.display_name }},
+
+Bu e-posta adresiyle {{ BRAND }} üzerinde yeni bir hesap açılmak istendi. Adres zaten sana ait bir hesaba kayıtlı olduğu için yeni hesap açılmadı.
+
+Giriş yapmak için: {{ ORIGIN }}/giris/
+Parolanı hatırlamıyorsan: {{ ORIGIN }}/sifremi-unuttum/
+
+Bu denemeyi sen yapmadıysan bir şey yapmana gerek yok.

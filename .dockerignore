@@ -1,0 +1,8 @@
+.env
+.git
+var
+backups
+.venv
+**/__pycache__
+teslim
+*.md

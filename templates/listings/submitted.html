@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}İlanın inceleniyor{% endblock %}
+{% block content %}
+<section class="narrow state">
+  <h1>İlanın inceleniyor</h1>
+  <p>“{{ listing.title }}” incelemeye gönderildi. Onaylanınca yayına girer ve sana bildirim gelir. Düzeltme gerekirse nedenini bildirimlerinde görürsün.</p>
+  <p><a class="btn btn-primary" href="/hesabim/ilanlar/?sekme=bekleyen">İlanlarıma git</a></p>
+</section>
+{% endblock %}

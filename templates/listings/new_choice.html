@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}İlan ver{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>İlan ver</h1>
+  <p>Ne yapmak istiyorsun?</p>
+  <div class="choice">
+    <a class="choice-item" href="/ilan-ver/?tur=sale"><strong>Satıyorum</strong><span>Satılık hayvan ilanı ver. Fotoğraf eklersin, inceleme sonrası yayınlanır.</span></a>
+    <a class="choice-item" href="/ilan-ver/?tur=want"><strong>Arıyorum</strong><span>Alım talebi oluştur. Bütçeni ve aradığın hayvanı yaz, uyan ilan çıkınca haber verelim.</span></a>
+  </div>
+  <p class="muted">İlan vermek ücretsizdir. Sitede ödeme alınmaz.</p>
+</section>
+{% endblock %}

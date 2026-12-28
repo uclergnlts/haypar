@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Üye ol{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Üye ol</h1>
+  <p>Tek üyelikle hem alabilir hem satabilirsin. Üyelik ücretsizdir.</p>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>
+    {% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+    {% field form.display_name %}{% field form.email %}{% field form.password %}
+    <button class="btn btn-primary btn-block">Üye ol</button>
+  </form>
+  <p>Zaten üye misin? <a href="/giris/{% if next %}?next={{ next|urlencode }}{% endif %}">Giriş yap</a></p>
+  <p class="muted">Üye olarak <a href="/kurallar/">yayın kurallarını</a> ve <a href="/gizlilik/">gizlilik metnini</a> okuduğunu kabul edersin.</p>
+</section>
+{% endblock %}

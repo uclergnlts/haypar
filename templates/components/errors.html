@@ -1,0 +1,9 @@
+{% if form.errors or errors %}
+<div class="error-summary" role="alert" tabindex="-1" data-error-summary>
+  <h2>Düzeltilmesi gereken yerler var</h2>
+  <ul>
+    {% if form.errors %}{% for f in form %}{% for e in f.errors %}<li><a href="#{{ f.id_for_label }}">{{ f.label }}: {{ e }}</a></li>{% endfor %}{% endfor %}{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}{% endif %}
+    {% for key, list in errors.items %}{% for e in list %}<li>{% if key != "__all__" %}<a href="#alan-{{ key }}">{{ e }}</a>{% else %}{{ e }}{% endif %}</li>{% endfor %}{% endfor %}
+  </ul>
+</div>
+{% endif %}

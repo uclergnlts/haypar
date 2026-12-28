@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Yeni parola{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Yeni parolanı belirle</h1>
+  {% include "components/errors.html" %}
+  <form method="post" novalidate>{% csrf_token %}{% field form.password %}<button class="btn btn-primary btn-block">Parolayı kaydet</button></form>
+</section>
+{% endblock %}

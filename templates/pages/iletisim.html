@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="narrow prose">
+  <h1>İletişim</h1>
+  {% if APP_ENV != "production" %}<p class="notice notice-warn">Deneme ortamı. İşletme adı, adresi ve destek kanalı henüz tanımlanmadı.</p>{% endif %}
+  {% if SUPPORT_EMAIL %}<p>Destek ve itirazlar için: <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></p>
+  {% else %}<p>Destek adresi henüz tanımlanmadı.</p>{% endif %}
+  <h2>Hızlı yollar</h2>
+  <ul>
+    <li>Bir ilanla ilgili sorun: ilan sayfasındaki “Şikâyet et” bağlantısı.</li>
+    <li>Bir mesajla ilgili sorun: konuşmadaki “Bildir” bağlantısı.</li>
+    <li>Yayından kaldırılan ilanına itiraz: İlanlarım, Kapanan sekmesi, “Nedeni gör ve itiraz et”.</li>
+    <li>Askıya alınan hesap için itiraz: yukarıdaki destek adresi. İtirazı, kararı veren kişiden farklı bir yetkili inceler.</li>
+  </ul>
+</article>
+{% endblock %}

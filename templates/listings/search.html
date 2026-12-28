@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{% if kind == "sale" %}Satılık ilanlar{% else %}Alım talepleri{% endif %}{% endblock %}
+{% block content %}
+<div class="tabs" role="group" aria-label="Liste türü">
+  <a href="/ilanlar/" {% if kind == "sale" %}aria-current="true"{% endif %}>Satılık</a>
+  <a href="/talepler/" {% if kind == "want" %}aria-current="true"{% endif %}>Alım talepleri</a>
+</div>
+<div class="results">
+<aside class="filters" id="filtreler" aria-label="Filtreler" data-drawer>
+  <div class="drawer-head"><h2>Filtrele</h2><button type="button" class="btn btn-small" data-drawer-close>Kapat</button></div>
+  <form method="get" action="{{ path }}" data-filter-form data-count-url="{{ path }}">
+    <div class="field"><label for="f-q">Irk veya ilan ara</label><input id="f-q" type="search" name="q" value="{{ query.q }}" maxlength="80"></div>
+    <div class="field"><label for="f-species">Tür</label><select id="f-species" name="species" data-clears="breed"><option value="">Tümü</option>{% for s in species %}<option value="{{ s.slug }}" {% if query.species.pk == s.pk %}selected{% endif %}>{{ s.title }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="f-breed">Irk</label><select id="f-breed" name="breed"><option value="">Tümü</option>{% for b in breeds %}<option value="{{ b.slug }}" {% if query.breed.pk == b.pk %}selected{% endif %}>{{ b.title }}</option>{% endfor %}</select>{% if not query.species %}<p class="help">Önce tür seç.</p>{% endif %}</div>
+    <div class="field"><label for="f-purpose">Amaç</label><select id="f-purpose" name="purpose"><option value="">Tümü</option>{% for k, v in purposes %}<option value="{{ k }}" {% if query.purpose == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="f-province">İl</label><select id="f-province" name="province" data-clears="district radius_km" data-districts="#f-district"><option value="">Tümü</option>{% for p in provinces %}<option value="{{ p.code }}" {% if query.province.pk == p.pk %}selected{% endif %}>{{ p.name }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="f-district">İlçe</label><select id="f-district" name="district" data-clears="radius_km"><option value="">Tümü</option>{% for d in districts %}<option value="{{ d.pk }}" {% if query.district.pk == d.pk %}selected{% endif %}>{{ d.name }}</option>{% endfor %}</select>{% if query.province and not districts %}<p class="help">Bu il için ilçe verisi henüz yüklenmedi.</p>{% endif %}</div>
+    <div class="field"><label for="f-radius">İlçe merkezine uzaklık</label><select id="f-radius" name="radius_km"><option value="">Yalnız seçilen yer</option>{% for r in radii %}<option value="{{ r }}" {% if query.radius_km == r %}selected{% endif %}>{{ r }} km içinde</option>{% endfor %}</select><p class="help">İlçe seçince çalışır. Yaklaşık mesafedir, komşu illeri de kapsar.</p></div>
+    <fieldset><legend>Adet</legend><div class="pair">
+      <div class="field"><label for="f-minq">En az</label><input id="f-minq" name="min_qty" inputmode="numeric" value="{{ query.min_qty|default_if_none:'' }}"></div>
+      <div class="field"><label for="f-maxq">En çok</label><input id="f-maxq" name="max_qty" inputmode="numeric" value="{{ query.max_qty|default_if_none:'' }}"></div></div></fieldset>
+    <fieldset><legend>Yaş</legend><div class="pair">
+      <div class="field"><label for="f-mina">En az</label><input id="f-mina" name="min_age" inputmode="numeric" value="{{ min_age }}"></div>
+      <div class="field"><label for="f-maxa">En çok</label><input id="f-maxa" name="max_age" inputmode="numeric" value="{{ max_age }}"></div></div>
+      <div class="field"><label for="f-unit">Yaş birimi</label><select id="f-unit" name="age_unit"><option value="day" {% if age_unit == "day" %}selected{% endif %}>gün</option><option value="month" {% if age_unit == "month" %}selected{% endif %}>ay (30 gün)</option><option value="year" {% if age_unit == "year" %}selected{% endif %}>yıl (365 gün)</option></select></div></fieldset>
+    <div class="field"><label for="f-sex">Cinsiyet</label><select id="f-sex" name="sex"><option value="">Tümü</option>{% for k, v in sexes %}<option value="{{ k }}" {% if query.sex == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <fieldset><legend>{% if kind == "sale" %}Birim fiyat (TL){% else %}Bütçe tavanı (TL){% endif %}</legend><div class="pair">
+      <div class="field"><label for="f-minp">En az</label><input id="f-minp" name="min_tl" inputmode="decimal" value="{{ min_tl }}"></div>
+      <div class="field"><label for="f-maxp">En çok</label><input id="f-maxp" name="max_tl" inputmode="decimal" value="{{ max_tl }}"></div></div></fieldset>
+    {% if kind == "sale" %}
+    <div class="field check"><label><input type="checkbox" name="video" value="1" {% if query.video %}checked{% endif %}> <span>Yalnız videolu ilanlar</span></label></div>
+    <div class="field check"><label><input type="checkbox" name="split" value="1" {% if query.split %}checked{% endif %}> <span>Tek tek satılanlar (bölünebilir)</span></label></div>
+    {% endif %}
+    {% if query.sort != "newest" %}<input type="hidden" name="sort" value="{{ query.sort }}">{% endif %}
+    <button class="btn btn-primary btn-block" data-count-button>{% if kind == "sale" %}İlanları göster{% else %}Talepleri göster{% endif %}</button>
+    <p><a href="{{ clear_url }}">Tüm filtreleri temizle</a></p>
+  </form>
+</aside>
+<section class="results-main" aria-labelledby="sonuc-baslik">
+  <div class="results-head">
+    <h1 id="sonuc-baslik">{{ meta.total }} {% if kind == "sale" %}ilan{% else %}talep{% endif %}</h1>
+    <button type="button" class="btn filter-open" data-drawer-open="#filtreler">Filtrele</button>
+    <form method="get" action="{{ path }}" class="sort-form">
+      {% for key, value in request.GET.items %}{% if key != "sort" and key != "page" %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
+      <label for="sort">Sırala</label>
+      <select id="sort" name="sort" data-autosubmit>{% for k, v in sorts %}<option value="{{ k }}" {% if query.sort == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+      <button class="btn btn-small js-hide">Uygula</button>
+    </form>
+  </div>
+  {% if chips %}
+  <ul class="chips" aria-label="Uygulanan filtreler">
+    {% for c in chips %}<li><a class="chip chip-remove" href="{{ c.url }}"><span class="sr">Filtreyi kaldır: </span>{{ c.label }} <span aria-hidden="true">×</span></a></li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% if items %}
+  <div class="grid grid-3">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>
+  {% if meta.pages > 1 %}
+  <nav class="pager" aria-label="Sayfalar">
+    {% if page_prev %}<a class="btn" href="{{ path }}?{{ page_prev }}" rel="prev">Önceki</a>{% endif %}
+    <span>Sayfa {{ meta.page }} / {{ meta.pages }}</span>
+    {% if page_next %}<a class="btn" href="{{ path }}?{{ page_next }}" rel="next">Sonraki</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="state">
+    {% if last_chip %}
+    <p>Bu filtrelerle sonuç yok.</p>
+    <p><a class="btn btn-primary" href="{{ last_chip.url }}">“{{ last_chip.label }}” filtresini kaldır</a></p>
+    <p class="muted">Bölgeyi kendiliğinden genişletmiyoruz. İstersen yarıçapı ya da ili sen değiştir.</p>
+    {% else %}
+    <p>Bu bölgede henüz {% if kind == "sale" %}ilan{% else %}alım talebi{% endif %} yok.</p>
+    {% endif %}
+    <p><a class="btn" href="/ilan-ver/?tur=want">Alım talebi oluştur</a></p>
+  </div>
+  {% endif %}
+</section>
+</div>
+{% endblock %}

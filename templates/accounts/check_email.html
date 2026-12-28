@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}E-postanı kontrol et{% endblock %}
+{% block content %}
+<section class="narrow state">
+  <h1>E-postanı kontrol et</h1>
+  {% if mail_error %}
+    <p class="notice notice-error" role="alert">{{ mail_error }} Hesabın oluşturuldu ama doğrulama e-postası gönderilemedi.</p>
+    <form method="post" action="/hesabim/dogrulama-gonder/">{% csrf_token %}<button class="btn btn-primary">Doğrulama e-postasını yeniden gönder</button></form>
+  {% else %}
+    <p><strong>{{ email }}</strong> adresine bir doğrulama bağlantısı gönderdik. Bağlantı 24 saat geçerlidir.</p>
+    <p class="muted">Bu adres zaten kayıtlıysa yeni hesap açılmaz, adres sahibine bilgi e-postası gider.</p>
+  {% endif %}
+  <p class="muted">E-posta doğrulaması yalnız adresin sana ait olduğunu gösterir. Kimlik ya da hayvan sağlığı güvencesi değildir.</p>
+  <p><a href="/hesabim/">Hesabıma git</a></p>
+</section>
+{% endblock %}

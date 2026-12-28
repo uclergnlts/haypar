@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Şikâyet et{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{% if listing_id %}İlanı{% else %}Mesajı{% endif %} şikâyet et</h1>
+  <p>Şikâyetin yalnız moderatörlere iletilir. {% if message_id %}Moderatör yalnız bildirdiğin mesajı görür.{% endif %}</p>
+  {% include "components/errors.html" %}
+  <form method="post" action="/bildir/">
+    {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+    {% if listing_id %}<input type="hidden" name="listing_id" value="{{ listing_id }}">{% else %}<input type="hidden" name="message_id" value="{{ message_id }}">{% endif %}
+    <fieldset id="alan-reason" class="{% if errors.reason %}has-error{% endif %}"><legend>Neden</legend>
+      {% for k, v in reasons %}<label class="radio"><input type="radio" name="reason" value="{{ k }}" {% if reason == k %}checked{% endif %}> <span>{{ v }}</span></label>{% endfor %}
+      {% if errors.reason %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.reason.0 }}</p>{% endif %}</fieldset>
+    <div class="field{% if errors.note %} has-error{% endif %}"><label for="alan-note">Not <span class="optional">(isteğe bağlı)</span></label><textarea id="alan-note" name="note" rows="3" maxlength="500">{{ note }}</textarea>
+      {% if errors.note %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.note.0 }}</p>{% endif %}</div>
+    <button class="btn btn-primary">Şikâyeti gönder</button> <a class="btn" href="{{ next }}">Vazgeç</a>
+  </form>
+</section>
+{% endblock %}

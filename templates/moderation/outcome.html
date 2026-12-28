@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Şikâyet sonucu{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Şikâyet sonucu</h1>
+  <p>Neden: {{ reason_label }} · Durum: <strong>{{ item.get_status_display }}</strong></p>
+  {% if item.status == "open" %}<p>Şikâyet henüz incelenmedi.</p>{% else %}<p>Karar gerekçesi: {{ item.decision }}</p>{% endif %}
+  {% if not is_reporter %}
+    <p>Bu karar senin bir içeriğinle ilgili.</p>
+    {% if item.listing_id and item.listing.status == "hidden" %}<p><a class="btn btn-primary" href="/itiraz/{{ item.listing_id }}/">Karara itiraz et</a></p>
+    {% else %}<p>Karara itiraz etmek için <a href="/iletisim/">iletişim sayfasındaki</a> yolu kullan. İtirazı, kararı veren kişiden farklı bir yetkili inceler.</p>{% endif %}
+  {% endif %}
+  <p><a href="/bildirimler/">Bildirimlere dön</a></p>
+</section>
+{% endblock %}

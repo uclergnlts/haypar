@@ -1,0 +1,18 @@
+[project]
+name = "mera"
+version = "1.0.0"
+description = "Mera: canlı hayvan ilan pazarı"
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+extend-exclude = ["*/migrations/*", "var"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "DJ", "S", "BLE"]
+ignore = ["E741", "DJ008", "S101", "S311", "S603", "S607", "S105", "S106", "S108", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B"]
+"apps/*/tests/*" = ["S", "B"]

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{% if active %}{{ active.partner.public_name }} ile konuşma{% else %}Mesajlar{% endif %}{% endblock %}
+{% block body_class %}{% if active %}chat-open{% endif %}{% endblock %}
+{% block content %}
+<h1 class="{% if active %}sr{% endif %}">Mesajlar</h1>
+<div class="chat">
+  <nav class="chat-list" aria-label="Konuşmalar">
+    {% if threads %}
+    <ul class="plain">
+      {% for t in threads %}
+      <li><a href="/mesajlar/{{ t.pk }}/" {% if active and active.pk == t.pk %}aria-current="page"{% endif %}>
+        <strong>{{ t.partner.public_name }}</strong>{% if t.unread %} <span class="count">{{ t.unread }}<span class="sr"> okunmamış mesaj</span></span>{% endif %}
+        <span class="chat-sub">{{ t.listing.title|truncatechars:48 }}</span>
+        <span class="chat-sub muted">{{ t.last_body|default:""|truncatechars:60 }}</span>
+        <span class="chat-sub muted">{{ t.last_at|daytime }}</span>
+      </a></li>
+      {% endfor %}
+    </ul>
+    {% else %}<p class="state">Henüz konuşman yok. Bir ilana mesaj gönderdiğinde burada görünür.</p>{% endif %}
+  </nav>
+  {% if active %}
+  <section class="chat-pane" aria-label="Konuşma">
+    <p class="chat-back"><a href="/mesajlar/">‹ Tüm konuşmalar</a></p>
+    <header class="chat-head">
+      <div>
+        <h2>{{ active.partner.public_name }}</h2>
+        <p class="chat-sub">İlan: {% if active.listing.is_public %}<a href="{{ active.listing.get_absolute_url }}">{{ active.listing.title }}</a>{% else %}{{ active.listing.title }} <span class="tag tag-warn">{{ active.listing.status_label }}</span>{% endif %}{% if active.listing.price_summary %} · {{ active.listing.price_summary }}{% endif %}</p>
+        {% if active.offer_listing %}<p class="chat-sub">Teklif edilen ilan: {% if active.offer_listing.is_public %}<a href="{{ active.offer_listing.get_absolute_url }}">{{ active.offer_listing.title }}</a>{% else %}{{ active.offer_listing.title }} <span class="tag tag-warn">{{ active.offer_listing.status_label }}</span>{% endif %} · {{ active.offer_listing.price_summary }}</p>{% endif %}
+      </div>
+      <div class="chat-tools">
+        <form method="post" action="/engelle/{{ active.partner.pk }}/">{% csrf_token %}<input type="hidden" name="next" value="/mesajlar/{{ active.pk }}/"><input type="hidden" name="enabled" value="{% if blocked_by_me %}false{% else %}true{% endif %}"><button class="btn btn-small">{% if blocked_by_me %}Engeli kaldır{% else %}Engelle{% endif %}</button></form>
+      </div>
+    </header>
+    <p class="notice notice-warn">Hayvanı yerinde görmeden kapora göndermeyin. İlan bilgilerini satıcı beyan eder.</p>
+    {% if has_more %}<p><button type="button" class="btn btn-small" data-chat-older>Daha eski mesajları göster</button></p>{% endif %}
+    <ol class="chat-messages plain" data-chat data-url="/mesajlar/{{ active.pk }}/" data-read-url="/mesajlar/{{ active.pk }}/oku/" aria-live="polite" aria-label="Mesajlar">
+      {% for m in rows %}
+      <li class="msg {% if m.author_id == user.pk %}msg-mine{% else %}msg-theirs{% endif %}" data-id="{{ m.pk }}">
+        <p class="msg-body">{{ m.body|linebreaksbr }}</p>
+        <p class="msg-meta"><span class="sr">{% if m.author_id == user.pk %}Sen{% else %}{{ active.partner.public_name }}{% endif %}, </span><time datetime="{{ m.created_at.isoformat }}">{{ m.created_at|daytime }}</time>{% if m.author_id == user.pk and m.read_at %} · okundu{% endif %}
+        {% if m.author_id != user.pk %} · <a href="/bildir/?message_id={{ m.pk }}&amp;next=/mesajlar/{{ active.pk }}/">Bildir</a>{% endif %}</p>
+      </li>
+      {% empty %}<li class="muted">Henüz mesaj yok.</li>
+      {% endfor %}
+    </ol>
+    {% if readonly_reason %}
+    <p class="notice" role="status" data-chat-readonly>{{ readonly_reason }}</p>
+    {% else %}
+    <form method="post" action="/mesajlar/{{ active.pk }}/" class="chat-form" data-chat-form>
+      {% csrf_token %}<input type="hidden" name="client_uuid" value="{{ client_uuid }}">
+      <label for="chat-body" class="sr">Mesajın</label>
+      <textarea id="chat-body" name="body" rows="2" maxlength="1500" required {% if error %}aria-invalid="true" aria-describedby="chat-error"{% endif %}>{{ body }}</textarea>
+      <button class="btn btn-primary">Gönder</button>
+      <p class="field-error" id="chat-error" role="alert" data-chat-error {% if not error %}hidden{% endif %}>{{ error|default:"" }}</p>
+    </form>
+    {% endif %}
+  </section>
+  {% else %}
+  <section class="chat-pane chat-empty"><p class="state">Okumak için soldan bir konuşma seç.</p></section>
+  {% endif %}
+</div>
+{% endblock %}
+{% block bottomnav %}{% if not active %}{{ block.super }}{% endif %}{% endblock %}

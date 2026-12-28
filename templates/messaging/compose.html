@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Mesaj gönder{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>{% if listing.kind == "sale" %}Mesaj gönder{% else %}Teklif gönder{% endif %}</h1>
+  <p>İlan: <a href="{{ listing.get_absolute_url }}">{{ listing.title }}</a></p>
+  <p class="notice notice-warn">Hayvanı yerinde görmeden kapora göndermeyin. İlan bilgilerini satıcı beyan eder.</p>
+  {% include "components/errors.html" %}
+  <form method="post" action="/islem/{{ listing.pk }}/mesaj/">
+    {% csrf_token %}<input type="hidden" name="client_uuid" value="{{ client_uuid }}">
+    {% if listing.kind == "want" %}
+    <div class="field{% if errors.offer_listing_id %} has-error{% endif %}"><label for="alan-offer_listing_id">Teklif edeceğin ilan</label>
+      {% if offers %}<select id="alan-offer_listing_id" name="offer_listing_id">{% for o in offers %}<option value="{{ o.pk }}" {% if o.pk|stringformat:"s" == offer_listing_id|stringformat:"s" %}selected{% endif %}>{{ o.title }}</option>{% endfor %}</select>
+      {% else %}<p id="alan-offer_listing_id">Bu talebe uyan, yayında bir ilanın yok. <a href="/ilan-ver/?tur=sale">İlan taslağı oluştur</a></p>{% endif %}
+      {% if errors.offer_listing_id %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.offer_listing_id.0 }}</p>{% endif %}</div>
+    {% endif %}
+    <div class="field{% if errors.body %} has-error{% endif %}"><label for="alan-body">Mesajın</label><textarea id="alan-body" name="body" rows="5" maxlength="1500">{{ body }}</textarea>
+      {% if errors.body %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.body.0 }}</p>{% endif %}</div>
+    <button class="btn btn-primary">Gönder</button> <a class="btn" href="{{ listing.get_absolute_url }}">İlana dön</a>
+  </form>
+</section>
+{% endblock %}

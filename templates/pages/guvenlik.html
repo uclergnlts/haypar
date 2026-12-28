@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="narrow prose">
+  <h1>Güvenli alışveriş</h1>
+  <p>{{ BRAND }} yalnız ilan yayınlar. Satış, ödeme ve teslimat alıcı ile satıcı arasındadır. Sitede para tutulmaz, kapora ya da komisyon alınmaz.</p>
+  <h2>Alıcıysan</h2>
+  <ul>
+    <li>Hayvanı yerinde görmeden kapora göndermeyin.</li>
+    <li>İlandaki yaş, ağırlık, gebelik ve verim bilgileri satıcının beyanıdır. Yerinde kendin kontrol et, gerekiyorsa veteriner hekime danış.</li>
+    <li>Hayvan nakli ve satışı için gereken resmî belgeleri satıcıdan iste.</li>
+    <li>Piyasanın çok altındaki fiyatlara ve acele ettiren mesajlara dikkat et.</li>
+  </ul>
+  <h2>Satıcıysan</h2>
+  <ul>
+    <li>İlan metnine telefon, e-posta ya da bağlantı yazma. İletişim site içi mesajla başlar.</li>
+    <li>Ödemeyi teslim sırasında ve kayıt bırakan bir yolla al.</li>
+    <li>Hayvan satıldığında ilanı “Satıldı” olarak işaretle.</li>
+  </ul>
+  <h2>Doğrulama ne anlama gelir?</h2>
+  <p>E-posta doğrulaması yalnız adresin üyeye ait olduğunu gösterir. Kimlik, işletme ya da hayvan sağlığı güvencesi değildir. Çiftlik adı üyenin kendi beyanıdır. Sitede resmî doğrulama rozeti yoktur.</p>
+  <h2>Şüpheli bir durum görürsen</h2>
+  <p>İlan sayfasındaki “Şikâyet et” ya da konuşmadaki “Bildir” bağlantısını kullan. Rahatsız eden kullanıcıyı konuşma ekranından engelleyebilirsin.</p>
+</article>
+{% endblock %}

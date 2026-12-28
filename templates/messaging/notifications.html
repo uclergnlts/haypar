@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Bildirimler{% endblock %}
+{% block content %}
+<div class="row"><h1>Bildirimler</h1>
+{% if unread_notifications %}<form method="post" action="/bildirimler/oku/">{% csrf_token %}<input type="hidden" name="all" value="true"><button class="btn btn-small">Tümünü okundu yap</button></form>{% endif %}</div>
+{% if rows %}
+<ul class="notes plain">
+  {% for n in rows %}
+  <li class="note{% if not n.read_at %} note-unread{% endif %}">
+    <div><a href="/bildirimler/{{ n.pk }}/ac/">{% if not n.read_at %}<span class="tag">Yeni</span> {% endif %}{{ n.text }}</a><br><span class="muted">{{ n.created_at|daytime }}</span></div>
+    {% if not n.read_at %}<form method="post" action="/bildirimler/oku/">{% csrf_token %}<input type="hidden" name="id" value="{{ n.pk }}"><button class="btn btn-small" aria-label="Okundu yap: {{ n.text }}">Okundu</button></form>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+{% else %}<p class="state">Henüz bildirimin yok.</p>{% endif %}
+{% endblock %}

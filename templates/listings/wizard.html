@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}{% if kind == "sale" %}Satılık ilan{% else %}Alım talebi{% endif %}: {{ steps|get:step }}{% endblock %}
+{% block content %}
+<h1>{% if kind == "sale" %}Satılık ilan{% else %}Alım talebi{% endif %}</h1>
+<ol class="steps" aria-label="Adımlar">
+  {% for n, label in steps.items %}
+  <li {% if n == step %}aria-current="step"{% endif %}>
+    {% if listing and n <= max_step and n != step %}<a href="{{ listing.edit_url }}?adim={{ n }}">{{ n }}. {{ label }}</a>{% else %}<span>{{ n }}. {{ label }}</span>{% endif %}
+  </li>
+  {% endfor %}
+</ol>
+{% if live_warning %}<p class="notice notice-warn"><strong>Dikkat:</strong> Kaydedersen ilan yeniden onaylanana kadar görünmez.</p>{% endif %}
+{% if listing.reject_reason %}<p class="notice notice-error"><strong>Düzeltme istendi:</strong> {{ listing.reject_reason }} {% if reject_step and reject_step != step %}<a href="{{ listing.edit_url }}?adim={{ reject_step }}">Düzeltilecek alana git</a>{% endif %}</p>{% endif %}
+{% if conflict %}
+<div class="notice notice-error" role="alert" tabindex="-1" data-error-summary>
+  <p><strong>{{ conflict }}</strong></p>
+  <p>Yazdıkların aşağıda duruyor ama kaydedilmedi. Eski sürümün üstüne yazmıyoruz.</p>
+  <p><a class="btn" href="{{ listing.edit_url }}?adim={{ step }}">Güncel hâli yükle</a></p>
+</div>
+{% endif %}
+{% include "components/errors.html" %}
+
+{% if step == 1 %}
+<form method="post" action="{% if listing %}{{ listing.edit_url }}{% else %}/ilan-ver/{% endif %}" novalidate class="form-wide" data-animal-form>
+  {% csrf_token %}
+  {% if listing %}<input type="hidden" name="adim" value="1"><input type="hidden" name="version" value="{{ listing.version }}">{% else %}<input type="hidden" name="kind" value="{{ kind }}">{% endif %}
+  <div class="field{% if form.species.errors %} has-error{% endif %}"><label for="id_species">Tür</label>
+    <select id="id_species" name="species" required data-species {% if form.species.errors %}aria-invalid="true" aria-describedby="id_species-error"{% endif %}>
+      <option value="">Tür seç</option>
+      {% for s in species_all %}<option value="{{ s.slug }}" data-group="{{ s.group }}" data-unit="{{ s.unit }}" {% if form.species.value == s.slug %}selected{% endif %}>{{ s.title }}</option>{% endfor %}
+    </select>{% if form.species.errors %}<p class="field-error" id="id_species-error"><span aria-hidden="true">! </span>{{ form.species.errors.0 }}</p>{% endif %}</div>
+  <div class="field{% if form.breed.errors %} has-error{% endif %}"><label for="id_breed">Irk{% if kind == "want" %} <span class="optional">(isteğe bağlı)</span>{% endif %}</label>
+    <select id="id_breed" name="breed" data-breed {% if form.breed.errors %}aria-invalid="true" aria-describedby="id_breed-error"{% endif %}>
+      <option value="">{% if kind == "want" %}Tüm ırklar{% else %}Irk seç{% endif %}</option>
+      {% for b in breeds_all %}<option value="{{ b.slug }}" data-species="{{ b.species.slug }}" {% if form.breed.value == b.slug and form.species.value == b.species.slug %}selected{% endif %}>{{ b.species.title }} · {{ b.title }}</option>{% endfor %}
+    </select>{% if form.breed.help_text %}<p class="help">{{ form.breed.help_text }}</p>{% endif %}{% if form.breed.errors %}<p class="field-error" id="id_breed-error"><span aria-hidden="true">! </span>{{ form.breed.errors.0 }}</p>{% endif %}</div>
+  {% field form.purpose %}{% field form.sex %}
+  <div class="field{% if form.qty.errors %} has-error{% endif %}"><label for="id_qty">Adet <span class="muted">(<span data-unit-label>baş ya da adet</span>)</span></label>
+    <input id="id_qty" name="qty" inputmode="numeric" required value="{{ form.qty.value|default_if_none:'' }}" {% if form.qty.errors %}aria-invalid="true" aria-describedby="id_qty-error"{% endif %}>
+    {% if form.qty.errors %}<p class="field-error" id="id_qty-error"><span aria-hidden="true">! </span>{{ form.qty.errors.0 }}</p>{% endif %}</div>
+  <fieldset><legend>Yaş aralığı</legend>
+    <div class="pair">{% field form.age_min inputmode="numeric" %}{% field form.age_max inputmode="numeric" %}</div>
+    {% field form.age_unit %}
+  </fieldset>
+  {% if kind == "sale" %}
+  <fieldset><legend>Türe özel bilgiler <span class="optional">(isteğe bağlı, satıcı beyanı)</span></legend>
+    <div data-show-group="mammal">{% field form.live_weight_kg inputmode="numeric" %}</div>
+    <div data-show-group="mammal" data-show-sex="female">{% field form.pregnancy %}{% field form.milk_l_day inputmode="decimal" %}</div>
+    <div data-show-group="poultry">{% field form.eggs_week inputmode="numeric" %}</div>
+    <p class="help">Bu bilgiler doğrulanmaz, ilanda “satıcı beyanı” olarak görünür.</p>
+  </fieldset>
+  {% endif %}
+  <p class="help">Örnek başlık: “Polatlı’da 12 baş damızlık Merinos”. Başlığı 3. adımda yazacaksın.</p>
+  <div class="actions"><button class="btn btn-primary">Kaydet ve ilerle</button> <a class="btn" href="/hesabim/ilanlar/?sekme=taslak">Vazgeç</a></div>
+</form>
+
+{% elif step == 2 %}
+<form method="post" action="{{ listing.edit_url }}" novalidate class="form-wide" data-price-form data-qty="{{ listing.qty }}" data-unit="{{ listing.unit_label }}" data-kind="{{ listing.kind }}">
+  {% csrf_token %}<input type="hidden" name="adim" value="2"><input type="hidden" name="version" value="{{ listing.version }}">
+  {% if listing.kind == "sale" and listing.qty > 1 %}
+  <fieldset class="{% if form.sale_mode.errors %}has-error{% endif %}" id="id_sale_mode"><legend>Satış biçimi</legend>
+    <label class="radio"><input type="radio" name="sale_mode" value="single" {% if form.sale_mode.value == "single" %}checked{% endif %}> <span>Tek tek satarım <span class="muted">(alıcı istediği kadar alabilir)</span></span></label>
+    <label class="radio"><input type="radio" name="sale_mode" value="bulk" {% if form.sale_mode.value == "bulk" %}checked{% endif %}> <span>Yalnız toplu satarım <span class="muted">(sürü bölünmez)</span></span></label>
+    {% if form.sale_mode.errors %}<p class="field-error"><span aria-hidden="true">! </span>{{ form.sale_mode.errors.0 }}</p>{% endif %}
+  </fieldset>
+  <fieldset class="{% if form.price_mode.errors %}has-error{% endif %}" id="id_price_mode"><legend>Fiyatı nasıl gireceksin?</legend>
+    <label class="radio"><input type="radio" name="price_mode" value="unit" {% if form.price_mode.value == "unit" %}checked{% endif %}> <span>{{ listing.unit_label|capfirst }} fiyatı</span></label>
+    <label class="radio"><input type="radio" name="price_mode" value="total" {% if form.price_mode.value == "total" %}checked{% endif %}> <span>{{ listing.qty }} {{ listing.unit_label }} için toplam fiyat</span></label>
+    {% if form.price_mode.errors %}<p class="field-error"><span aria-hidden="true">! </span>{{ form.price_mode.errors.0 }}</p>{% endif %}
+    <p class="help">Tek tek satışta {{ listing.unit_label }} fiyatı zorunludur.</p>
+  </fieldset>
+  {% endif %}
+  {% field form.amount %}
+  <p class="price-preview" id="fiyat-onizleme" role="status" aria-live="polite" data-price-preview>{% if listing.amount_kurus %}{{ listing.price_summary }}{% endif %}</p>
+  <p class="help">Örnek: 288.000 ya da 288000,50. Fiyat ilanda her zaman görünür.</p>
+  <fieldset><legend>Yer</legend>
+    <div class="field{% if form.province.errors %} has-error{% endif %}"><label for="id_province">İl</label>
+      <select id="id_province" name="province" required data-province>
+        <option value="">İl seç</option>{% for p in provinces %}<option value="{{ p.code }}" {% if form.province.value == p.code %}selected{% endif %}>{{ p.name }}</option>{% endfor %}
+      </select>{% if form.province.errors %}<p class="field-error"><span aria-hidden="true">! </span>{{ form.province.errors.0 }}</p>{% endif %}
+      {% if not provinces %}<p class="notice notice-error">İlçe verisi yüklenmemiş. Yönetici `import_districts` komutuyla ilçe kaynağını içe aktarmalı.</p>{% endif %}</div>
+    <div class="field{% if form.district.errors %} has-error{% endif %}"><label for="id_district">İlçe</label>
+      <select id="id_district" name="district" required data-district>
+        <option value="">İlçe seç</option>{% for d in districts_all %}<option value="{{ d.pk }}" data-province="{{ d.province.code }}" {% if form.district.value|stringformat:"s" == d.pk|stringformat:"s" %}selected{% endif %}>{{ d.province.name }} · {{ d.name }}</option>{% endfor %}
+      </select>{% if form.district.errors %}<p class="field-error"><span aria-hidden="true">! </span>{{ form.district.errors.0 }}</p>{% endif %}
+      <p class="help">İlanda ilçeden daha hassas konum gösterilmez.</p></div>
+    {% if listing.kind == "want" %}{% field form.radius_km %}{% endif %}
+  </fieldset>
+  <div class="actions"><a class="btn" href="{{ listing.edit_url }}?adim=1">Geri</a> <button class="btn btn-primary">Kaydet ve ilerle</button></div>
+</form>
+
+{% elif step == 3 %}
+<form method="post" action="{{ listing.edit_url }}" novalidate class="form-wide" id="anlatim-form">
+  {% csrf_token %}<input type="hidden" name="adim" value="3"><input type="hidden" name="version" value="{{ listing.version }}">
+  {% field form.title maxlength="100" %}
+  <p class="help">Öneri: <span data-suggestion>{{ suggestion }}</span> <button type="button" class="btn btn-small" data-use-suggestion="#id_title">Öneriyi kullan</button></p>
+  {% field form.description maxlength="3000" %}
+  <p class="help">Telefon, e-posta, bağlantı ya da kapora isteği yazma. Böyle metinler onaylanmaz, iletişim site içi mesajla kurulur.</p>
+</form>
+{% if listing.kind == "sale" %}
+<section id="medya" class="form-wide" aria-labelledby="medya-baslik">
+  <h2 id="medya-baslik">Fotoğraflar ve video</h2>
+  <p class="help" id="alan-media">1–10 fotoğraf (JPEG, PNG, WebP, en çok 8 MB) ve istersen en çok 30 saniyelik tek video (MP4, WebM, en çok 50 MB). İlk fotoğraf kapak olur. Sırayı düğmelerle değiştir.</p>
+  {% if errors.media %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.media.0 }}</p>{% endif %}
+  <ul class="media-list plain" data-media-list data-status-url="/islem/{{ listing.pk }}/medya/" data-edit-url="/islem/{{ listing.pk }}/medya-duzenle/">
+    {% for m in media %}
+    <li class="media-item" data-media-id="{{ m.pk }}" data-state="{{ m.state }}">
+      <div class="media-thumb">{% if m.state == "ready" %}<img src="{{ m.thumb_url }}" alt="{{ m.alt }}" width="120" height="90">{% else %}<span class="card-noimg">{% if m.kind == "video" %}Video{% else %}Fotoğraf{% endif %}</span>{% endif %}</div>
+      <div class="media-info">
+        <p><strong>{% if forloop.first and m.kind == "image" %}Kapak · {% endif %}{{ m.get_kind_display }} {{ forloop.counter }}</strong></p>
+        <p data-media-state>{% if m.state == "queued" %}İşleniyor…{% elif m.state == "failed" %}<span class="field-error">İşlenemedi: {{ media_errors|get:m.error_code|default:"Dosya kabul edilmedi." }} Kaldırıp yeniden yükle.</span>{% else %}Hazır{% endif %}</p>
+        <div class="media-actions">
+          <form method="post" action="/islem/{{ listing.pk }}/medya-duzenle/">{% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}"><input type="hidden" name="move_id" value="{{ m.pk }}"><input type="hidden" name="direction" value="up"><button class="btn btn-small" {% if forloop.first %}disabled{% endif %} aria-label="{{ forloop.counter }}. dosyayı öne al">↑ Öne al</button></form>
+          <form method="post" action="/islem/{{ listing.pk }}/medya-duzenle/">{% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}"><input type="hidden" name="move_id" value="{{ m.pk }}"><input type="hidden" name="direction" value="down"><button class="btn btn-small" {% if forloop.last %}disabled{% endif %} aria-label="{{ forloop.counter }}. dosyayı sona al">↓ Sona al</button></form>
+          <form method="post" action="/islem/{{ listing.pk }}/medya-duzenle/">{% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}"><input type="hidden" name="remove_id" value="{{ m.pk }}"><button class="btn btn-small btn-danger" aria-label="{{ forloop.counter }}. dosyayı kaldır">Kaldır</button></form>
+        </div>
+      </div>
+    </li>
+    {% empty %}<li class="muted" data-media-empty>Henüz dosya eklenmedi.</li>
+    {% endfor %}
+  </ul>
+  <ul class="upload-list plain" data-upload-list aria-live="polite"></ul>
+  <form method="post" action="/islem/{{ listing.pk }}/medya/" enctype="multipart/form-data" data-upload-form>
+    {% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}">
+    <div class="field"><label for="dosya">Dosya ekle</label><input id="dosya" type="file" name="file" accept="image/jpeg,image/png,image/webp,video/mp4,video/webm" required data-multiple></div>
+    <button class="btn">Yükle</button>
+  </form>
+</section>
+{% endif %}
+<div class="actions form-wide"><a class="btn" href="{{ listing.edit_url }}?adim=2">Geri</a> <button class="btn btn-primary" form="anlatim-form">Kaydet ve ilerle</button></div>
+
+{% else %}
+<section class="form-wide">
+  <h2>Kontrol et</h2>
+  {% if problems %}
+  <div class="notice notice-error"><p><strong>İncelemeye göndermeden önce tamamlanması gerekenler:</strong></p>
+    <ul>{% for n, key, text in problems %}<li><a href="{{ listing.edit_url }}?adim={{ n }}">{{ text }}</a></li>{% endfor %}</ul></div>
+  {% endif %}
+  <h3>Listede böyle görünecek</h3>
+  <div class="preview-card">{% include "components/card.html" with item=listing compare_ids=None %}</div>
+  <h3>İlan sayfasında böyle görünecek</h3>
+  <div class="panel">
+    {% if images %}<ul class="thumbs">{% for m in images %}<li><img src="{{ m.thumb_url }}" alt="{{ m.alt }}, {{ forloop.counter }}. fotoğraf" width="120" height="90"></li>{% endfor %}</ul>{% endif %}
+    {% if video %}<p class="muted">Bir video eklendi. İlanda sessiz ve kullanıcı başlatınca oynar.</p>{% endif %}
+    <p class="price">{{ listing.price.summary|default:"Fiyat girilmedi" }}</p>
+    {% if price_words %}<p>Yazıyla: <strong>{% if listing.kind == "want" %}{{ listing.unit_label }} başına en çok {{ unit_words }}{% else %}toplam {{ price_words }}{% endif %}</strong></p>{% endif %}
+    {% if sale_mode %}<p>{{ sale_mode }}</p>{% endif %}
+    <h4 class="detail-title">{{ listing.title|default:"Başlık yazılmadı" }}</h4>
+    <p>{% if listing.district_id %}{{ listing.district.name }}/{{ listing.district.province.name }}{% else %}Yer seçilmedi{% endif %}</p>
+    <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
+    <p class="prose">{{ listing.description|linebreaksbr|default:"Açıklama yazılmadı" }}</p>
+  </div>
+  {% if contact_flags %}<p class="notice notice-warn"><strong>Uyarı:</strong> Metninde telefon, e-posta, bağlantı ya da ödeme isteği gibi görünen bir ifade var. Böyle ilanlar düzeltilmeden onaylanmaz. <a href="{{ listing.edit_url }}?adim=3">Metni düzelt</a></p>{% endif %}
+  {% if can_submit %}
+  <form method="post" action="/islem/{{ listing.pk }}/durum/" novalidate>
+    {% csrf_token %}<input type="hidden" name="version" value="{{ listing.version }}"><input type="hidden" name="action" value="submit">
+    {% if price_flags %}
+    <div class="notice notice-warn"><p><strong>Fiyatı kontrol et:</strong> Girdiğin fiyat benzer ilanlara göre çok {% if "price_low" in price_flags %}düşük{% else %}yüksek{% endif %} görünüyor. Yanlışsa <a href="{{ listing.edit_url }}?adim=2">fiyatı düzelt</a>. Doğruysa aynı tutarı aşağıya tekrar yaz. İlan incelemede ayrıca kontrol edilir.</p>
+      <div class="field{% if errors.price_confirm %} has-error{% endif %}"><label for="alan-price_confirm">Tutarı tekrar yaz (TL)</label><input id="alan-price_confirm" name="price_confirm" inputmode="decimal" autocomplete="off">
+      {% if errors.price_confirm %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.price_confirm.0 }}</p>{% endif %}</div></div>
+    {% endif %}
+    <div class="field check{% if errors.accepted_info %} has-error{% endif %}"><label><input type="checkbox" name="accepted_info" value="true" id="alan-accepted_info"> <span>Bu ilandaki bilgilerin doğru olduğunu beyan ederim.</span></label>{% if errors.accepted_info %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.accepted_info.0 }}</p>{% endif %}</div>
+    <div class="field check{% if errors.accepted_rules %} has-error{% endif %}"><label><input type="checkbox" name="accepted_rules" value="true" id="alan-accepted_rules"> <span><a href="/kurallar/" target="_blank" rel="noopener">Yayın kurallarını</a> okudum.</span></label>{% if errors.accepted_rules %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.accepted_rules.0 }}</p>{% endif %}</div>
+    <div class="actions"><a class="btn" href="{{ listing.edit_url }}?adim=3">Geri</a> <button class="btn btn-primary" {% if problems %}disabled{% endif %}>İncelemeye gönder</button></div>
+  </form>
+  {% else %}
+  <p class="notice">Bu ilan şu anda “{{ listing.status_label }}” durumunda. Değişiklik yaparsan yeniden incelemeye göndermen gerekir.</p>
+  <div class="actions"><a class="btn" href="{{ listing.edit_url }}?adim=3">Geri</a> <a class="btn btn-primary" href="/hesabim/ilanlar/">İlanlarıma git</a></div>
+  {% endif %}
+</section>
+{% endif %}
+{% endblock %}

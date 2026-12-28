@@ -1,0 +1,63 @@
+{% load static %}<!doctype html>
+<html lang="tr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{% block title %}{{ BRAND }}{% endblock %} | {{ BRAND }}</title>
+<meta name="description" content="{% block description %}{{ BRAND }}: yetiştirici ve alıcıyı buluşturan canlı hayvan ilan pazarı.{% endblock %}">
+{% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
+{% if canonical %}<link rel="canonical" href="{{ PUBLIC_ORIGIN }}{{ canonical }}">{% endif %}
+{% block og %}{% endblock %}
+<meta name="theme-color" content="#14533D">
+<link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script type="module" src="{% static 'js/app.js' %}"></script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#icerik">İçeriğe geç</a>
+{% if DEMO %}<p class="demo-band" role="note">Demo verisi. Buradaki ilanlar, kişiler ve çizimler denemedir.</p>{% endif %}
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/"><img src="{% static 'img/logo.svg' %}" alt="" width="36" height="36"><span>{{ BRAND }}</span></a>
+    <nav class="top-nav" aria-label="Ana menü">
+      <a href="/ilanlar/">İlanlar</a>
+      <a href="/talepler/">Alım talepleri</a>
+      <a href="/mesajlar/">Mesajlar{% if unread_messages %} <span class="count">{{ unread_messages }}<span class="sr"> okunmamış</span></span>{% endif %}</a>
+      <a href="/hesabim/">Hesabım</a>
+      {% if user.is_authenticated %}<a href="/bildirimler/">Bildirimler{% if unread_notifications %} <span class="count">{{ unread_notifications }}<span class="sr"> okunmamış</span></span>{% endif %}</a>{% endif %}
+      {% if user.is_authenticated and user.is_staff_role %}<a href="/yonetim/">Yönetim</a>{% endif %}
+      <a class="btn btn-primary" href="/ilan-ver/">+ İlan ver</a>
+    </nav>
+  </div>
+</header>
+<p class="offline" id="offline" role="status" hidden>Çevrimdışısın. Bağlantı gelene kadar hiçbir şey gönderilmez.</p>
+<main id="icerik" class="wrap" tabindex="-1">
+  {% if messages %}<div class="flash" role="status">{% for m in messages %}<p class="flash-item flash-{{ m.level_tag }}">{{ m }}</p>{% endfor %}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Alt bağlantılar">
+      <a href="/guvenlik/">Güvenli alışveriş</a>
+      <a href="/kurallar/">Yayın kuralları</a>
+      <a href="/gizlilik/">Gizlilik</a>
+      <a href="/iletisim/">İletişim</a>
+      <a href="/kiyasla/">Karşılaştır</a>
+      {% if user.is_authenticated %}<form method="post" action="/cikis/" class="inline">{% csrf_token %}<button class="linklike">Çıkış yap</button></form>{% else %}<a href="/giris/">Giriş yap</a>{% endif %}
+    </nav>
+    <p class="muted">{{ BRAND }} yalnız ilan yayınlar. Satış ve teslimat tarafların sorumluluğundadır, sitede para tutulmaz.{% if APP_ENV != "production" %} Deneme ortamı.{% endif %}</p>
+  </div>
+</footer>
+{% block bottomnav %}
+<nav class="bottom-nav" aria-label="Alt menü">
+  <a href="/ilanlar/"><span aria-hidden="true">⌕</span>Keşfet</a>
+  <a href="/favoriler/"><span aria-hidden="true">♥</span>Favoriler</a>
+  <a href="/ilan-ver/" class="bottom-main"><span aria-hidden="true">＋</span>İlan ver</a>
+  <a href="/mesajlar/"><span aria-hidden="true">✉</span>Mesajlar{% if unread_messages %}<span class="count">{{ unread_messages }}<span class="sr"> okunmamış</span></span>{% endif %}</a>
+  <a href="/hesabim/"><span aria-hidden="true">☺</span>Hesabım</a>
+</nav>
+{% endblock %}
+</body>
+</html>

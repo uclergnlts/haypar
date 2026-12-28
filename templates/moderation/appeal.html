@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}İtiraz{% endblock %}
+{% block content %}
+<section class="narrow">
+  <h1>Yayından kaldırma kararı</h1>
+  <p>İlan: <strong>{{ listing.title }}</strong> · Durum: {{ listing.status_label }}</p>
+  {% if hide %}<p class="notice">Gerekçe: {{ hide.reason }} <span class="muted">({{ hide.created_at|daytime }})</span></p>{% endif %}
+  {% for a in appeals %}<div class="panel"><p><strong>İtirazın</strong> ({{ a.created_at|daytime }}): {{ a.note }}</p><p>Durum: <strong>{{ a.get_status_display }}</strong>{% if a.decision %} · Gerekçe: {{ a.decision }}{% endif %}</p></div>{% endfor %}
+  {% if can_appeal %}
+  {% include "components/errors.html" %}
+  <form method="post">{% csrf_token %}
+    <div class="field{% if errors.note %} has-error{% endif %}"><label for="alan-note">İtirazın</label><textarea id="alan-note" name="note" rows="5" maxlength="1000" required>{{ note }}</textarea><p class="help">İtirazını, kararı veren kişiden farklı bir yetkili inceler.</p>
+    {% if errors.note %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.note.0 }}</p>{% endif %}</div>
+    <button class="btn btn-primary">İtirazı gönder</button>
+  </form>
+  {% endif %}
+  <p><a href="/hesabim/ilanlar/?sekme=kapanan">İlanlarıma dön</a></p>
+</section>
+{% endblock %}

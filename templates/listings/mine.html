@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}İlanlarım{% endblock %}
+{% block content %}
+<div class="row"><h1>İlanlarım</h1><a class="btn btn-primary" href="/ilan-ver/">+ İlan ver</a></div>
+<nav class="tabs tabs-scroll" aria-label="İlan durumları">
+  {% for key, label, count in tabs %}<a href="?sekme={{ key }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }} ({{ count }})</a>{% endfor %}
+</nav>
+{% if items %}
+<ul class="mine plain">
+{% for item in items %}
+  <li class="mine-item">
+    <div class="mine-thumb">{% if item.cover %}<img src="{{ item.cover.thumb_url }}" alt="" width="120" height="90" loading="lazy">{% else %}<span class="card-noimg">{% if item.kind == "want" %}Talep{% else %}Fotoğraf yok{% endif %}</span>{% endif %}</div>
+    <div class="mine-body">
+      <h2>{% if item.is_public %}<a href="{{ item.get_absolute_url }}">{{ item.title }}</a>{% else %}{{ item.title|default:"Başlıksız taslak" }}{% endif %}</h2>
+      <p class="card-meta">{% if item.kind == "want" %}Alım talebi · {% endif %}{{ item.species.title }} · {{ item.qty }} {{ item.unit_label }}{% if item.price %} · {{ item.price.summary }}{% endif %}</p>
+      <p><span class="tag">{{ item.status_label }}</span>{% if item.days_left %} <span class="tag tag-warn">Yayın süresinin bitmesine {{ item.days_left }} gün kaldı</span>{% endif %}</p>
+      {% if item.status == "rejected" and item.reject_reason %}<p class="notice notice-error"><strong>Düzeltme nedeni:</strong> {{ item.reject_reason }}</p>{% endif %}
+      {% if item.status == "hidden" %}<p class="notice notice-error">Bu ilan moderatör tarafından yayından kaldırıldı. <a href="/itiraz/{{ item.pk }}/">Nedeni gör ve itiraz et</a></p>{% endif %}
+      <p class="mine-actions">
+        {% with st=item.effective_status %}
+        {% if st == "draft" or st == "rejected" or st == "active" or st == "pending" or st == "expired" or st == "withdrawn" %}<a class="btn btn-small" href="{{ item.edit_url }}{% if item.status == 'rejected' and item.reject_field %}?adim={{ item.reject_step }}{% endif %}">{% if st == "draft" %}Devam et{% elif st == "rejected" %}Düzelt{% else %}Düzenle{% endif %}</a>{% endif %}
+        {% if st == "expired" or st == "withdrawn" %}<a class="btn btn-small" href="{{ item.edit_url }}?adim=4">Yeniden incelemeye gönder</a>{% endif %}
+        {% if st == "active" %}<a class="btn btn-small" href="/hesabim/ilanlar/{{ item.pk }}/onay/?islem={% if item.kind == 'sale' %}sold{% else %}fulfilled{% endif %}">{% if item.kind == "sale" %}Satıldı{% else %}Talep karşılandı{% endif %}</a>{% endif %}
+        {% if st == "active" or st == "pending" %}<a class="btn btn-small" href="/hesabim/ilanlar/{{ item.pk }}/onay/?islem=withdraw">Geri çek</a>{% endif %}
+        {% if st == "draft" or st == "rejected" or st == "withdrawn" or st == "expired" or st == "sold" or st == "fulfilled" %}<a class="btn btn-small btn-danger" href="/hesabim/ilanlar/{{ item.pk }}/onay/?islem=delete">Sil</a>{% endif %}
+        {% endwith %}
+      </p>
+    </div>
+  </li>
+{% endfor %}
+</ul>
+{% else %}<div class="state"><p>Bu sekmede ilan yok.</p></div>{% endif %}
+{% endblock %}
