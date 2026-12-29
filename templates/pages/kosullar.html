@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="prose legal">
+<h1>Kullanım koşulları</h1>
+{% if APP_ENV != "production" %}<p class="notice notice-warn">Taslak metin. Köşeli parantezli yerler doldurulmadan ve hukuk incelemesi yapılmadan yürürlüğe girmez.</p>{% endif %}
+<p>Bu koşullar, {{ BRAND }} sitesini kullanan herkes için geçerlidir. Siteyi {{ OPERATOR_NAME|default:"[İşletenin adı ya da unvanı eklenecek]" }} işletir.</p>
+<h2>1. {{ BRAND }} ne yapar?</h2>
+<p>{{ BRAND }}, canlı hayvan satmak ve almak isteyenlerin ilan verdiği ve site içinden mesajlaştığı bir ilan sitesidir. Sitede sipariş verilmez, satış sözleşmesi kurulmaz ve ödeme yapılmaz. {{ BRAND }} satışın tarafı değildir. Kapora, ödeme ya da komisyon almaz.</p>
+<h2>2. Üyelik</h2>
+<ul><li>Üyelik ücretsizdir. Aynı üyelikle hem alabilir hem satabilirsin.</li><li>Üye olmak için 18 yaşını doldurmuş olmalısın.</li><li>İlan vermek ve mesaj göndermek için e-posta adresini doğrulaman gerekir.</li><li>Verdiğin bilgilerin doğru olmasından ve parolanı gizli tutmaktan sen sorumlusun.</li><li>E-posta doğrulaması yalnız adresin sana ait olduğunu gösterir. Kimlik, işletme ya da hayvan sağlığı güvencesi değildir.</li></ul>
+<h2>3. İlanlar</h2>
+<ul><li>İlanlar <a href="/kurallar/">ilan yayın kurallarına</a> uymalıdır. Bu kurallar koşulların bir parçasıdır.</li><li>Her ilanı yayından önce inceleriz. İnceleme, ilanın kurallara uygunluğuna bakar. Hayvanı, belgeleri ya da satıcının beyanını doğruladığımız anlamına gelmez.</li><li>İlanın doğruluğundan ve hayvanı satma yetkisinden ilan sahibi sorumludur.</li><li>Yüklediğin fotoğraf, video ve metinleri kullanma hakkına sahip olmalısın. Bunları ilanını sitede göstermek için saklamamıza, boyutlandırmamıza ve yayımlamamıza izin verirsin. İçeriğin sahibi sen kalırsın.</li></ul>
+<h2>4. Mesajlar</h2>
+<p>Mesajlar yalnız alım satım görüşmesi içindir. Hakaret, tehdit, dolandırıcılık girişimi ve toplu tanıtım mesajı yasaktır. Rahatsız eden üyeyi engelleyebilir, mesajı bildirebilirsin.</p>
+<h2>5. Yasak kullanımlar</h2>
+<ul><li>Yanıltıcı ya da başkasına ait ilan vermek</li><li>Çalıntı, kayıt dışı ya da satışı yasak hayvan sunmak</li><li>Başkasının hesabını kullanmak ya da başkası gibi davranmak</li><li>Siteyi otomatik araçlarla taramak, güvenlik önlemlerini aşmak ya da işleyişini bozmak</li></ul>
+<h2>6. Kural ihlali ve itiraz</h2>
+<p>Kurallara uymayan ilanı gerekçesini yazarak reddeder ya da yayından kaldırırız. Tekrarlanan ya da ağır ihlalde hesabı askıya alabiliriz. Yayından kaldırma kararına İlanlarım sayfasından, hesap askısına <a href="/iletisim/">İletişim ve başvuru</a> sayfasındaki kanaldan itiraz edebilirsin. İtirazı, kararı verenden farklı bir yetkili inceler.</p>
+<h2>7. Sorumluluk</h2>
+<ul><li>Hayvanın sağlığı, yaşı, ağırlığı, verimi ve belgeleri satıcının beyanıdır.</li><li>Satış, ödeme, teslimat ve nakilden alıcı ile satıcı sorumludur.</li><li>Bakım ya da arıza nedeniyle site geçici olarak kapanabilir.</li><li>Bu maddeler, kanunen kaldırılamayan ya da sınırlanamayan sorumluluğumuzu ve tüketici haklarını etkilemez.</li></ul>
+<h2>8. Hesabın kapatılması</h2>
+<p>Hesabını istediğin zaman Hesabımı kapat sayfasından kapatabilirsin. İlanların yayından kalkar ve konuşmaların salt okunur olur. Verilerine ne olduğu <a href="/gizlilik/">KVKK aydınlatma metninde</a> yazar.</p>
+<h2>9. Değişiklikler</h2>
+<p>Koşullar değişirse yeni sürümü bu sayfada yayımlarız. Önemli değişiklikleri yürürlükten önce üyelere bildiririz.</p>
+<h2>10. Uygulanacak hukuk</h2>
+<p>Bu koşullara Türkiye Cumhuriyeti hukuku uygulanır. Uyuşmazlıklarda Ankara mahkemeleri ve icra daireleri yetkilidir. Tüketicilerin kendi yerleşim yerlerindeki tüketici hakem heyetlerine ve mahkemelere başvurma hakkı saklıdır.</p>
+<p class="muted">Sürüm {{ rules_version }}</p>
+</article>
+{% endblock %}

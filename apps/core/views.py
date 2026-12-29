@@ -13,9 +13,11 @@ from .http import json_error, wants_json
 
 PAGES = {
     "guvenlik": ("Güvenli alışveriş", "pages/guvenlik.html"),
-    "kurallar": ("Yayın kuralları", "pages/kurallar.html"),
-    "gizlilik": ("Gizlilik ve kişisel veriler", "pages/gizlilik.html"),
-    "iletisim": ("İletişim", "pages/iletisim.html"),
+    "kosullar": ("Kullanım koşulları", "pages/kosullar.html"),
+    "cerezler": ("Çerez politikası", "pages/cerezler.html"),
+    "kurallar": ("İlan yayın kuralları", "pages/kurallar.html"),
+    "gizlilik": ("KVKK aydınlatma metni", "pages/gizlilik.html"),
+    "iletisim": ("İletişim ve başvuru", "pages/iletisim.html"),
 }
 
 
@@ -85,7 +87,7 @@ def sitemap(request):
     """Yalnız aktif ilanlar ve sabit sayfalar."""
     from apps.listings.selectors import public
 
-    urls = ["/", "/ilanlar/", "/talepler/", "/guvenlik/", "/kurallar/", "/gizlilik/", "/iletisim/"]
+    urls = ["/", "/ilanlar/", "/talepler/", "/guvenlik/", "/kosullar/", "/kurallar/", "/gizlilik/", "/cerezler/", "/iletisim/"]
     rows = []
     if settings.IS_PRODUCTION:
         for listing in public().only("id", "slug", "kind", "updated_at").order_by("-published_at")[:20000]:
@@ -105,8 +107,8 @@ def manifest(request):
             "short_name": settings.BRAND_NAME,
             "start_url": "/",
             "display": "standalone",
-            "background_color": "#FAF9F5",
-            "theme_color": "#14533D",
+            "background_color": "#FFFFFF",
+            "theme_color": "#FFFFFF",
             "lang": "tr",
             "icons": [
                 {"src": "/static/img/logo.svg", "sizes": "any", "type": "image/svg+xml"},

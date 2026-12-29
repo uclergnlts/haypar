@@ -1,6 +1,6 @@
 # Haypar
 
-Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.4.0, yerel teslim.
+Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.5.0, yerel teslim.
 
 Haypar yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
 
@@ -84,7 +84,7 @@ Tarayıcı testleri için bir kez `.venv/bin/playwright install chromium webkit`
 
 Moderatör ve yönetici girişten sonra `/yonetim/` için 6 haneli kod ister. Kodu `make otp user=denetci` verir, ya da `make demo` çıktısındaki anahtarı bir doğrulama uygulamasına ekleyebilirsin.
 
-Demo verisi yalnız `APP_ENV=local` ve `DEMO_ENABLED=1` iken yüklenir. Her sayfada “Demo verisi” bandı görünür. Demo görselleri uygulamanın çizdiği basit çizimlerdir, gerçek fotoğraf ya da gerçek kişi verisi yoktur.
+Demo verisi yalnız `APP_ENV=local` ve `DEMO_ENABLED=1` iken yüklenir. Her sayfada “Demo verisi” bandı görünür. Demo fotoğrafları açık lisanslı örneklerdir (NOTICE.md), gerçek kişi verisi yoktur.
 
 ## Ayarlar
 
@@ -97,7 +97,8 @@ Tümü `.env.example` içinde açıklamalıdır.
 | `DATABASE_URL` | `postgresql://kullanici:parola@sunucu:5432/veritabani` |
 | `PUBLIC_ORIGIN`, `ALLOWED_HOSTS` | Sitenin adresi ve kabul edilen alan adları |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_TLS`, `FROM_EMAIL` | E-posta gönderimi |
-| `SUPPORT_EMAIL`, `BRAND_NAME` | İletişim sayfası ve marka adı |
+| `SUPPORT_EMAIL`, `SUPPORT_PHONE`, `BRAND_NAME` | İletişim bilgisi ve marka adı |
+| `OPERATOR_NAME`, `HOSTING_PROVIDER`, `MAIL_PROVIDER`, `TRANSFER_NOTE` | Yasal metinlerde görünen işletme bilgileri, canlıda zorunlu |
 | `MEDIA_ROOT` | Özel medya dizini. Web sunucusundan doğrudan sunulmaz |
 | `DEMO_ENABLED` | Demo bandı ve demo komutu |
 | `RETENTION_DAYS` | Kapanan hesap verisinin saklanma süresi (gün) |

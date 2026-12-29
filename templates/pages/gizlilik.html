@@ -1,24 +1,28 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<article class="narrow prose">
-  <h1>Gizlilik ve kişisel veriler</h1>
-  {% if APP_ENV != "production" %}<p class="notice notice-warn">Deneme ortamı. Bu metin ürünün nasıl çalıştığını anlatır, hukuki uygunluk belgesi değildir. Canlıya çıkmadan önce veri sorumlusu bilgileri, saklama süreleri ve metinler işletme sorumlusunca onaylanmalıdır.</p>{% endif %}
-  <h2>Hangi verileri tutuyoruz?</h2>
-  <ul>
-    <li>Hesap: e-posta adresi, görünen ad, isteğe bağlı çiftlik adı ve tanıtım, parola özeti.</li>
-    <li>İlanlar: yazdığın bilgiler, ilçe düzeyinde konum, yüklediğin fotoğraf ve video. Fotoğraflar yeniden kodlanır, konum ve cihaz bilgisi (EXIF) silinir.</li>
-    <li>Mesajlar: site içi konuşmaların. Yalnız konuşmanın iki tarafı görür. Bir mesajı şikâyet edersen moderatör yalnız o mesajı görür.</li>
-    <li>İşlem kayıtları: ilan durumu değişiklikleri ve moderasyon kararları.</li>
-  </ul>
-  <h2>Neleri tutmuyoruz?</h2>
-  <p>Konum izni istemeyiz. Ödeme bilgisi almayız. E-posta adresin diğer üyelere gösterilmez. Ölçüm kayıtlarında mesaj içeriği ya da iletişim bilgisi yer almaz.</p>
-  <h2>Haklarını nasıl kullanırsın?</h2>
-  <ul>
-    <li><a href="/hesabim/veri/">Verilerimi iste</a>: parolanı doğrulayarak verilerinin bir kopyasını indirirsin.</li>
-    <li><a href="/hesabim/kapat/">Hesabı kapat</a>: oturumların sonlanır, ilanların yayından kalkar, iletişim durur. Saklama süresi dolunca kayıtların anonimleştirilir. Açık bir itiraz varsa ilgili kayıt sonuçlanana kadar korunur.</li>
-  </ul>
-  <h2>İletişim</h2>
-  <p>Kişisel verilerinle ilgili başvurular için <a href="/iletisim/">iletişim sayfasına</a> bak.</p>
+<article class="prose legal">
+<h1>KVKK aydınlatma metni</h1>
+{% if APP_ENV != "production" %}<p class="notice notice-warn">Taslak metin. Köşeli parantezli yerler doldurulmadan ve hukuk incelemesi yapılmadan yürürlüğe girmez.</p>{% endif %}
+<p>Bu metin, 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun (KVKK) 10. maddesi uyarınca {{ BRAND }}’ın hangi kişisel verileri neden işlediğini anlatır. Okuman yeterlidir, onaylaman istenmez.</p>
+<h2>1. Veri sorumlusu</h2>
+<p>{{ OPERATOR_NAME|default:"[İşletenin adı ya da unvanı eklenecek]" }}, {{ OPERATOR_PLACE }}. Telefon: {{ SUPPORT_PHONE }}. E-posta: {{ SUPPORT_EMAIL|default:"[destek e-postası eklenecek]" }}.</p>
+<h2>2. İşlenen veriler, amaçlar ve hukuki sebepler</h2>
+<table class="table"><caption class="sr">İşlenen veriler</caption><thead><tr><th scope="col">Veri</th><th scope="col">Neden işliyoruz?</th><th scope="col">Hukuki sebep (KVKK m. 5/2)</th></tr></thead><tbody><tr><td>E-posta, görünen ad, parola özeti, e-posta doğrulama zamanı</td><td>Üyeliği kurmak, girişi ve hesabı korumak</td><td>Sözleşmenin kurulması ve ifası (c)</td></tr><tr><td>İsteğe bağlı çiftlik adı ve tanıtım</td><td>Herkese açık profilinde göstermek</td><td>Sözleşmenin ifası (c)</td></tr><tr><td>İlan bilgileri, ilçe, fotoğraf ve video</td><td>İlanı incelemek ve yayımlamak</td><td>Sözleşmenin ifası (c)</td></tr><tr><td>Site içi mesajlar</td><td>Alıcı ile satıcının görüşmesini sağlamak</td><td>Sözleşmenin ifası (c)</td></tr><tr><td>Favoriler, engellemeler, bildirimler ve bildirim tercihleri</td><td>İstediğin özellikleri çalıştırmak, uygun ilanı haber vermek</td><td>Sözleşmenin ifası (c)</td></tr><tr><td>Şikâyetler, itirazlar, moderasyon ve işlem kayıtları</td><td>Kötüye kullanımı önlemek, itirazı sonuçlandırmak, kararı ispatlamak</td><td>Bir hakkın tesisi, kullanılması veya korunması (e), meşru menfaat (f)</td></tr><tr><td>IP adresinden üretilen kısa süreli sayaç ve teknik hata kayıtları</td><td>Parola denemelerini ve aşırı istekleri sınırlamak, arızayı gidermek</td><td>Meşru menfaat (f)</td></tr><tr><td>Site kullanım kayıtları (ilan görüntüleme gibi olaylar, üye numarası, zaman)</td><td>Siteyi ölçmek ve iyileştirmek</td><td>Meşru menfaat (f)</td></tr></tbody></table>
+<p>Fotoğraflarını yeniden kodlar, içindeki konum ve cihaz bilgisini sileriz. Konum izni istemeyiz, ödeme bilgisi almayız. Ölçüm kayıtlarında mesaj içeriği bulunmaz.</p>
+<h2>3. Nasıl topluyoruz?</h2>
+<p>Verileri, doldurduğun formlar, yüklediğin dosyalar, gönderdiğin mesajlar ve sitenin otomatik oluşturduğu teknik kayıtlar yoluyla elektronik ortamda toplarız.</p>
+<h2>4. Kim görebilir, kime aktarılır?</h2>
+<ul><li><b>Herkes:</b> yayındaki ilanın, görünen adın, varsa çiftlik adın ve tanıtımın. E-posta adresin gösterilmez.</li><li><b>Konuştuğun üye:</b> aranızdaki mesajlar. Bir mesaj bildirilirse yetkili yalnız o mesajı görür.</li><li><b>Hizmet sağlayıcılar:</b> barındırma için {{ HOSTING_PROVIDER|default:"[barındırma sağlayıcısı ve ülkesi eklenecek]" }}, e-posta gönderimi için {{ MAIL_PROVIDER|default:"[e-posta sağlayıcısı ve ülkesi eklenecek]" }}.</li><li><b>Yetkili kurumlar:</b> kanunen istendiğinde, yalnız istenen kapsamda.</li></ul>
+<p>Verilerini satmayız ve reklam amacıyla paylaşmayız.</p>
+<p><b>Yurt dışına aktarım:</b> {{ TRANSFER_NOTE|default:"[sunucuların ülkesine göre eklenecek]" }}</p>
+<h2>5. Ne kadar saklıyoruz?</h2>
+<table class="table"><caption class="sr">Saklama süreleri</caption><thead><tr><th scope="col">Veri</th><th scope="col">Süre</th></tr></thead><tbody><tr><td>Hesap, ilanlar, mesajlar, favoriler, engellemeler ve bildirimler</td><td>Hesap açık olduğu sürece ve kapandıktan sonra {{ RETENTION_DAYS }} gün</td></tr><tr><td>Site kullanım kayıtları</td><td>{{ RETENTION_DAYS }} gün</td></tr><tr><td>Doğrulama ve parola sıfırlama bağlantıları</td><td>Süresi dolduktan sonra 7 gün</td></tr><tr><td>İstek sayaçları</td><td>2 gün</td></tr></tbody></table>
+<p>Hesabın kapandıktan {{ RETENTION_DAYS }} gün sonra ilanlarını, favorilerini, engellemelerini ve bildirimlerini siler, mesaj metinlerini kaldırır, hesabını anonimleştiririz. Açık bir itirazın varsa sonuçlanana kadar bekleriz. Moderasyon kararlarının kaydı, adını ve e-posta adresini içermeden saklanır. Kanunun daha uzun süre öngördüğü kayıtları o süre boyunca saklarız.</p>
+<h2>6. Hakların</h2>
+<p>KVKK’nın 11. maddesi uyarınca şu haklara sahipsin:</p>
+<ul><li>Verinin işlenip işlenmediğini öğrenmek, işlenmişse bilgi istemek</li><li>İşleme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenmek</li><li>Yurt içinde ya da dışında aktarıldığı kişileri bilmek</li><li>Eksik ya da yanlış verinin düzeltilmesini istemek</li><li>Kanundaki şartlar oluştuğunda silinmesini ya da yok edilmesini istemek</li><li>Düzeltme ve silmenin, verinin aktarıldığı kişilere bildirilmesini istemek</li><li>Yalnız otomatik analizle aleyhine çıkan bir sonuca itiraz etmek</li><li>Kanuna aykırı işleme yüzünden uğradığın zararın giderilmesini istemek</li></ul>
+<p>Verilerinin kopyasını <a href="/hesabim/veri/">Verilerimi iste</a> sayfasından indirebilir, üyeliğini <a href="/hesabim/kapat/">Hesabımı kapat</a> sayfasından sonlandırabilirsin. Diğer istekler için <a href="/iletisim/">İletişim ve başvuru</a> sayfasına bak.</p>
+<p class="muted">Sürüm {{ rules_version }}</p>
 </article>
 {% endblock %}

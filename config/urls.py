@@ -12,6 +12,8 @@ urlpatterns = [
     path("sitemap.xml", core.sitemap),
     path("manifest.webmanifest", core.manifest),
     path("guvenlik/", core.page, {"slug": "guvenlik"}),
+    path("kosullar/", core.page, {"slug": "kosullar"}),
+    path("cerezler/", core.page, {"slug": "cerezler"}),
     path("kurallar/", core.page, {"slug": "kurallar"}),
     path("gizlilik/", core.page, {"slug": "gizlilik"}),
     path("iletisim/", core.page, {"slug": "iletisim"}),

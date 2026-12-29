@@ -1,26 +1,19 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<article class="narrow prose">
-  <h1>Yayın kuralları</h1>
-  <p class="muted">Sürüm {{ rules_version }}{% if APP_ENV != "production" %} · Deneme ortamı metni. Canlıya çıkmadan önce işletme sorumlusu tarafından onaylanmalıdır.{% endif %}</p>
-  <h2>Kimler ilan verebilir?</h2>
-  <p>E-postasını doğrulamış her üye satılık ilan ve alım talebi verebilir. Bir üyenin aynı anda en çok 30 yayında ya da incelemede kaydı olabilir.</p>
-  <h2>Hangi hayvanlar?</h2>
-  <p>Yalnız sığır, koyun, keçi, tavuk, hindi, kaz, ördek ve bıldırcın ilanı verilebilir. Başka tür eklenemez.</p>
-  <h2>İlan içeriği</h2>
-  <ul>
-    <li>Bilgiler doğru ve güncel olmalı. Fiyat her zaman görünür, gizlenemez.</li>
-    <li>Satılık ilanda en az 1, en çok 10 fotoğraf bulunur. İstersen en çok 30 saniyelik tek video ekleyebilirsin.</li>
-    <li>Başlık ve açıklamada telefon, e-posta, dış bağlantı, kapora ya da ön ödeme isteği yer alamaz.</li>
-    <li>Konum yalnız ilçe düzeyinde gösterilir.</li>
-    <li>Başkasına ait fotoğraf ya da metin kullanma.</li>
-  </ul>
-  <h2>İnceleme ve süre</h2>
-  <p>Her ilan yayından önce incelenir. Onaylanan ilan 30 gün yayında kalır, süre dolunca yeniden incelemeye gönderilebilir. Yayındaki ilanı düzenlersen yeniden onaylanana kadar görünmez.</p>
-  <h2>Kural ihlali</h2>
-  <p>Kurallara uymayan ilan gerekçesiyle reddedilir ya da yayından kaldırılır. Yayından kaldırma kararına ilan sahibi itiraz edebilir, itirazı farklı bir yetkili inceler. Tekrarlanan ihlalde hesap askıya alınabilir.</p>
-  <h2>Sorumluluk</h2>
-  <p>Satış ve teslimat tarafların sorumluluğundadır. {{ BRAND }} satışa taraf değildir, ödeme almaz ve aracılık etmez. Hayvan satışı ve nakliyle ilgili yasal yükümlülükler alıcı ve satıcıya aittir.</p>
+<article class="prose legal">
+<h1>İlan yayın kuralları</h1>
+<p>E-postasını doğrulayan her üye satılık ilan ve alım talebi verebilir. Her ilan yayından önce incelenir.</p>
+<h2>Hangi hayvanlar?</h2>
+<p>Yalnız sığır, koyun, keçi, tavuk, hindi, kaz, ördek ve bıldırcın ilanı verilebilir.</p>
+<h2>İlanda ne olmalı?</h2>
+<ul><li>Bilgiler doğru ve güncel olmalı. Fiyat her zaman görünür.</li><li>Satılık ilanda 1 ile 10 arasında fotoğraf bulunur. En çok 30 saniyelik tek video eklenebilir.</li><li>Fotoğraf ve video satılan hayvana ait olmalı.</li><li>Kanunen küpelenmesi ve kaydı gereken hayvan, küpeli ve kayıtlı olmalı.</li></ul>
+<h2>İlanda ne olamaz?</h2>
+<ul><li>Telefon, e-posta ya da dış bağlantı</li><li>Kapora ya da ön ödeme isteği</li><li>Başkasına ait fotoğraf ya da metin</li><li>Hasta, çalıntı, kayıt dışı ya da nakli yasaklanmış hayvan</li><li>Hayvana kötü muamele içeren görüntü</li><li>Doğrulanamayan sağlık ya da verim garantisi</li></ul>
+<h2>Süre ve sınırlar</h2>
+<ul><li>Onaylanan ilan 30 gün yayında kalır. Sonra yeniden incelemeye gönderilebilir.</li><li>Yayındaki ilanı düzenlersen, yeniden onaylanana kadar görünmez.</li><li>Bir üyenin aynı anda yayında ya da incelemede en çok 30 kaydı olabilir.</li><li>Konum yalnız ilçe düzeyinde gösterilir.</li></ul>
+<h2>Kural ihlali</h2>
+<p>Kurallara uymayan ilan gerekçesiyle reddedilir ya da yayından kaldırılır. Yayından kaldırma kararına itiraz edebilirsin, itirazı farklı bir yetkili inceler. Tekrarlanan ihlalde hesap askıya alınabilir.</p>
+<p class="muted">Sürüm {{ rules_version }}</p>
 </article>
 {% endblock %}

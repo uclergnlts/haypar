@@ -70,13 +70,10 @@ FILLERS = [
     ("duck", "melez", "meat", "mixed", 25, (90, 120), True, 480, "cihanbeyli", "Cihanbeyli’de 25 adet besilik ördek"),
     ("quail", "diger", "egg", "female", 200, (60, 90), True, 85, "yozgat", "Yozgat’ta 200 adet yumurtacı bıldırcın"),
 ]
-COLORS = {
-    "sheep": ((244, 240, 228), (90, 80, 70)), "cattle": ((150, 95, 60), (250, 245, 235)), "goat": ((200, 190, 170), (70, 60, 50)),
-    "chicken": ((230, 150, 70), (170, 40, 30)), "turkey": ((110, 80, 60), (170, 40, 30)), "goose": ((245, 245, 245), (240, 150, 40)),
-    "duck": ((250, 235, 170), (240, 150, 40)), "quail": ((170, 140, 100), (90, 70, 50)),
-}  # fmt: skip
-MAMMALS = {"sheep", "cattle", "goat"}
-_DRAWINGS = Path(tempfile.gettempdir()) / "haypar-demo-cizim"
+# Açık lisanslı örnek fotoğraflar, kaynaklar NOTICE.md'de. Fotoğrafı olmayan türde sade bir yer tutucu çizilir.
+PHOTO_DIR = Path(__file__).resolve().parent / "demo_photos"
+PHOTOS = {"cattle": "sigir", "sheep": "koyun", "goat": "keci", "chicken": "tavuk"}
+_DRAWINGS = Path(tempfile.gettempdir()) / "haypar-demo-gorsel"
 _VIDEO = _DRAWINGS / "video"
 
 
@@ -89,41 +86,14 @@ def allowed():
 
 
 def draw(species, variant):
-    """Yerelde üretilen basit tür çizimi. Gerçek fotoğraf izlenimi vermez."""
-    skies = [(214, 232, 240), (236, 228, 208), (222, 236, 214), (240, 222, 214)]
-    body, detail = COLORS[species]
-    img = Image.new("RGB", (1600, 1200), skies[variant % len(skies)])
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 820, 1600, 1200], fill=(96, 150, 84))
-    for x in range(0, 1600, 80):
-        d.line([x, 830 + (x % 160) // 8, x + 40, 800], fill=(70, 120, 62), width=6)
-    shift = (variant % 3) * 60
-    if species in MAMMALS:
-        for x in (520, 640, 900, 1020):
-            d.rectangle([x + shift, 760, x + 44 + shift, 980], fill=detail if species != "cattle" else body)
-        d.ellipse([440 + shift, 470, 1140 + shift, 840], fill=body, outline=(60, 50, 40), width=6)
-        d.ellipse([1040 + shift, 400, 1260 + shift, 620], fill=detail if species == "sheep" else body, outline=(60, 50, 40), width=6)
-        d.ellipse([1180 + shift, 470, 1204 + shift, 494], fill=(20, 20, 20))
-        if species == "cattle":
-            d.ellipse([620 + shift, 540, 800 + shift, 700], fill=detail)
-            d.ellipse([860 + shift, 600, 980 + shift, 720], fill=detail)
-        if species == "goat":
-            d.polygon([(1100 + shift, 410), (1080 + shift, 310), (1130 + shift, 400)], fill=(60, 50, 40))
-            d.polygon([(1180 + shift, 410), (1200 + shift, 310), (1150 + shift, 400)], fill=(60, 50, 40))
-    else:
-        d.rectangle([760 + shift, 800, 776 + shift, 960], fill=detail)
-        d.rectangle([860 + shift, 800, 876 + shift, 960], fill=detail)
-        d.ellipse([600 + shift, 520, 1040 + shift, 860], fill=body, outline=(60, 50, 40), width=6)
-        d.ellipse([960 + shift, 380, 1140 + shift, 560], fill=body, outline=(60, 50, 40), width=6)
-        d.polygon([(1130 + shift, 450), (1220 + shift, 480), (1130 + shift, 510)], fill=detail)
-        d.ellipse([1060 + shift, 440, 1084 + shift, 464], fill=(20, 20, 20))
-        d.polygon([(600 + shift, 600), (480 + shift, 520), (620 + shift, 700)], fill=body, outline=(60, 50, 40))
-    try:
-        font = ImageFont.load_default(size=72)
-    except TypeError:
-        font = ImageFont.load_default()
-    d.rectangle([40, 40, 420, 150], fill=(246, 199, 100))
-    d.text((64, 52), "DEMO", fill=(23, 47, 38), font=font)
+    """Türün örnek fotoğrafı. Fotoğraf yoksa tür adını yazan sade görsel."""
+    files = sorted(PHOTO_DIR.glob(f"{PHOTOS[species]}-*.jpg")) if species in PHOTOS else []
+    if files:
+        with Image.open(files[variant % len(files)]) as photo:
+            return photo.convert("RGB")
+    img = Image.new("RGB", (1600, 1200), (232, 239, 233))
+    label = Species.objects.get(slug=species).title
+    ImageDraw.Draw(img).text((800, 600), f"{label}, örnek ilan", fill=(63, 102, 82), font=ImageFont.load_default(size=150), anchor="mm")
     return img
 
 
@@ -133,9 +103,9 @@ def _ensure_image(listing, index):
     if media and media.state == "ready" and store.variant_path(media, "480").exists():
         return
     key = media.private_key if media else store.new_key()
-    variant = (index + listing.qty) % 4
+    variant = (index + listing.pk.int) % 4
     cached = _DRAWINGS / f"{listing.species.slug}-{variant}"
-    if not (cached / "480.jpg").exists():  # aynı çizim süreç boyunca bir kez üretilir
+    if not (cached / "480.jpg").exists():  # aynı görsel süreç boyunca bir kez üretilir
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "cizim.png"
             draw(listing.species.slug, variant).save(source, "PNG")
@@ -145,7 +115,7 @@ def _ensure_image(listing, index):
     size = sum(f.stat().st_size for f in target.iterdir())
     Media.objects.update_or_create(
         pk=media_id,
-        defaults={"listing": listing, "kind": "image", "position": index, "private_key": key, "state": "ready", "bytes": size, "alt": f"{listing.species.title} demo çizimi"},
+        defaults={"listing": listing, "kind": "image", "position": index, "private_key": key, "state": "ready", "bytes": size, "alt": f"{listing.species.title} örnek görseli"},
     )
 
 

@@ -5,7 +5,7 @@ x-app: &app
   build:
     context: .
     target: base
-  image: haypar-app:1.4.0
+  image: haypar-app:1.5.0
   env_file: .env
   environment: &app-env
     DATABASE_URL: postgresql://haypar:${POSTGRES_PASSWORD:?make setup calistir}@db:5432/haypar
@@ -80,7 +80,7 @@ services:
     build:
       context: .
       target: dev
-    image: haypar-dev:1.4.0
+    image: haypar-dev:1.5.0
     profiles: ["test"]
     env_file: .env
     environment:

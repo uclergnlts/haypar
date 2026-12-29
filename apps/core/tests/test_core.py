@@ -118,7 +118,7 @@ class HttpTests(TestCase):
         self.assertIn("Disallow: /\n", Client().get("/robots.txt").content.decode())
 
     def test_sabit_sayfalar(self):
-        for path in ("/guvenlik/", "/kurallar/", "/gizlilik/", "/iletisim/"):
+        for path in ("/guvenlik/", "/kosullar/", "/cerezler/", "/kurallar/", "/gizlilik/", "/iletisim/"):
             response = Client().get(path)
             self.assertEqual(response.status_code, 200, path)
             self.assertNotContains(response, "A.Ş.")
@@ -134,10 +134,10 @@ class ProductionGuardTests(SimpleTestCase):
     def test_eksik_sir_demo_debug_ve_ornek_alan_adi_durdurur(self):
         good = {
             "SECRET_KEY": "k" * 60, "ALLOWED_HOSTS": "pazar.gercek-alan.tr", "PUBLIC_ORIGIN": "https://pazar.gercek-alan.tr", "SMTP_HOST": "smtp.gercek-alan.tr",
-            "FROM_EMAIL": "bilgi@gercek-alan.tr", "SUPPORT_EMAIL": "destek@gercek-alan.tr", "MEDIA_ROOT": "/tmp/haypar-prod-media-test", "DEBUG": "0", "DEMO_ENABLED": "0", "STATIC_ROOT": "/tmp/haypar-prod-static-test",
+            "FROM_EMAIL": "bilgi@gercek-alan.tr", "SUPPORT_EMAIL": "destek@gercek-alan.tr", "OPERATOR_NAME": "Deneme", "HOSTING_PROVIDER": "Deneme", "MAIL_PROVIDER": "Deneme", "TRANSFER_NOTE": "Deneme", "MEDIA_ROOT": "/tmp/haypar-prod-media-test", "DEBUG": "0", "DEMO_ENABLED": "0", "STATIC_ROOT": "/tmp/haypar-prod-static-test",
         }  # fmt: skip
         self.assertEqual(self._run(**good).returncode, 0)
-        for change in ({"SECRET_KEY": ""}, {"DEMO_ENABLED": "1"}, {"DEBUG": "1"}, {"ALLOWED_HOSTS": "example.com"}, {"PUBLIC_ORIGIN": "http://pazar.gercek-alan.tr"}, {"SMTP_HOST": ""}, {"SUPPORT_EMAIL": "destek@example.com"}):
+        for change in ({"SECRET_KEY": ""}, {"DEMO_ENABLED": "1"}, {"DEBUG": "1"}, {"ALLOWED_HOSTS": "example.com"}, {"PUBLIC_ORIGIN": "http://pazar.gercek-alan.tr"}, {"SMTP_HOST": ""}, {"OPERATOR_NAME": ""}, {"TRANSFER_NOTE": ""}, {"SUPPORT_EMAIL": "destek@example.com"}):
             result = self._run(**{**good, **change})
             self.assertNotEqual(result.returncode, 0, change)
             self.assertIn("Canlı ortam başlatılamaz", result.stderr)

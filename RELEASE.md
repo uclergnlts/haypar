@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sürüm | 1.4.0 (git etiketi `v1.4.0`). 1.1.0: 81 ilin 973 ilçesi eklendi. 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi. 1.3.0: ilçe koordinatları eklendi. 1.3.1: güvenlik denetimi, rapor `docs/GUVENLIK.md`. 1.4.0: ad Haypar oldu |
+| Sürüm | 1.5.0. 1.1.0: 81 ilin 973 ilçesi eklendi. 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi. 1.3.0: ilçe koordinatları eklendi. 1.3.1: güvenlik denetimi, rapor `docs/GUVENLIK.md`. 1.4.0: ad Haypar oldu. 1.5.0: yeni tasarım ve yasal sayfalar |
 | Tarih | 29 Aralık 2026 |
 | Yayın kararı | **Yerel teslim.** Herkese açık dağıtım yapılmadı, yetki varsayılmadı |
 | Çalışan adres | http://localhost:8000 (yerel) |

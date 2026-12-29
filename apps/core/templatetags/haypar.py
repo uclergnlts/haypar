@@ -1,7 +1,9 @@
 from django import template
 from django.utils import timezone
 from django.utils.html import format_html
+from django.utils.safestring import mark_safe
 
+from apps.core.icons import ICONS
 from apps.core.money import format_kurus
 
 register = template.Library()
@@ -50,6 +52,12 @@ def get(mapping, key):
 def first_error(errors, key):
     value = (errors or {}).get(key)
     return value[0] if value else ""
+
+
+@register.simple_tag
+def icon(name, extra=""):
+    """Süs ikonu. Ekran okuyucuya kapalıdır, anlamı yanındaki yazı ya da aria-label taşır."""
+    return format_html('<svg class="i{}" viewBox="0 0 24 24" aria-hidden="true">{}</svg>', f" {extra}" if extra else "", mark_safe(ICONS[name]))  # noqa: S308 - sabit sözlük
 
 
 @register.simple_tag

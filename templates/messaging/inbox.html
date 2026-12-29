@@ -20,7 +20,7 @@
   </nav>
   {% if active %}
   <section class="chat-pane" aria-label="Konuşma">
-    <p class="chat-back"><a href="/mesajlar/">‹ Tüm konuşmalar</a></p>
+    <p class="chat-back"><a href="/mesajlar/">{% icon "chevron-left" "i-s" %}Tüm konuşmalar</a></p>
     <header class="chat-head">
       <div>
         <h2>{{ active.partner.public_name }}</h2>
