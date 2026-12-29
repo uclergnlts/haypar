@@ -160,6 +160,8 @@ class PriceForm(BaseForm):
             self.add_error("district", "Bu ilçe seçilen ile ait değil.")
         if listing.kind == WANT:
             data["split"], data["price_mode"] = False, "unit"
+            if data.get("radius_km") and district and not district.has_coords:
+                self.add_error("radius_km", "Bu ilçe için mesafe verisi yok. “Yalnız kendi ilçem” seç.")
         elif listing.qty == 1:
             data["split"], data["price_mode"] = False, "unit"
         else:

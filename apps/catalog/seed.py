@@ -39,3 +39,30 @@ def apply(Province, Species, Breed):
         species, _ = Species.objects.update_or_create(slug=slug, defaults={"title": title, "group": group, "position": position})
         for index, (breed_slug, breed_title) in enumerate(breeds + COMMON_BREEDS):
             Breed.objects.update_or_create(species=species, slug=breed_slug, defaults={"title": breed_title, "position": index})
+
+
+# Kaynak: github.com/volkansenturk/turkiye-iller-ilceler, commit a518acb (2019). Liste DASK adres kodu sisteminden derlenmiş.
+DISTRICT_SOURCE = "turkiye-iller-ilceler@a518acb"
+
+
+def district_rows():
+    """Paketle gelen ilçe listesi: (il kodu, ad). Koordinat içermez."""
+    import csv
+    from pathlib import Path
+
+    path = Path(__file__).resolve().parent / "data" / "ilceler.csv"
+    with open(path, encoding="utf-8", newline="") as handle:
+        return [(row["province_code"], row["name"]) for row in csv.DictReader(handle)]
+
+
+def apply_districts(Province, District):
+    """Eksik ilçeleri ekler. Var olan kaydın koordinatına ve kaynağına dokunmaz."""
+    provinces = {p.code: p for p in Province.objects.all()}
+    existing = set(District.objects.values_list("province__code", "name"))
+    new = [
+        District(province=provinces[code], name=name, source_version=DISTRICT_SOURCE)
+        for code, name in district_rows()
+        if code in provinces and (code, name) not in existing
+    ]
+    District.objects.bulk_create(new)
+    return len(new)

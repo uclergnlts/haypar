@@ -122,9 +122,10 @@ class DemoTransactionTestCase(DemoMixin, TransactionTestCase):
     def setUp(self):
         super().setUp()
         from apps.catalog import seed
-        from apps.catalog.models import Breed, Province, Species
+        from apps.catalog.models import Breed, District, Province, Species
 
         seed.apply(Province, Species, Breed)  # TransactionTestCase tabloları boşaltır
+        seed.apply_districts(Province, District)
         clear_cache()
         self.seed()
 

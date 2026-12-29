@@ -20,7 +20,7 @@ from django_otp.plugins.otp_totp.models import TOTPDevice  # noqa: E402
 from playwright.sync_api import expect, sync_playwright  # noqa: E402
 
 from apps.catalog import seed  # noqa: E402
-from apps.catalog.models import Breed, Province, Species  # noqa: E402
+from apps.catalog.models import Breed, District, Province, Species  # noqa: E402
 from apps.catalog.selectors import clear_cache  # noqa: E402
 from tests.base import PASSWORD, DemoMixin  # noqa: E402
 
@@ -67,6 +67,7 @@ class BrowserCase(DemoMixin, StaticLiveServerTestCase):
     def setUp(self):
         super().setUp()
         seed.apply(Province, Species, Breed)  # canlı sunucu testleri tabloları boşaltır
+        seed.apply_districts(Province, District)
         clear_cache()
         self.seed()
         mail.outbox = []

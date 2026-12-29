@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sürüm | 1.0.0 (git etiketi `v1.0.0`) |
+| Sürüm | 1.1.0 (git etiketi `v1.1.0`). 1.0.0'a göre fark: 81 ilin 973 ilçesi eklendi |
 | Tarih | 29 Aralık 2026 |
 | Yayın kararı | **Yerel teslim.** Herkese açık dağıtım yapılmadı, yetki varsayılmadı |
 | Çalışan adres | http://localhost:8000 (yerel) |
@@ -17,11 +17,11 @@ Ortam: Linux x86_64, 4 çekirdek, Python 3.12.3, PostgreSQL 16.16, Django 5.2, C
 
 | Küme | Komut | Geçti | Kaldı | Çalıştırılamadı |
 |---|---|---|---|---|
-| Birim ve PostgreSQL entegrasyon | `make local-test` (apps) | 122 | 0 | 0 |
+| Birim ve PostgreSQL entegrasyon | `make local-test` (apps) | 129 | 0 | 0 |
 | Kabul K01–K20 | `make local-test` (tests.acceptance) | 25 | 0 | 0 |
 | Gerçek tarayıcı, Chromium | `make local-e2e E2E_BROWSERS=chromium` | 13 | 0 | 0 |
 | Gerçek tarayıcı, WebKit | `make local-e2e E2E_BROWSERS=webkit` | 0 | 0 | 13 |
-| **Toplam** | | **160** | **0** | **13** |
+| **Toplam** | | **167** | **0** | **13** |
 
 K01–K20 satırlarının her biri ayrı kimlikli testtir (`tests/acceptance/test_kabul.py`, sınıflar `K01`…`K20`). K02, K03, K04, K07, K10, K18, K19 ve K20 ayrıca gerçek tarayıcıda da denenir (`tests/e2e/test_tarayici.py`, `test_t_k…`). K18 üç ayrı tarayıcı oturumuyla (satıcı, alıcı, bağımsız moderatör) ve bir anonim ziyaretçiyle baştan sona çalışır.
 
@@ -70,7 +70,8 @@ Gerçek ölçümdür, hedef değildir. Hedef p95 500 ms ve sayfa başına en ço
 
 ## Bilinen sorunlar
 
-- **İlçe verisi eksik.** Yalnız demo senaryosundaki altı ilçe yüklü (Polatlı, Haymana, Cihanbeyli, Kırşehir Merkez, Yozgat Merkez, Kırıkkale Merkez). Diğer illerde ilçe seçilemez, yani oralarda ilan verilemez. Lisanslı bir ilçe listesi `import_districts` ile içe aktarılmalı.
+- **İlçe koordinatı yok.** 973 ilçe adı yüklü ve her ilde ilan verilebiliyor, ama kaynakta koordinat bulunmadığı için “X km içinde” araması, mesafeye göre sıralama ve yarıçaplı alım talebi yalnız demo senaryosundaki altı ilçede çalışır. Diğer ilçelerde site bunu söyler ve yalnız seçilen ilçeyi arar.
+- **İlçe listesinin lisansı belirsiz.** Kaynak depoda lisans dosyası yok. Liste 2019 tarihli, sonradan kurulan ya da adı değişen ilçeler eksik olabilir.
 - **Pillow 13.0.0, CVE-2026-137940.** Düzeltilmiş sürüm henüz yok. Açık `ImageMath` bölme işlemi ve özel TIFF gerektirir. Uygulama `ImageMath` kullanmıyor ve yalnız JPEG, PNG, WebP çözüyor. Taramada bu kayıt bilerek yok sayılıyor (`Makefile`, `AUDIT_IGNORE`). Düzeltme çıkınca güncellenmeli.
 - **Sohbet yeni mesajı 10 saniyede bir sorar.** Anlık değildir. Sekme arka plandayken sorgu durur.
 - **Mesafe yaklaşıktır.** İlçe merkezleri arasındaki kuş uçuşu mesafedir, yol mesafesi değildir. Ekranda “yaklaşık” yazar.
@@ -85,7 +86,7 @@ Yayına çıkmadan önce işletmenin sağlaması gerekenler. Hiçbiri varsayılm
 - İşletme adı, adresi ve iletişim bilgisi. Şu an İletişim sayfası “henüz tanımlanmadı” der
 - Yayın kuralları, gizlilik ve kişisel veri metinlerinin hukuki doğrulaması, saklama süresi kararı
 - Canlı hayvan ilanına ilişkin izin ve yükümlülüklerin doğrulanması
-- Lisanslı ilçe ve koordinat verisi
+- İlçe koordinat verisi ve ilçe listesinin kullanım izninin doğrulanması
 - Şifreli yedeklerin aktarılacağı ayrı depo ve yedek parolasının güvenli saklanması
 - Şikâyet ve itirazları inceleyecek en az iki yetkili (itirazı kararı verenden farklı kişi inceler)
 

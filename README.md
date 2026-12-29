@@ -1,6 +1,6 @@
 # Mera
 
-Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.0.0, yerel teslim.
+Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.1.0, yerel teslim.
 
 Mera yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
 
@@ -113,15 +113,19 @@ Tümü `.env.example` içinde açıklamalıdır.
 - Yönetici için `/yonetim/?sekme=isler`: 5 dakikadan eski işler, kalıcı başarısız işler, worker kalp atışı, medya diski %80, son 26 saatte yedek yokluğu. Aynı uyarılar saatlik işle loga yazılır ve yöneticilere bildirim olur.
 - `python manage.py metrics`: pilot ölçümleri. Demo kayıtları sayılmaz.
 
-## İlçe verisi
+## İl ve ilçe verisi
 
-81 il, türler ve ırklar migration ile gelir. İlçeler için lisansı doğrulanmış bir kaynak bulunmadığından yalnız demo senaryosunun altı ilçesi yüklenir. Gerçek kullanım için ilçe listesini şu komutla içe aktar:
+81 il, 973 ilçe, türler ve ırklar `make migrate` ile gelir. Her ilde ilan verilebilir.
+
+İlçe listesinin kaynağı [volkansenturk/turkiye-iller-ilceler](https://github.com/volkansenturk/turkiye-iller-ilceler) deposudur (commit `a518acb`, 2019, DASK adres kodu sisteminden derlenmiş). Liste `apps/catalog/data/ilceler.csv` dosyasında durur.
+
+Bu kaynakta **koordinat yoktur**. Bu yüzden “X km içinde” araması ve yarıçaplı alım talebi yalnız koordinatı girilmiş ilçelerde çalışır (şu an demo senaryosundaki altı ilçe). Koordinatsız ilçede site bunu söyler ve yalnız seçilen ilçeyi arar. Koordinat eklemek için:
 
 ```sh
 python manage.py import_districts ilceler.csv --source-version kaynak-adi-2026-01
 ```
 
-CSV sütunları: `province_code,name,lat,lon`. Komut önce `--dry-run` ile denenebilir.
+CSV sütunları: `province_code,name,lat,lon`. Var olan ilçe adıyla eşleşen satırın koordinatı güncellenir. Komut önce `--dry-run` ile denenebilir.
 
 ## Dizin yapısı
 
