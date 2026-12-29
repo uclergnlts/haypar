@@ -11,6 +11,7 @@ from django.conf import settings
 
 from apps.listings.models import Listing
 from apps.messaging import services as messaging
+from apps.messaging.models import Notification
 from tests.base import new_uuid
 
 from .base import BROWSER, SIZES, BrowserCase
@@ -25,6 +26,7 @@ class Gorsel(BrowserCase):
         thread, _, _ = messaging.start(buyer, s1.pk, "Merhaba, cumartesi sürüyü görmeye gelebilir miyim?", new_uuid())
         messaging.post(seller, thread.pk, "Olur, öğleden sonra işletmedeyim. Hayvanları yerinde görebilirsiniz.", new_uuid())
         messaging.post(buyer, thread.pk, "Teşekkürler, saat üç gibi oradayım.", new_uuid())
+        Notification.objects.create(user=seller, type="match", object_id=s1.pk, event_key="gorsel-uzun")
         draft = self.listing("S3")
         Listing.objects.filter(pk=draft.pk).update(status="draft")
         public = [
@@ -75,6 +77,15 @@ class Gorsel(BrowserCase):
                                 .slice(0, 4).map(e => e.tagName + '.' + e.className + ':' + Math.round(e.getBoundingClientRect().right))"""
                         )
                         problems.append(f"{name}@{size}: yatay taşma {widths} {wide}")
+                    split = page.evaluate(
+                        """() => [...document.querySelectorAll('.btn')].flatMap(b => [...b.childNodes]).filter(n => n.nodeType === 3)
+                            .flatMap(n => [...n.textContent.matchAll(/\\S+/g)].filter(m => {
+                                const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+                                return new Set([...r.getClientRects()].filter(x => x.width > 1).map(x => Math.round(x.top))).size > 1;
+                            }).map(m => m[0]))"""
+                    )
+                    if split:
+                        problems.append(f"{name}@{size}: düğmede kelime bölündü {split[:3]}")
                     broken = page.evaluate("[...document.images].filter(i => i.complete && !i.naturalWidth && i.loading !== 'lazy').map(i => i.src)")
                     if broken:
                         problems.append(f"{name}@{size}: yüklenmeyen görsel {broken[:2]}")
