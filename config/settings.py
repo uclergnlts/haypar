@@ -48,7 +48,7 @@ IS_PRODUCTION = APP_ENV == "production"
 
 DEBUG = env_bool("DEBUG", default=APP_ENV == "local") and not TESTING
 SECRET_KEY = env("SECRET_KEY") or ("test-only-secret-key-" + "x" * 40 if TESTING else "")
-BRAND_NAME = env("BRAND_NAME", "Mera")
+BRAND_NAME = env("BRAND_NAME", "Haypar")
 PUBLIC_ORIGIN = env("PUBLIC_ORIGIN", "http://localhost:8000").rstrip("/")
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 if TESTING:
@@ -146,7 +146,7 @@ TEMPLATES = [
                 "django.contrib.messages.context_processors.messages",
                 "apps.core.context.site",
             ],
-            "builtins": ["apps.core.templatetags.mera"],
+            "builtins": ["apps.core.templatetags.haypar"],
         },
     }
 ]

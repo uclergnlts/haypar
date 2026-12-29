@@ -1,4 +1,4 @@
-# Mera uygulama imajı. Aynı imaj web ve worker için kullanılır.
+# Haypar uygulama imajı. Aynı imaj web ve worker için kullanılır.
 FROM python:3.12-slim-bookworm AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
 # PostgreSQL 16 istemcisi (yedek için sunucuyla aynı ana sürüm) ve FFmpeg
@@ -10,19 +10,19 @@ RUN apt-get update \
     && apt-get update \
     && apt-get install -y --no-install-recommends postgresql-client-16 \
     && rm -rf /var/lib/apt/lists/*
-RUN useradd --create-home --uid 10001 mera
+RUN useradd --create-home --uid 10001 haypar
 WORKDIR /app
 COPY requirements/base.txt requirements/base.txt
 RUN pip install --require-hashes -r requirements/base.txt
-COPY --chown=mera:mera manage.py pyproject.toml ./
-COPY --chown=mera:mera config config
-COPY --chown=mera:mera apps apps
-COPY --chown=mera:mera templates templates
-COPY --chown=mera:mera static static
-COPY --chown=mera:mera ops/entrypoint.sh /entrypoint.sh
-RUN mkdir -p /data/media /data/static /data/backups && chown -R mera:mera /data /app
+COPY --chown=haypar:haypar manage.py pyproject.toml ./
+COPY --chown=haypar:haypar config config
+COPY --chown=haypar:haypar apps apps
+COPY --chown=haypar:haypar templates templates
+COPY --chown=haypar:haypar static static
+COPY --chown=haypar:haypar ops/entrypoint.sh /entrypoint.sh
+RUN mkdir -p /data/media /data/static /data/backups && chown -R haypar:haypar /data /app
 ENV MEDIA_ROOT=/data/media STATIC_ROOT=/data/static BACKUP_DIR=/data/backups
-USER mera
+USER haypar
 EXPOSE 8000
 ENTRYPOINT ["/entrypoint.sh"]
 CMD ["web"]
@@ -33,5 +33,5 @@ USER root
 COPY requirements/dev.txt requirements/dev.txt
 RUN pip install --require-hashes -r requirements/dev.txt && PLAYWRIGHT_BROWSERS_PATH=/ms-playwright playwright install --with-deps chromium webkit && chmod -R a+rX /ms-playwright
 ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
-COPY --chown=mera:mera tests tests
-USER mera
+COPY --chown=haypar:haypar tests tests
+USER haypar

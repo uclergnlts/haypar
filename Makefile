@@ -1,4 +1,4 @@
-# Mera komutları. Docker yolu: setup up migrate demo test e2e check backup restore-test down
+# Haypar komutları. Docker yolu: setup up migrate demo test e2e check backup restore-test down
 # Docker'sız yol: local-* hedefleri (README'de anlatılır).
 .DEFAULT_GOAL := help
 DC := docker compose
@@ -41,7 +41,7 @@ e2e: ## Gerçek tarayıcı testleri (Chromium ve WebKit)
 
 check: ## Migration farkı, lint, şablon, güvenlik ve bağımlılık denetimi
 	$(TEST) sh -c "python manage.py makemigrations --check --dry-run && python manage.py check && python manage.py lint_templates && ruff check . && python manage.py collectstatic --noinput --dry-run -v 0 && pip-audit -r requirements/base.txt --require-hashes --disable-pip $(AUDIT_IGNORE)"
-	$(TEST) env APP_ENV=production DEBUG=0 DEMO_ENABLED=0 SECRET_KEY=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") PUBLIC_ORIGIN=https://denetim.mera-denetim.com.tr ALLOWED_HOSTS=denetim.mera-denetim.com.tr SMTP_HOST=smtp FROM_EMAIL=bilgi@mera-denetim.com.tr SUPPORT_EMAIL=destek@mera-denetim.com.tr python manage.py check --deploy --fail-level WARNING
+	$(TEST) env APP_ENV=production DEBUG=0 DEMO_ENABLED=0 SECRET_KEY=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") PUBLIC_ORIGIN=https://denetim.haypar-denetim.com.tr ALLOWED_HOSTS=denetim.haypar-denetim.com.tr SMTP_HOST=smtp FROM_EMAIL=bilgi@haypar-denetim.com.tr SUPPORT_EMAIL=destek@haypar-denetim.com.tr python manage.py check --deploy --fail-level WARNING
 
 backup: ## Şifreli yedek al (veritabanı + medya)
 	$(RUN) backup
@@ -83,7 +83,7 @@ local-check:
 	.venv/bin/ruff check .
 	$(PY) manage.py collectstatic --noinput --dry-run -v 0
 	.venv/bin/pip-audit -r requirements/base.txt --require-hashes --disable-pip $(AUDIT_IGNORE)
-	APP_ENV=production DEBUG=0 DEMO_ENABLED=0 SECRET_KEY=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") PUBLIC_ORIGIN=https://denetim.mera-denetim.com.tr ALLOWED_HOSTS=denetim.mera-denetim.com.tr SMTP_HOST=smtp FROM_EMAIL=bilgi@mera-denetim.com.tr SUPPORT_EMAIL=destek@mera-denetim.com.tr MEDIA_ROOT=var/media $(PY) manage.py check --deploy --fail-level WARNING
+	APP_ENV=production DEBUG=0 DEMO_ENABLED=0 SECRET_KEY=$$(python3 -c "import secrets;print(secrets.token_urlsafe(48))") PUBLIC_ORIGIN=https://denetim.haypar-denetim.com.tr ALLOWED_HOSTS=denetim.haypar-denetim.com.tr SMTP_HOST=smtp FROM_EMAIL=bilgi@haypar-denetim.com.tr SUPPORT_EMAIL=destek@haypar-denetim.com.tr MEDIA_ROOT=var/media $(PY) manage.py check --deploy --fail-level WARNING
 
 local-backup:
 	$(PY) manage.py backup

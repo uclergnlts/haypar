@@ -78,7 +78,7 @@ class MediaMixin:
 
     @classmethod
     def setUpClass(cls):
-        cls._media = tempfile.mkdtemp(prefix="mera-test-media-")
+        cls._media = tempfile.mkdtemp(prefix="haypar-test-media-")
         cls._override = override_settings(MEDIA_ROOT=Path(cls._media))
         cls._override.enable()
         super().setUpClass()

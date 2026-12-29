@@ -76,7 +76,7 @@ COLORS = {
     "duck": ((250, 235, 170), (240, 150, 40)), "quail": ((170, 140, 100), (90, 70, 50)),
 }  # fmt: skip
 MAMMALS = {"sheep", "cattle", "goat"}
-_DRAWINGS = Path(tempfile.gettempdir()) / "mera-demo-cizim"
+_DRAWINGS = Path(tempfile.gettempdir()) / "haypar-demo-cizim"
 _VIDEO = _DRAWINGS / "video"
 
 

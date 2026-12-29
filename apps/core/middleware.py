@@ -9,7 +9,7 @@ from django.shortcuts import render
 from .errors import AppError, AuthRequired, RateLimited
 
 _request_id = contextvars.ContextVar("request_id", default="-")
-log = logging.getLogger("mera")
+log = logging.getLogger("haypar")
 
 
 def current_request_id():

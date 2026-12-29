@@ -1,6 +1,8 @@
 # Durum
 
-Sürüm 1.3.1. Son güncelleme: 29 Aralık 2026.
+Sürüm 1.4.0. Son güncelleme: 29 Aralık 2026.
+
+1.4.0: sitenin adı Haypar oldu.
 
 1.3.1: güvenlik denetimi yapıldı, iki eksik düzeltildi (docs/GUVENLIK.md).
 

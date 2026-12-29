@@ -1,8 +1,8 @@
-# Mera
+# Haypar
 
-Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.3.1, yerel teslim.
+Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.4.0, yerel teslim.
 
-Mera yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
+Haypar yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
 
 ## Neler var
 
@@ -51,8 +51,8 @@ Diğer komutlar:
 
 ```sh
 # 1. Veritabanı (bir kez)
-sudo -u postgres psql -c "CREATE ROLE mera LOGIN PASSWORD 'mera-local' CREATEDB"
-sudo -u postgres createdb -O mera mera
+sudo -u postgres psql -c "CREATE ROLE haypar LOGIN PASSWORD 'haypar-local' CREATEDB"
+sudo -u postgres createdb -O haypar haypar
 
 # 2. Ortam
 make local-setup      # .venv, bağımlılıklar, .env

@@ -1,6 +1,6 @@
 """Şifreli yedek: PostgreSQL dökümü + özel medya + bütünlük listesi.
 
-Çıktı BACKUP_DIR/mera-<zaman>.tar.enc dosyasıdır (AES-256, PBKDF2). Parola
+Çıktı BACKUP_DIR/haypar-<zaman>.tar.enc dosyasıdır (AES-256, PBKDF2). Parola
 BACKUP_PASSPHRASE ortam değişkeninden okunur, komut satırına ve loglara yazılmaz.
 """
 
@@ -51,9 +51,9 @@ class Command(BaseCommand):
         target_dir = Path(settings.BACKUP_DIR)
         target_dir.mkdir(parents=True, exist_ok=True)
         stamp = timezone.now().strftime("%Y%m%d-%H%M%S")
-        target = target_dir / f"mera-{stamp}.tar.enc"
+        target = target_dir / f"haypar-{stamp}.tar.enc"
         media_root = Path(settings.MEDIA_ROOT)
-        with tempfile.TemporaryDirectory(prefix="mera-yedek-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="haypar-yedek-") as tmp:
             tmp = Path(tmp)
             env, conn = pg_env()
             dump = tmp / "db.dump"

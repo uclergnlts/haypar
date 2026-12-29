@@ -6,7 +6,7 @@ from django.utils import timezone
 from .models import Job, RateCounter
 from .services import alert_admins, enqueue, handler, operational_warnings
 
-log = logging.getLogger("mera.jobs")
+log = logging.getLogger("haypar.jobs")
 
 
 @handler("tick.minute")

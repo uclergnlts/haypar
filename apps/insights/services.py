@@ -10,7 +10,7 @@ from django.utils import timezone
 
 from .models import Event, Heartbeat, Job
 
-log = logging.getLogger("mera.jobs")
+log = logging.getLogger("haypar.jobs")
 LEASE = timedelta(minutes=10)
 RETRY_MINUTES = (1, 5, 30)
 HANDLERS = {}

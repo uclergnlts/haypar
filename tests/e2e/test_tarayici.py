@@ -16,7 +16,7 @@ from .base import BrowserCase
 
 
 def photo(name="suru.jpg", color=(150, 170, 110)):
-    path = Path(tempfile.mkdtemp(prefix="mera-e2e-")) / name
+    path = Path(tempfile.mkdtemp(prefix="haypar-e2e-")) / name
     path.write_bytes(image_bytes(size=(1200, 900), color=color))
     return str(path)
 

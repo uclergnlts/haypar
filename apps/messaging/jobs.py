@@ -11,7 +11,7 @@ from apps.insights.services import handler
 
 from .models import Notification
 
-log = logging.getLogger("mera.jobs")
+log = logging.getLogger("haypar.jobs")
 
 
 @handler("mail.digest")

@@ -18,7 +18,7 @@ from apps.moderation.audit import audit
 
 from .models import OneTimeToken, User
 
-log = logging.getLogger("mera.accounts")
+log = logging.getLogger("haypar.accounts")
 TOKEN_TTL = {"verify": timedelta(hours=24), "reset": timedelta(minutes=30)}
 
 

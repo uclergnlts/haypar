@@ -12,7 +12,7 @@ from pathlib import Path
 from django.conf import settings
 from PIL import Image, ImageOps
 
-log = logging.getLogger("mera.media")
+log = logging.getLogger("haypar.media")
 IMAGE_WIDTHS = (480, 960, 1600)
 IMAGE_EXT = {"jpeg": {".jpg", ".jpeg"}, "png": {".png"}, "webp": {".webp"}}
 VIDEO_EXT = {"mp4": {".mp4"}, "webm": {".webm"}}

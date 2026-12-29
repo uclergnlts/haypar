@@ -439,8 +439,8 @@ class YapilandirmaVeBasliklar(TestCase):
     def test_uretim_ayarlari(self):
         """Üretim yapılandırmasında çerezler, HTTPS ve ana makine denetimi açık."""
         env = {
-            "PATH": os.environ["PATH"], "APP_ENV": "production", "DEBUG": "0", "DEMO_ENABLED": "0", "SECRET_KEY": "k" * 60, "PUBLIC_ORIGIN": "https://denetim.mera-denetim.com.tr",
-            "ALLOWED_HOSTS": "denetim.mera-denetim.com.tr", "SMTP_HOST": "smtp", "FROM_EMAIL": "bilgi@mera-denetim.com.tr", "SUPPORT_EMAIL": "destek@mera-denetim.com.tr",
+            "PATH": os.environ["PATH"], "APP_ENV": "production", "DEBUG": "0", "DEMO_ENABLED": "0", "SECRET_KEY": "k" * 60, "PUBLIC_ORIGIN": "https://denetim.haypar-denetim.com.tr",
+            "ALLOWED_HOSTS": "denetim.haypar-denetim.com.tr", "SMTP_HOST": "smtp", "FROM_EMAIL": "bilgi@haypar-denetim.com.tr", "SUPPORT_EMAIL": "destek@haypar-denetim.com.tr",
             "DATABASE_URL": os.environ.get("DATABASE_URL", ""), "POSTGRES_PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""), "MEDIA_ROOT": "var/media", "STATIC_ROOT": "var/static",
         }  # fmt: skip
         code = (
@@ -450,7 +450,7 @@ class YapilandirmaVeBasliklar(TestCase):
         )
         result = subprocess.run([sys.executable, "manage.py", "shell", "-c", code], env=env, capture_output=True, text=True, timeout=120)
         self.assertEqual(result.returncode, 0, result.stderr[-800:])
-        self.assertEqual(result.stdout.strip().splitlines()[-1], "False True True True True True ['denetim.mera-denetim.com.tr'] False False True")
+        self.assertEqual(result.stdout.strip().splitlines()[-1], "False True True True True True ['denetim.haypar-denetim.com.tr'] False False True")
         for bad in ({"SECRET_KEY": "kisa"}, {"DEBUG": "1"}, {"ALLOWED_HOSTS": "*"}, {"SECRET_KEY": ""}):
             result = subprocess.run([sys.executable, "manage.py", "check"], env=env | bad, capture_output=True, text=True, timeout=120)
             self.assertNotEqual(result.returncode, 0, bad)
@@ -460,7 +460,7 @@ class YapilandirmaVeBasliklar(TestCase):
         with self.assertLogs(level="DEBUG") as captured:
             import logging
 
-            logging.getLogger("mera").debug("başlangıç")
+            logging.getLogger("haypar").debug("başlangıç")
             Client().post("/giris/", {"email": user.email, "password": "Cok-Gizli-Parola-99"})
             Client().post("/giris/", {"email": user.email, "password": PASSWORD})
             Client().post("/sifremi-unuttum/", {"email": user.email})

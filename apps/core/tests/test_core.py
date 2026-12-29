@@ -127,14 +127,14 @@ class HttpTests(TestCase):
 
 class ProductionGuardTests(SimpleTestCase):
     def _run(self, **env):
-        base = {"PATH": os.environ["PATH"], "APP_ENV": "production", "DATABASE_URL": "postgresql://u:p@db.internal/mera"}
+        base = {"PATH": os.environ["PATH"], "APP_ENV": "production", "DATABASE_URL": "postgresql://u:p@db.internal/haypar"}
         base.update(env)
         return subprocess.run([sys.executable, "-c", "import django; django.setup()"], env={**base, "DJANGO_SETTINGS_MODULE": "config.settings"}, capture_output=True, text=True, cwd=settings.BASE_DIR)
 
     def test_eksik_sir_demo_debug_ve_ornek_alan_adi_durdurur(self):
         good = {
             "SECRET_KEY": "k" * 60, "ALLOWED_HOSTS": "pazar.gercek-alan.tr", "PUBLIC_ORIGIN": "https://pazar.gercek-alan.tr", "SMTP_HOST": "smtp.gercek-alan.tr",
-            "FROM_EMAIL": "bilgi@gercek-alan.tr", "SUPPORT_EMAIL": "destek@gercek-alan.tr", "MEDIA_ROOT": "/tmp/mera-prod-media-test", "DEBUG": "0", "DEMO_ENABLED": "0", "STATIC_ROOT": "/tmp/mera-prod-static-test",
+            "FROM_EMAIL": "bilgi@gercek-alan.tr", "SUPPORT_EMAIL": "destek@gercek-alan.tr", "MEDIA_ROOT": "/tmp/haypar-prod-media-test", "DEBUG": "0", "DEMO_ENABLED": "0", "STATIC_ROOT": "/tmp/haypar-prod-static-test",
         }  # fmt: skip
         self.assertEqual(self._run(**good).returncode, 0)
         for change in ({"SECRET_KEY": ""}, {"DEMO_ENABLED": "1"}, {"DEBUG": "1"}, {"ALLOWED_HOSTS": "example.com"}, {"PUBLIC_ORIGIN": "http://pazar.gercek-alan.tr"}, {"SMTP_HOST": ""}, {"SUPPORT_EMAIL": "destek@example.com"}):

@@ -30,16 +30,16 @@ class Command(BaseCommand):
         passphrase()
         source = Path(options["file"]) if options["file"] else None
         if source is None:
-            found = sorted(Path(settings.BACKUP_DIR).glob("mera-*.tar.enc"))
+            found = sorted(Path(settings.BACKUP_DIR).glob("haypar-*.tar.enc"))
             if not found:
                 raise CommandError("Yedek bulunamadı. Önce `backup` komutunu çalıştır.")
             source = found[-1]
         db = settings.DATABASES["default"]
         env, conn = pg_env()
-        temp_db = "mera_restore_" + uuid.uuid4().hex[:10]
+        temp_db = "haypar_restore_" + uuid.uuid4().hex[:10]
         admin = {"host": db.get("HOST") or "localhost", "port": db.get("PORT") or 5432, "user": db["USER"], "password": db.get("PASSWORD") or ""}
         problems = []
-        with tempfile.TemporaryDirectory(prefix="mera-geri-") as tmp:
+        with tempfile.TemporaryDirectory(prefix="haypar-geri-") as tmp:
             tmp = Path(tmp)
             plain = tmp / "backup.tar"
             result = subprocess.run(
