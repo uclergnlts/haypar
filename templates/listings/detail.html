@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}{{ listing.title }}{% endblock %}
 {% block description %}{{ listing.description|truncatechars:150 }}{% endblock %}
-{% block og %}{% if listing.is_public %}<meta property="og:title" content="{{ listing.title }}"><meta property="og:type" content="website"><meta property="og:url" content="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}">{% if listing.cover %}<meta property="og:image" content="{{ PUBLIC_ORIGIN }}{{ listing.cover.card_url }}">{% endif %}{% endif %}{% endblock %}
+{% block og %}{% if listing.is_public %}<meta property="og:title" content="{{ listing.title }}"><meta property="og:description" content="{{ listing.description|truncatechars:150 }}"><meta name="twitter:card" content="{% if listing.cover %}summary_large_image{% else %}summary{% endif %}"><meta property="og:type" content="website"><meta property="og:url" content="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}">{% if listing.cover %}<meta property="og:image" content="{{ PUBLIC_ORIGIN }}{{ listing.cover.card_url }}">{% endif %}{% endif %}{% endblock %}
 {% block body_class %}has-actionbar{% endblock %}
 {% block content %}
 <nav class="detail-top" aria-label="İlan işlemleri">

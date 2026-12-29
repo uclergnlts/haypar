@@ -1,6 +1,6 @@
 # Mera
 
-Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.1.0, yerel teslim.
+Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.2.0, yerel teslim.
 
 Mera yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
 

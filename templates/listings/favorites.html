@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Favorilerim</h1>
 {% if items %}
+<h2 class="sr">Favori ilanlar</h2>
 <div class="grid grid-4">{% for item in items %}
   <div class="fav-wrap">{% if not item.is_public %}<p class="tag tag-warn">Artık yayında değil</p>{% endif %}{% include "components/card.html" %}
   {% if not item.is_public %}<form method="post" action="/islem/{{ item.pk }}/favori/">{% csrf_token %}<input type="hidden" name="enabled" value="false"><input type="hidden" name="next" value="/favoriler/"><button class="btn btn-small">Favorilerden çıkar</button></form>{% endif %}</div>

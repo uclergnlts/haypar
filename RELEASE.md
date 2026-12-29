@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sürüm | 1.1.0 (git etiketi `v1.1.0`). 1.0.0'a göre fark: 81 ilin 973 ilçesi eklendi |
+| Sürüm | 1.2.0 (git etiketi `v1.2.0`). 1.1.0: 81 ilin 973 ilçesi eklendi. 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi |
 | Tarih | 29 Aralık 2026 |
 | Yayın kararı | **Yerel teslim.** Herkese açık dağıtım yapılmadı, yetki varsayılmadı |
 | Çalışan adres | http://localhost:8000 (yerel) |

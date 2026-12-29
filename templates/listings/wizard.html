@@ -133,7 +133,7 @@
 <section class="form-wide">
   <h2>Kontrol et</h2>
   {% if problems %}
-  <div class="notice notice-error"><p><strong>İncelemeye göndermeden önce tamamlanması gerekenler:</strong></p>
+  <div class="notice notice-error" id="eksikler"><p><strong>İncelemeye göndermeden önce tamamlanması gerekenler:</strong></p>
     <ul>{% for n, key, text in problems %}<li><a href="{{ listing.edit_url }}?adim={{ n }}">{{ text }}</a></li>{% endfor %}</ul></div>
   {% endif %}
   <h3>Listede böyle görünecek</h3>
@@ -161,7 +161,7 @@
     {% endif %}
     <div class="field check{% if errors.accepted_info %} has-error{% endif %}"><label><input type="checkbox" name="accepted_info" value="true" id="alan-accepted_info"> <span>Bu ilandaki bilgilerin doğru olduğunu beyan ederim.</span></label>{% if errors.accepted_info %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.accepted_info.0 }}</p>{% endif %}</div>
     <div class="field check{% if errors.accepted_rules %} has-error{% endif %}"><label><input type="checkbox" name="accepted_rules" value="true" id="alan-accepted_rules"> <span><a href="/kurallar/" target="_blank" rel="noopener">Yayın kurallarını</a> okudum.</span></label>{% if errors.accepted_rules %}<p class="field-error"><span aria-hidden="true">! </span>{{ errors.accepted_rules.0 }}</p>{% endif %}</div>
-    <div class="actions"><a class="btn" href="{{ listing.edit_url }}?adim=3">Geri</a> <button class="btn btn-primary" {% if problems %}disabled{% endif %}>İncelemeye gönder</button></div>
+    <div class="actions"><a class="btn" href="{{ listing.edit_url }}?adim=3">Geri</a> <button class="btn btn-primary" {% if problems %}disabled aria-describedby="eksikler"{% endif %}>İncelemeye gönder</button></div>
   </form>
   {% else %}
   <p class="notice">Bu ilan şu anda “{{ listing.status_label }}” durumunda. Değişiklik yaparsan yeniden incelemeye göndermen gerekir.</p>

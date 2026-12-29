@@ -39,7 +39,7 @@
 <section class="results-main" aria-labelledby="sonuc-baslik">
   <div class="results-head">
     <h1 id="sonuc-baslik">{{ meta.total }} {% if kind == "sale" %}ilan{% else %}talep{% endif %}</h1>
-    <button type="button" class="btn filter-open" data-drawer-open="#filtreler">Filtrele</button>
+    <button type="button" class="btn filter-open" data-drawer-open="#filtreler" aria-controls="filtreler" aria-expanded="false">Filtrele</button>
     <form method="get" action="{{ path }}" class="sort-form">
       {% for key, value in request.GET.items %}{% if key != "sort" and key != "page" %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
       <label for="sort">Sırala</label>
@@ -53,6 +53,7 @@
   </ul>
   {% endif %}
   {% if items %}
+  <h2 class="sr">Sonuçlar</h2>
   <div class="grid grid-3">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>
   {% if meta.pages > 1 %}
   <nav class="pager" aria-label="Sayfalar">

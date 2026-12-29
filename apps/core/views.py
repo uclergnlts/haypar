@@ -108,6 +108,9 @@ def manifest(request):
             "background_color": "#FAF9F5",
             "theme_color": "#14533D",
             "lang": "tr",
-            "icons": [{"src": "/static/img/logo.svg", "sizes": "any", "type": "image/svg+xml"}],
+            "icons": [
+                {"src": "/static/img/logo.svg", "sizes": "any", "type": "image/svg+xml"},
+                {"src": "/static/img/icon-512.png", "sizes": "512x512", "type": "image/png"},
+            ],
         }
     )

@@ -132,7 +132,10 @@ if (drawer) {
     drawer.removeAttribute("role");
     drawer.removeAttribute("aria-modal");
     document.removeEventListener("keydown", onKey);
-    if (opener) opener.focus();
+    if (opener) {
+      opener.setAttribute("aria-expanded", "false");
+      opener.focus();
+    }
   };
   function onKey(event) {
     if (event.key === "Escape") {
@@ -155,6 +158,7 @@ if (drawer) {
   document.querySelectorAll("[data-drawer-open]").forEach((button) => {
     button.addEventListener("click", () => {
       opener = button;
+      button.setAttribute("aria-expanded", "true");
       drawer.classList.add("is-open");
       drawer.setAttribute("role", "dialog");
       drawer.setAttribute("aria-modal", "true");

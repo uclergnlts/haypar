@@ -6,5 +6,5 @@
 {% if owner.bio %}<p class="prose">{{ owner.bio }}</p>{% endif %}
 <p class="muted">Üyelik: {{ owner.created_at|month }}</p>
 <h2>Yayındaki ilanları</h2>
-{% if items %}<div class="grid grid-4">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>{% else %}<p class="state">Şu anda yayında ilanı yok.</p>{% endif %}
+{% if items %}<div class="grid grid-4">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>{% else %}<div class="state"><p>Şu anda yayında ilanı yok.</p><p><a class="btn" href="/ilanlar/">Tüm ilanlara git</a></p></div>{% endif %}
 {% endblock %}

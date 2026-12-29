@@ -1,6 +1,6 @@
 [project]
 name = "mera"
-version = "1.1.0"
+version = "1.2.0"
 description = "Mera: canlı hayvan ilan pazarı"
 requires-python = ">=3.12,<3.13"
 

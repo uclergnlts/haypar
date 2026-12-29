@@ -84,6 +84,7 @@ class Kesif(BrowserCase):
         opener.click()
         drawer = page.locator("#filtreler")
         expect(drawer).to_have_attribute("role", "dialog")
+        expect(opener).to_have_attribute("aria-expanded", "true")
         self.assertTrue(page.evaluate("document.querySelector('#filtreler').contains(document.activeElement)"))
         for _ in range(60):  # odak çekmecenin dışına çıkmaz
             page.keyboard.press("Tab")
@@ -91,6 +92,7 @@ class Kesif(BrowserCase):
         page.keyboard.press("Escape")
         expect(drawer).not_to_have_attribute("role", "dialog")
         expect(opener).to_be_focused()  # odak açan düğmeye döner
+        expect(opener).to_have_attribute("aria-expanded", "false")
 
         opener.click()
         with page.expect_navigation():

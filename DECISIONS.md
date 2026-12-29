@@ -38,6 +38,12 @@ Belgelerin açık bırakmadığı ya da iki belge arasında yorum gerektiren yer
 26. **Yüklenen görseller yalnız JPEG, PNG ve WebP olarak çözülür.** Uzantıya değil içeriğe bakılır, dosya adı diske ve komut satırına hiç geçmez.
 27. **Pillow 13.0.0 uyarısı (CVE-2026-137940) bağımlılık taramasında bilerek yok sayılıyor.** Düzeltilmiş sürüm yayınlanmadı. Açık `ImageMath` bölme işlemi ve özel hazırlanmış TIFF gerektirir, uygulama ikisini de kullanmıyor. Düzeltme çıkınca Makefile'daki `AUDIT_IGNORE` kaldırılmalı.
 
+## Arayüz kuralları (ui-skills)
+
+28. **Arayüz, proje sahibinin istediği ui-skills kural setine göre gözden geçirildi** (ui-skills 0.2.4: baseline-ui, fixing-accessibility, fixing-metadata, fixing-motion-performance). Uygulananlar: başlıklarda dengeli, paragraflarda düzgün satır kırma; fiyat ve sayılarda eşit genişlikli rakam; kart başlığında iki satır sınırı; sabit katman (z-index) ölçeği; harf aralığı ayarının kaldırılması; her boş durumda tek net eylem; atlanan başlık düzeylerinin giderilmesi; filtre düğmesinde açık/kapalı bilgisi; kapalı gönder düğmesinin nedenine bağlanması; paylaşım kartı etiketleri ve Apple simgesi.
+29. **Kural setinin Tailwind, React ve motion kütüphanesi şartları uygulanmadı.** Uygulama sözleşmesi sade CSS ister, Node derlemesi ve SPA yasaktır. Bu kuralların amacı (erişilebilir odak davranışı, animasyon sınırları) sade HTML ve CSS ile karşılandı. Sitede animasyon yoktur.
+30. **Geri alınamaz işlemler ayrı onay sayfasıyla sorulur** (satıldı, geri çek, sil). Tarayıcı uyarı kutusu kullanılmaz, JavaScript kapalıyken de çalışır.
+
 ## Yapılmayanlar
 
 Belgedeki sınırlar gereği: gerçek ödeme, ücretli servis, dışarıya e-posta ya da mesaj, alan adı ve herkese açık dağıtım yok. 33-SonrakiSurum'daki maddeler bu sürümde yapılmadı.

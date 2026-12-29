@@ -1,6 +1,8 @@
 # Durum
 
-Sürüm 1.1.0. Son güncelleme: 29 Aralık 2026.
+Sürüm 1.2.0. Son güncelleme: 29 Aralık 2026.
+
+1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi (DECISIONS.md, madde 28–30).
 
 1.1.0: 81 ilin 973 ilçesi eklendi, her ilde ilan verilebiliyor.
 

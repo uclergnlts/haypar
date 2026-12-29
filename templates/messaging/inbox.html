@@ -16,7 +16,7 @@
       </a></li>
       {% endfor %}
     </ul>
-    {% else %}<p class="state">Henüz konuşman yok. Bir ilana mesaj gönderdiğinde burada görünür.</p>{% endif %}
+    {% else %}<div class="state"><p>Henüz konuşman yok. Bir ilana mesaj gönderdiğinde burada görünür.</p><p><a class="btn btn-primary" href="/ilanlar/">İlanlara git</a></p></div>{% endif %}
   </nav>
   {% if active %}
   <section class="chat-pane" aria-label="Konuşma">

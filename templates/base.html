@@ -7,9 +7,11 @@
 <meta name="description" content="{% block description %}{{ BRAND }}: yetiştirici ve alıcıyı buluşturan canlı hayvan ilan pazarı.{% endblock %}">
 {% if noindex %}<meta name="robots" content="noindex, nofollow">{% endif %}
 {% if canonical %}<link rel="canonical" href="{{ PUBLIC_ORIGIN }}{{ canonical }}">{% endif %}
+<meta property="og:site_name" content="{{ BRAND }}"><meta property="og:locale" content="tr_TR">
 {% block og %}{% endblock %}
 <meta name="theme-color" content="#14533D">
 <link rel="icon" href="{% static 'img/logo.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="{% static 'css/site.css' %}">
 <script type="module" src="{% static 'js/app.js' %}"></script>
