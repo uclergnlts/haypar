@@ -44,6 +44,12 @@ Belgelerin açık bırakmadığı ya da iki belge arasında yorum gerektiren yer
 29. **Kural setinin Tailwind, React ve motion kütüphanesi şartları uygulanmadı.** Uygulama sözleşmesi sade CSS ister, Node derlemesi ve SPA yasaktır. Bu kuralların amacı (erişilebilir odak davranışı, animasyon sınırları) sade HTML ve CSS ile karşılandı. Sitede animasyon yoktur.
 30. **Geri alınamaz işlemler ayrı onay sayfasıyla sorulur** (satıldı, geri çek, sil). Tarayıcı uyarı kutusu kullanılmaz, JavaScript kapalıyken de çalışır.
 
+## Tasarım ve yasal sayfalar (1.5.0)
+
+31. **Arayüz, proje sahibinin onayladığı tasarım rehberine göre yenilendi.** Beyaz zemin, az kullanılan yumuşak yeşil, çerçevesiz kart, kendi sunucudan gelen Instrument Sans.
+32. **Yasal metinlerdeki eksik bilgiler uydurulmaz.** İşletme adı, destek e-postası, barındırma ve e-posta sağlayıcısı ayardan gelir. Yerelde yeri köşeli parantezle görünür, canlıda eksikse uygulama açılmaz.
+33. **Koşulların kabulü ile KVKK aydınlatması üyelik formunda ayrıdır.** Aydınlatma için onay istenmez.
+
 ## Yapılmayanlar
 
 Belgedeki sınırlar gereği: gerçek ödeme, ücretli servis, dışarıya e-posta ya da mesaj, alan adı ve herkese açık dağıtım yok. 33-SonrakiSurum'daki maddeler bu sürümde yapılmadı.

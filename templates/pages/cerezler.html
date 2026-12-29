@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<article class="prose legal">
+<h1>Çerez politikası</h1>
+<p>{{ BRAND }} yalnız sitenin çalışması için gereken iki çerezi kullanır. Reklam, analiz ya da sosyal medya çerezi yoktur.</p>
+<table class="table"><caption class="sr">Çerezler</caption><thead><tr><th scope="col">Çerez</th><th scope="col">Ne işe yarar?</th><th scope="col">Süre</th></tr></thead><tbody><tr><td><code>sessionid</code></td><td>Oturumunu açık tutar, karşılaştırma listeni hatırlar</td><td>14 gün</td></tr><tr><td><code>csrftoken</code></td><td>Formların senin tarafından gönderildiğini doğrular</td><td>Yaklaşık 1 yıl</td></tr></tbody></table>
+<p>Bu çerezler istediğin hizmeti sunmak ve siteyi korumak için zorunludur. Bu yüzden onay penceresi göstermiyoruz. Hukuki sebep, sözleşmenin ifası ve meşru menfaattir (KVKK m. 5/2-c ve f).</p>
+<p>Çerezleri tarayıcının ayarlarından silebilir ya da engelleyebilirsin. Engellersen giriş yapamaz, ilan veremez ve mesaj gönderemezsin.</p>
+<p>Zorunlu olmayan bir çerez eklersek önce bu sayfayı günceller ve onayını isteriz.</p>
+<p class="muted">Sürüm {{ rules_version }}</p>
+</article>
+{% endblock %}

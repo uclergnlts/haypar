@@ -17,6 +17,18 @@ Uygulama kodu dışındaki veriler ve nereden geldikleri.
 
 Sitede mesafe filtresinin yanında “Konum verisi © OpenStreetMap katkıcıları” atfı gösterilir.
 
+## Görseller, yazı tipi ve ikonlar
+
+- Yazı tipi: Instrument Sans, SIL Open Font License 1.1 (`static/fonts/OFL.txt`).
+- İkonlar: [Lucide](https://lucide.dev), ISC lisansı.
+- `apps/listings/demo_photos/` yalnız deneme verisinde kullanılır, canlı sitede görünmez. Kaynakların bildirdiği lisanslar: `sigir-*` Myself Cows veri kümesi (CC BY 4.0, kırpıldı), `keci-*` Goat Image Dataset, Mendeley Data 4skwhnrscr (CC BY 4.0, kırpıldı), `koyun-*` Sheep Detection veri kümesi (CC0 1.0), `tavuk-1` Unsplash arşivi (CC0).
+
+## Görseller, yazı tipi ve ikonlar
+
+- Yazı tipi: Instrument Sans, SIL Open Font License 1.1 (`static/fonts/OFL.txt`).
+- İkonlar: [Lucide](https://lucide.dev), ISC lisansı.
+- `apps/listings/demo_photos/` yalnız deneme verisinde kullanılır, canlı sitede görünmez. Kaynakların bildirdiği lisanslar: `sigir-*` Myself Cows veri kümesi (CC BY 4.0, kırpıldı), `keci-*` Goat Image Dataset, Mendeley Data 4skwhnrscr (CC BY 4.0, kırpıldı), `koyun-*` Sheep Detection veri kümesi (CC0 1.0), `tavuk-1` Unsplash arşivi (CC0).
+
 ## Yazılım bağımlılıkları
 
 Django, psycopg, Pillow, Gunicorn, WhiteNoise, django-otp. Sürümleri ve özetleri `requirements/base.txt` içindedir. Arayüz kuralları için ui-skills (MIT) kural seti rehber alındı, sitede kodu yer almaz.

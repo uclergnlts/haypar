@@ -98,7 +98,6 @@ document.querySelectorAll("form[data-fav]").forEach((form) => {
       button.setAttribute("aria-pressed", String(on));
       const label = button.getAttribute("aria-label") || "";
       button.setAttribute("aria-label", label.replace(/^[^:]+/, on ? "Favorilerden çıkar" : "Favorilere ekle"));
-      button.querySelector("span").textContent = on ? "♥" : "♡";
     } catch (error) {
       form.removeAttribute("data-fav");
       HTMLFormElement.prototype.submit.call(form);

@@ -1,6 +1,8 @@
 # Durum
 
-Sürüm 1.4.0. Son güncelleme: 29 Aralık 2026.
+Sürüm 1.5.0. Son güncelleme: 29 Aralık 2026.
+
+1.5.0: yeni tasarım, yeni footer, yasal sayfalar ve üyelik formunda 18 yaş ile koşul onayı eklendi. Canlı ortam artık işletme adı, barındırma ve e-posta sağlayıcısı bilgisi olmadan açılmaz.
 
 1.4.0: sitenin adı Haypar oldu.
 

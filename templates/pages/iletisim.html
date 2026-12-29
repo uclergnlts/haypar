@@ -1,17 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<article class="narrow prose">
-  <h1>İletişim</h1>
-  {% if APP_ENV != "production" %}<p class="notice notice-warn">Deneme ortamı. İşletme adı, adresi ve destek kanalı henüz tanımlanmadı.</p>{% endif %}
-  {% if SUPPORT_EMAIL %}<p>Destek ve itirazlar için: <a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></p>
-  {% else %}<p>Destek adresi henüz tanımlanmadı.</p>{% endif %}
-  <h2>Hızlı yollar</h2>
-  <ul>
-    <li>Bir ilanla ilgili sorun: ilan sayfasındaki “Şikâyet et” bağlantısı.</li>
-    <li>Bir mesajla ilgili sorun: konuşmadaki “Bildir” bağlantısı.</li>
-    <li>Yayından kaldırılan ilanına itiraz: İlanlarım, Kapanan sekmesi, “Nedeni gör ve itiraz et”.</li>
-    <li>Askıya alınan hesap için itiraz: yukarıdaki destek adresi. İtirazı, kararı veren kişiden farklı bir yetkili inceler.</li>
-  </ul>
+<article class="prose legal">
+<h1>İletişim ve başvuru</h1>
+<dl class="corp"><div><dt>İşletme</dt><dd>{{ OPERATOR_NAME|default:"[İşletenin adı ya da unvanı eklenecek]" }}</dd></div><div><dt>Yer</dt><dd>{{ OPERATOR_PLACE }}</dd></div><div><dt>Telefon</dt><dd><a href="tel:{{ SUPPORT_PHONE_TEL }}">{{ SUPPORT_PHONE }}</a></dd></div><div><dt>E-posta</dt><dd>{% if SUPPORT_EMAIL %}<a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a>{% else %}[Destek e-postası eklenecek]{% endif %}</dd></div></dl>
+<h2>Hızlı yollar</h2>
+<ul><li><b>Bir ilanla ilgili sorun:</b> ilan sayfasındaki “Şikâyet et” bağlantısı</li><li><b>Bir mesajla ilgili sorun:</b> konuşmadaki “Bildir” bağlantısı</li><li><b>Yayından kaldırılan ilana itiraz:</b> İlanlarım, Kapanan sekmesi, “Nedeni gör ve itiraz et”</li><li><b>Askıya alınan hesaba itiraz:</b> yukarıdaki e-posta adresi</li><li><b>Hukuka aykırı içerik:</b> ilanın bağlantısını ve gerekçeni yukarıdaki e-posta adresine gönder</li></ul>
+<h2>KVKK başvurusu</h2>
+<p>Başvurunu üyeliğinde kayıtlı e-posta adresinden ya da yazılı olarak yapabilirsin. Başvuruda şunlar bulunmalıdır:</p>
+<ul><li>Adın, soyadın ve yazılı başvuruda imzan</li><li>T.C. kimlik numaran, yabancıysan uyruğun ve pasaport ya da kimlik numaran</li><li>Tebligat için yerleşim yeri ya da iş yeri adresin</li><li>Varsa e-posta adresin ve telefonun</li><li>İsteğin ve varsa ilgili belgeler</li></ul>
+<p>Başvurunu en geç 30 gün içinde ücretsiz sonuçlandırırız. İşlem ayrıca maliyet gerektirirse yalnız mevzuattaki ücreti isteyebiliriz. Yanıt alamazsan ya da yanıtı yeterli bulmazsan Kişisel Verileri Koruma Kurulu’na şikâyette bulunabilirsin.</p>
 </article>
 {% endblock %}

@@ -55,6 +55,13 @@ if TESTING:
     ALLOWED_HOSTS = ["*"]
 DEMO_ENABLED = env_bool("DEMO_ENABLED", default=False) and not IS_PRODUCTION
 SUPPORT_EMAIL = env("SUPPORT_EMAIL")
+SUPPORT_PHONE = env("SUPPORT_PHONE") or "0542 786 06 71"
+# Yasal metinlerdeki işletme bilgileri. Canlıda ilk dördü boş olamaz.
+OPERATOR_NAME = env("OPERATOR_NAME")
+HOSTING_PROVIDER = env("HOSTING_PROVIDER")
+MAIL_PROVIDER = env("MAIL_PROVIDER")
+TRANSFER_NOTE = env("TRANSFER_NOTE")
+OPERATOR_PLACE = env("OPERATOR_PLACE", "Ankara")
 FROM_EMAIL = env("FROM_EMAIL", "no-reply@localhost")
 DEFAULT_FROM_EMAIL = FROM_EMAIL
 RETENTION_DAYS = int(env("RETENTION_DAYS", "365"))
@@ -82,7 +89,7 @@ def _production_guard():
         problems.append("ALLOWED_HOSTS örnek ya da boş")
     if not PUBLIC_ORIGIN.startswith("https://") or any(m in PUBLIC_ORIGIN for m in _EXAMPLE_MARKERS):
         problems.append("PUBLIC_ORIGIN https ve gerçek alan adı olmalı")
-    for name in ("DATABASE_URL", "SMTP_HOST", "FROM_EMAIL", "SUPPORT_EMAIL", "MEDIA_ROOT"):
+    for name in ("DATABASE_URL", "SMTP_HOST", "FROM_EMAIL", "SUPPORT_EMAIL", "MEDIA_ROOT", "OPERATOR_NAME", "HOSTING_PROVIDER", "MAIL_PROVIDER", "TRANSFER_NOTE"):
         if not env(name):
             problems.append(f"{name} eksik")
     for name in ("FROM_EMAIL", "SUPPORT_EMAIL"):

@@ -5,10 +5,10 @@
 {% block body_class %}has-actionbar{% endblock %}
 {% block content %}
 <nav class="detail-top" aria-label="İlan işlemleri">
-  <a href="{% if listing.kind == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}" data-back>‹ Listeye dön</a>
+  <a href="{% if listing.kind == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}" data-back>{% icon "chevron-left" "i-s" %}Listeye dön</a>
   <span class="spacer"></span>
-  <button type="button" class="btn btn-small" data-share="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}" data-share-title="{{ listing.title }}">Paylaş</button>
-  {% if not is_owner and listing.is_public %}<a class="btn btn-small" href="/bildir/?listing_id={{ listing.pk }}&amp;next={{ listing.get_absolute_url|urlencode }}">Şikâyet et</a>{% endif %}
+  <button type="button" class="btn btn-small" data-share="{{ PUBLIC_ORIGIN }}{{ listing.get_absolute_url }}" data-share-title="{{ listing.title }}">{% icon "share-2" "i-s" %}Paylaş</button>
+  {% if not is_owner and listing.is_public %}<a class="btn btn-small" href="/bildir/?listing_id={{ listing.pk }}&amp;next={{ listing.get_absolute_url|urlencode }}">{% icon "flag" "i-s" %}Şikâyet et</a>{% endif %}
 </nav>
 <p class="share-status" role="status" aria-live="polite" data-share-status></p>
 {% if not listing.is_public %}<p class="notice notice-warn">Bu ilan şu anda herkese açık değil. Durum: <strong>{{ listing.status_label }}</strong>.</p>{% endif %}
@@ -23,6 +23,11 @@
       {% if video %}<h2 class="sr">Video</h2><video class="video" controls muted playsinline preload="none" poster="{{ video.thumb_url }}" aria-label="İlan videosu, sessiz"><source src="{{ video.full_url }}" type="video/mp4">Tarayıcın videoyu oynatamıyor.</video>{% endif %}
     </section>
     {% endif %}
+    <header class="detail-head">
+      {% if listing.kind == "want" %}<p class="tag">Alım talebi</p>{% endif %}
+      <h1 class="detail-title">{{ listing.title }}</h1>
+      <p class="muted">{{ listing.district.name }}, {{ listing.district.province.name }} · {{ listing.published_at|day|default:"henüz yayınlanmadı" }}</p>
+    </header>
     <section aria-labelledby="ozellikler"><h2 id="ozellikler">Özellikler</h2>
       <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}
       {% if listing.kind == "want" %}<div><dt>Arama alanı</dt><dd>{% if listing.radius_km %}{{ listing.district.name }} merkezine yaklaşık {{ listing.radius_km }} km{% else %}Yalnız {{ listing.district.name }}{% endif %}</dd></div>{% endif %}</dl>
@@ -46,14 +51,10 @@
   </div>
   <aside class="detail-side">
     <div class="panel">
-      {% if listing.kind == "want" %}<p class="tag">Alım talebi</p>{% endif %}
-      <p class="price">{{ listing.price.unit }}</p>
+      <p class="price price-lg">{{ listing.price.unit }}</p>
       {% if listing.price.total %}<p class="card-total">{{ listing.price.total }}</p>{% endif %}
       {% if sale_mode %}<p><strong>{{ sale_mode }}</strong></p>{% endif %}
       <p>{{ listing.qty }} {{ listing.unit_label }}</p>
-      <h1 class="detail-title">{{ listing.title }}</h1>
-      <p>{{ listing.district.name }}/{{ listing.district.province.name }}</p>
-      <p class="muted">Yayın: {{ listing.published_at|day|default:"henüz yayınlanmadı" }}</p>
       <p>{% if listing.kind == "sale" %}Satıcı{% else %}Alıcı{% endif %}: <a href="/uretici/{{ listing.owner_id }}/">{{ listing.owner.public_name }}</a><br><span class="muted">Üyelik: {{ listing.owner.created_at|month }}</span></p>
       {% if is_owner %}
         <p><a class="btn btn-primary btn-block" href="/hesabim/ilanlar/?sekme={% if listing.is_public %}yayinda{% else %}bekleyen{% endif %}">İlanı yönet</a></p>
@@ -63,8 +64,8 @@
           {% if listing.pk|stringformat:"s" in compare_ids %}<input type="hidden" name="enabled" value="false"><button class="btn btn-block">Karşılaştırmadan çıkar</button>{% else %}<input type="hidden" name="enabled" value="true"><button class="btn btn-block">Karşılaştırmaya ekle</button>{% endif %}</form>
         {% if user.is_authenticated %}
         <form method="post" action="/islem/{{ listing.pk }}/favori/">{% csrf_token %}<input type="hidden" name="next" value="{{ listing.get_absolute_url }}"><input type="hidden" name="enabled" value="{% if listing.is_favorite %}false{% else %}true{% endif %}">
-          <button class="btn btn-block" aria-pressed="{% if listing.is_favorite %}true{% else %}false{% endif %}">{% if listing.is_favorite %}♥ Favorilerden çıkar{% else %}♡ Favorilere ekle{% endif %}</button></form>
-        {% else %}<p><a class="btn btn-block" href="/giris/?next={{ listing.get_absolute_url|urlencode }}">♡ Favorilere ekle</a></p>{% endif %}
+          <button class="btn btn-block" aria-pressed="{% if listing.is_favorite %}true{% else %}false{% endif %}">{% icon "heart" "i-s" %}{% if listing.is_favorite %}Favorilerden çıkar{% else %}Favorilere ekle{% endif %}</button></form>
+        {% else %}<p><a class="btn btn-block" href="/giris/?next={{ listing.get_absolute_url|urlencode }}">{% icon "heart" "i-s" %}Favorilere ekle</a></p>{% endif %}
         {% endif %}
       {% endif %}
     </div>
@@ -104,6 +105,6 @@
 {% endblock %}
 {% block bottomnav %}
 {% if not is_owner and listing.is_public %}
-<div class="action-bar"><a class="btn btn-primary btn-block" href="{% if thread %}/mesajlar/{{ thread.pk }}/{% else %}#mesaj{% endif %}">{% if thread %}Konuşmaya git{% elif listing.kind == "sale" %}Mesaj gönder{% else %}Teklif gönder{% endif %}</a></div>
+<div class="action-bar"><div><p class="price">{{ listing.price.unit }}</p>{% if listing.price.total %}<p class="card-meta">{{ listing.price.total }}</p>{% endif %}</div><a class="btn btn-primary" href="{% if thread %}/mesajlar/{{ thread.pk }}/{% else %}#mesaj{% endif %}">{% if thread %}Konuşmaya git{% elif listing.kind == "sale" %}Mesaj gönder{% else %}Teklif gönder{% endif %}</a></div>
 {% else %}{{ block.super }}{% endif %}
 {% endblock %}

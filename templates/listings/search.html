@@ -39,7 +39,7 @@
 <section class="results-main" aria-labelledby="sonuc-baslik">
   <div class="results-head">
     <h1 id="sonuc-baslik">{{ meta.total }} {% if kind == "sale" %}ilan{% else %}talep{% endif %}</h1>
-    <button type="button" class="btn filter-open" data-drawer-open="#filtreler" aria-controls="filtreler" aria-expanded="false">Filtrele</button>
+    <button type="button" class="btn filter-open" data-drawer-open="#filtreler" aria-controls="filtreler" aria-expanded="false">{% icon "sliders-horizontal" "i-s" %}Filtrele</button>
     <form method="get" action="{{ path }}" class="sort-form">
       {% for key, value in request.GET.items %}{% if key != "sort" and key != "page" %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endif %}{% endfor %}
       <label for="sort">Sırala</label>
@@ -49,12 +49,12 @@
   </div>
   {% if chips %}
   <ul class="chips" aria-label="Uygulanan filtreler">
-    {% for c in chips %}<li><a class="chip chip-remove" href="{{ c.url }}"><span class="sr">Filtreyi kaldır: </span>{{ c.label }} <span aria-hidden="true">×</span></a></li>{% endfor %}
+    {% for c in chips %}<li><a class="chip chip-remove" href="{{ c.url }}"><span class="sr">Filtreyi kaldır: </span>{{ c.label }} {% icon "x" "i-s" %}</a></li>{% endfor %}
   </ul>
   {% endif %}
   {% if items %}
   <h2 class="sr">Sonuçlar</h2>
-  <div class="grid grid-3">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>
+  <div class="grid grid-3 grid-rows">{% for item in items %}{% include "components/card.html" %}{% endfor %}</div>
   {% if meta.pages > 1 %}
   <nav class="pager" aria-label="Sayfalar">
     {% if page_prev %}<a class="btn" href="{{ path }}?{{ page_prev }}" rel="prev">Önceki</a>{% endif %}

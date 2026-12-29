@@ -1,0 +1,30 @@
+<footer class="foot">
+  <div class="wrap">
+    <section class="trust" aria-label="Güven bilgileri">
+      <div>
+        <h2>Her ilanı yayına girmeden önce inceliyoruz.</h2>
+        <p class="lead">{{ BRAND }} senden ödeme, kapora ya da komisyon istemez. Hayvanı yerinde gör, belgelerini kontrol et, sonra anlaş.</p>
+        <a class="more" href="/guvenlik/">Güvenli alışveriş rehberi</a>
+      </div>
+      <ul class="trust-facts">
+        <li>{% icon "mail-check" %}<div><b>Doğrulanmış e-posta</b><span>E-postasını doğrulamayan üye ilan veremez, mesaj gönderemez.</span></div></li>
+        <li>{% icon "message-circle" %}<div><b>Site içi mesaj</b><span>E-posta adresin diğer üyelere gösterilmez.</span></div></li>
+        <li>{% icon "flag" %}<div><b>Şikâyet ve itiraz</b><span>Bildirdiğin ilanı inceleriz. İtiraza başka bir yetkili bakar.</span></div></li>
+        <li>{% icon "lock" %}<div><b>Verin senin</b><span>Verilerini indirebilir, hesabını istediğin zaman kapatabilirsin.</span></div></li>
+      </ul>
+    </section>
+    <div class="foot-nav">
+      <nav aria-label="Keşfet"><h3>Keşfet</h3><ul><li><a href="/ilanlar/">Satılık ilanlar</a></li><li><a href="/talepler/">Alım talepleri</a></li><li><a href="/favoriler/">Favoriler</a></li><li><a href="/kiyasla/">Karşılaştır</a></li></ul></nav>
+      <nav aria-label="Satıcılar"><h3>Satıcılar</h3><ul><li><a href="/ilan-ver/">İlan ver</a></li><li><a href="/hesabim/ilanlar/">İlanlarım</a></li><li><a href="/kurallar/">İlan yayın kuralları</a></li></ul></nav>
+      <nav aria-label="Yasal ve destek"><h3>Yasal ve destek</h3><ul><li><a href="/kosullar/">Kullanım koşulları</a></li><li><a href="/gizlilik/">KVKK aydınlatma metni</a></li><li><a href="/cerezler/">Çerez politikası</a></li><li><a href="/iletisim/">İletişim ve başvuru</a></li></ul></nav>
+      <section aria-label="Bize ulaş"><h3>Bize ulaş</h3>
+        <dl class="corp"><div><dt>Telefon</dt><dd><a href="tel:{{ SUPPORT_PHONE_TEL }}">{{ SUPPORT_PHONE }}</a></dd></div>{% if SUPPORT_EMAIL %}<div><dt>E-posta</dt><dd><a href="mailto:{{ SUPPORT_EMAIL }}">{{ SUPPORT_EMAIL }}</a></dd></div>{% endif %}<div><dt>Yer</dt><dd>{{ OPERATOR_PLACE }}</dd></div></dl>
+      </section>
+    </div>
+    <div class="foot-end">
+      <a class="brand" href="/">{% load static %}<img src="{% static 'img/logo.svg' %}" alt="" width="26" height="26"><span>{{ BRAND }}</span></a>
+      <p>{{ BRAND }} yalnız ilan yayınlar. İlan bilgileri satıcının beyanıdır, satış ve teslimat alıcı ile satıcı arasındadır.{% if APP_ENV != "production" %} Deneme ortamı.{% endif %}</p>
+      <p>© 2026 {{ BRAND }}</p>
+    </div>
+  </div>
+</footer>

@@ -18,7 +18,7 @@ from tests.base import PASSWORD, DemoTestCase, client_for, get_json, image_file,
 
 ZERO = "00000000-0000-0000-0000-000000000000"
 PUBLIC_GET = {
-    "", "ilanlar/", "talepler/", "kiyasla/", "giris/", "kayit/", "sifremi-unuttum/", "guvenlik/", "kurallar/", "gizlilik/", "iletisim/",
+    "", "ilanlar/", "talepler/", "kiyasla/", "giris/", "kayit/", "sifremi-unuttum/", "guvenlik/", "kurallar/", "gizlilik/", "kosullar/", "cerezler/", "iletisim/",
     "robots.txt", "sitemap.xml", "manifest.webmanifest", "health/live", "health/ready", "api/ilceler/",
 }  # fmt: skip
 PAYLOADS = ["'", "' OR '1'='1' --", '"><script>alert(1)</script>', "{{7*7}}", "${7*7}", "../../etc/passwd", "%00", "\x00", "-1", "99999999999999999999", "1e309", "NaN", "[]", "ş" * 5000]
@@ -440,7 +440,7 @@ class YapilandirmaVeBasliklar(TestCase):
         """Üretim yapılandırmasında çerezler, HTTPS ve ana makine denetimi açık."""
         env = {
             "PATH": os.environ["PATH"], "APP_ENV": "production", "DEBUG": "0", "DEMO_ENABLED": "0", "SECRET_KEY": "k" * 60, "PUBLIC_ORIGIN": "https://denetim.haypar-denetim.com.tr",
-            "ALLOWED_HOSTS": "denetim.haypar-denetim.com.tr", "SMTP_HOST": "smtp", "FROM_EMAIL": "bilgi@haypar-denetim.com.tr", "SUPPORT_EMAIL": "destek@haypar-denetim.com.tr",
+            "ALLOWED_HOSTS": "denetim.haypar-denetim.com.tr", "SMTP_HOST": "smtp", "FROM_EMAIL": "bilgi@haypar-denetim.com.tr", "SUPPORT_EMAIL": "destek@haypar-denetim.com.tr", "OPERATOR_NAME": "Deneme", "HOSTING_PROVIDER": "Deneme", "MAIL_PROVIDER": "Deneme", "TRANSFER_NOTE": "Deneme",
             "DATABASE_URL": os.environ.get("DATABASE_URL", ""), "POSTGRES_PASSWORD": os.environ.get("POSTGRES_PASSWORD", ""), "MEDIA_ROOT": "var/media", "STATIC_ROOT": "var/static",
         }  # fmt: skip
         code = (

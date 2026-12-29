@@ -3,31 +3,22 @@
   <a class="card-media" href="{{ item.get_absolute_url }}" tabindex="-1" aria-hidden="true">
     {% if item.cover %}<img src="{{ item.cover.card_url }}" alt="" loading="lazy" width="960" height="720">{% else %}<span class="card-noimg">Fotoğraf yok</span>{% endif %}
   </a>
-  {% if item.has_video %}<span class="card-video"><span aria-hidden="true">▶</span> Videolu</span>{% endif %}
+  {% if item.has_video %}<span class="card-video">Video</span>{% endif %}
   {% if user.is_authenticated %}
     {% if item.owner_id != user.pk %}
     <form method="post" action="/islem/{{ item.pk }}/favori/" class="card-fav" data-fav>
       {% csrf_token %}<input type="hidden" name="enabled" value="{% if item.is_favorite %}false{% else %}true{% endif %}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
-      <button aria-pressed="{% if item.is_favorite %}true{% else %}false{% endif %}" aria-label="{% if item.is_favorite %}Favorilerden çıkar{% else %}Favorilere ekle{% endif %}: {{ item.title }}"><span aria-hidden="true">{% if item.is_favorite %}♥{% else %}♡{% endif %}</span></button>
+      <button aria-pressed="{% if item.is_favorite %}true{% else %}false{% endif %}" aria-label="{% if item.is_favorite %}Favorilerden çıkar{% else %}Favorilere ekle{% endif %}: {{ item.title }}">{% icon "heart" %}</button>
     </form>
     {% endif %}
   {% else %}
-    <a class="card-fav" href="/giris/?next={{ item.get_absolute_url|urlencode }}" aria-label="Favorilere eklemek için giriş yap: {{ item.title }}"><span aria-hidden="true">♡</span></a>
+    <a class="card-fav" href="/giris/?next={{ item.get_absolute_url|urlencode }}" aria-label="Favorilere eklemek için giriş yap: {{ item.title }}">{% icon "heart" %}</a>
   {% endif %}
   {% else %}<p class="tag">Alım talebi</p>{% endif %}
   <div class="card-body">
     <p class="price">{{ item.price.unit|default:"Fiyat girilmedi" }}</p>
-    {% if item.price.total %}<p class="card-total">{{ item.price.total }}</p>{% endif %}
     <h3><a href="{{ item.get_absolute_url }}">{{ item.title|default:"Başlıksız taslak" }}</a></h3>
     <p class="card-meta">{{ item.qty }} {{ item.unit_label }} · {{ item.age_min_days|age:item.age_max_days }}</p>
-    <p class="card-meta">{% if item.district_id %}{{ item.district.name }}/{{ item.district.province.name }}{% endif %}{% if item.distance is not None %} · yaklaşık {{ item.distance|floatformat:0 }} km{% endif %}{% if item.published_at %} · {{ item.published_at|day }}{% endif %}</p>
-    {% if item.compare.enough %}<p class="card-compare">{{ item.compare.position }} <span class="muted">(benzer {{ item.compare.n }} ilanda ortanca {{ item.compare.text }})</span></p>{% endif %}
-    {% if item.kind == "sale" and compare_ids is not None %}
-    <form method="post" action="/islem/kiyasla/" class="card-compare-form">
-      {% csrf_token %}<input type="hidden" name="listing_id" value="{{ item.pk }}"><input type="hidden" name="next" value="{{ request.get_full_path }}">
-      {% if item.pk|stringformat:"s" in compare_ids %}<input type="hidden" name="enabled" value="false"><button class="linklike">Karşılaştırmadan çıkar</button>
-      {% else %}<input type="hidden" name="enabled" value="true"><button class="linklike">Karşılaştır</button>{% endif %}
-    </form>
-    {% endif %}
+    <p class="card-meta">{% if item.district_id %}{{ item.district.name }}, {{ item.district.province.name }}{% endif %}{% if item.distance is not None %} · yaklaşık {{ item.distance|floatformat:0 }} km{% endif %}</p>
   </div>
 </article>

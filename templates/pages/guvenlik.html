@@ -1,25 +1,20 @@
 {% extends "base.html" %}
 {% block title %}{{ title }}{% endblock %}
 {% block content %}
-<article class="narrow prose">
-  <h1>Güvenli alışveriş</h1>
-  <p>{{ BRAND }} yalnız ilan yayınlar. Satış, ödeme ve teslimat alıcı ile satıcı arasındadır. Sitede para tutulmaz, kapora ya da komisyon alınmaz.</p>
-  <h2>Alıcıysan</h2>
-  <ul>
-    <li>Hayvanı yerinde görmeden kapora göndermeyin.</li>
-    <li>İlandaki yaş, ağırlık, gebelik ve verim bilgileri satıcının beyanıdır. Yerinde kendin kontrol et, gerekiyorsa veteriner hekime danış.</li>
-    <li>Hayvan nakli ve satışı için gereken resmî belgeleri satıcıdan iste.</li>
-    <li>Piyasanın çok altındaki fiyatlara ve acele ettiren mesajlara dikkat et.</li>
-  </ul>
-  <h2>Satıcıysan</h2>
-  <ul>
-    <li>İlan metnine telefon, e-posta ya da bağlantı yazma. İletişim site içi mesajla başlar.</li>
-    <li>Ödemeyi teslim sırasında ve kayıt bırakan bir yolla al.</li>
-    <li>Hayvan satıldığında ilanı “Satıldı” olarak işaretle.</li>
-  </ul>
-  <h2>Doğrulama ne anlama gelir?</h2>
-  <p>E-posta doğrulaması yalnız adresin üyeye ait olduğunu gösterir. Kimlik, işletme ya da hayvan sağlığı güvencesi değildir. Çiftlik adı üyenin kendi beyanıdır. Sitede resmî doğrulama rozeti yoktur.</p>
-  <h2>Şüpheli bir durum görürsen</h2>
-  <p>İlan sayfasındaki “Şikâyet et” ya da konuşmadaki “Bildir” bağlantısını kullan. Rahatsız eden kullanıcıyı konuşma ekranından engelleyebilirsin.</p>
+<article class="prose legal">
+<h1>Güvenli alışveriş</h1>
+<p>{{ BRAND }} yalnız ilan yayınlar. Satış, ödeme ve teslimat alıcı ile satıcı arasındadır. {{ BRAND }} adına senden kapora, komisyon ya da ödeme isteyen olursa ödeme yapma ve bize bildir.</p>
+<h2>Alıcıysan</h2>
+<ul><li>Hayvanı yerinde görmeden para gönderme.</li><li>Yaş, ağırlık, gebelik ve verim bilgisi satıcının beyanıdır. Gerekirse veteriner hekime danış.</li><li>Küpe numarasını belgelerle karşılaştır.</li><li>Piyasanın çok altındaki fiyata ve acele ettiren mesaja dikkat et.</li></ul>
+<h2>Satıcıysan</h2>
+<ul><li>Hayvanın bilinen hastalığını ve kusurunu alıcıya söyle.</li><li>Ödemeyi teslim sırasında ve kayıt bırakan bir yolla al.</li><li>İlan metnine telefon, e-posta ya da bağlantı yazma. İletişim site içi mesajla başlar.</li><li>Hayvan satıldığında ilanı Satıldı olarak işaretle.</li></ul>
+<h2>Nakil belgeleri</h2>
+<p>Belgeler nakil boyunca hayvanın yanında bulunmalıdır.</p>
+<table class="table"><caption class="sr">Nakil belgeleri</caption><thead><tr><th scope="col">Hayvan</th><th scope="col">Aynı il içinde</th><th scope="col">İller arasında</th></tr></thead><tbody><tr><td>Sığır</td><td>Hayvan pasaportu</td><td>Pasaport ve veteriner sağlık raporu</td></tr><tr><td>Koyun, keçi</td><td>Nakil belgesi</td><td>Nakil belgesi ve veteriner sağlık raporu</td></tr><tr><td>Kanatlı</td><td>Nakil beyannamesi</td><td>Nakil beyannamesi ve veteriner sağlık raporu</td></tr></tbody></table>
+<p>Hastalık nedeniyle bölgesel yasak olabilir. Yola çıkmadan önce il ya da ilçe tarım ve orman müdürlüğüne sor.</p>
+<h2>Doğrulama ne anlama gelir?</h2>
+<p>E-posta doğrulaması yalnız adresin üyeye ait olduğunu gösterir. Kimlik, işletme ya da hayvan sağlığı güvencesi değildir. Çiftlik adı üyenin kendi beyanıdır.</p>
+<h2>Şüpheli bir durum görürsen</h2>
+<p>İlandaki “Şikâyet et” ya da konuşmadaki “Bildir” bağlantısını kullan. Dolandırıldıysan mesajları ve ödeme kaydını sakla, polise, jandarmaya ya da savcılığa başvur.</p>
 </article>
 {% endblock %}

@@ -146,7 +146,7 @@
     {% if price_words %}<p>Yazıyla: <strong>{% if listing.kind == "want" %}{{ listing.unit_label }} başına en çok {{ unit_words }}{% else %}toplam {{ price_words }}{% endif %}</strong></p>{% endif %}
     {% if sale_mode %}<p>{{ sale_mode }}</p>{% endif %}
     <h4 class="detail-title">{{ listing.title|default:"Başlık yazılmadı" }}</h4>
-    <p>{% if listing.district_id %}{{ listing.district.name }}/{{ listing.district.province.name }}{% else %}Yer seçilmedi{% endif %}</p>
+    <p>{% if listing.district_id %}{{ listing.district.name }}, {{ listing.district.province.name }}{% else %}Yer seçilmedi{% endif %}</p>
     <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
     <p class="prose">{{ listing.description|linebreaksbr|default:"Açıklama yazılmadı" }}</p>
   </div>

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}İlan incelemesi{% endblock %}
 {% block content %}
-<p><a href="/yonetim/">‹ Yönetime dön</a></p>
+<p><a href="/yonetim/">Yönetime dön</a></p>
 <h1>{{ listing.title|default:"Başlıksız" }}</h1>
 <p><span class="tag">{{ listing.status_label }}</span> · {{ listing.get_kind_display }} · Sahip: {{ listing.owner.public_name }} (üyelik {{ listing.owner.created_at|month }})</p>
 {% if error %}<p class="notice notice-error" role="alert" tabindex="-1" data-error-summary>{{ error }}</p>{% endif %}
@@ -12,7 +12,7 @@
 <section aria-labelledby="alanlar"><h2 id="alanlar">Alanlar</h2>
   <p class="price">{{ price.summary|default:"Fiyat yok" }}</p>
   {% if sale_mode %}<p>{{ sale_mode }}</p>{% endif %}
-  <p>{% if listing.district_id %}{{ listing.district.name }}/{{ listing.district.province.name }}{% else %}Yer yok{% endif %}</p>
+  <p>{% if listing.district_id %}{{ listing.district.name }}, {{ listing.district.province.name }}{% else %}Yer yok{% endif %}</p>
   <dl class="specs">{% for k, v in rows %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>{% endfor %}</dl>
   <h3>Açıklama</h3><p class="prose">{{ listing.description|linebreaksbr }}</p>
 </section>

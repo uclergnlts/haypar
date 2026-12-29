@@ -8,20 +8,21 @@
     <a href="/?sekme=talep" {% if tab == "want" %}aria-current="true"{% endif %}>Alım talepleri</a>
   </div>
   <form class="hero-form" method="get" action="{% if tab == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}" role="search">
-    <div class="field"><label for="q">Irk veya ilan ara</label><input id="q" name="q" type="search" maxlength="80" autocomplete="off"></div>
-    <div class="field"><label for="province">İl</label>
+    <div class="field"><label for="q">Ne arıyorsun?</label><input id="q" name="q" type="search" maxlength="80" autocomplete="off" placeholder="Irk veya ilan ara"></div>
+    <div class="field"><label for="species">Tür</label>
+      <select id="species" name="species"><option value="">Tüm türler</option>{% for s in species %}<option value="{{ s.slug }}">{{ s.title }}</option>{% endfor %}</select></div>
+    <div class="field"><label for="province">Nerede?</label>
       <select id="province" name="province"><option value="">Tüm iller</option>{% for p in provinces %}<option value="{{ p.code }}">{{ p.name }}</option>{% endfor %}</select></div>
-    <button class="btn btn-primary">Ara</button>
+    <button class="btn btn-primary">{% icon "search" "i-s" %}Ara</button>
   </form>
 </section>
 <nav class="species-row" aria-label="Türler">
-  {% for s in species %}<a class="chip" href="{% if tab == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}?species={{ s.slug }}">{{ s.title }}</a>{% endfor %}
+  {% for s in species %}<a href="{% if tab == 'sale' %}/ilanlar/{% else %}/talepler/{% endif %}?species={{ s.slug }}">{{ s.title }}</a>{% endfor %}
 </nav>
 <section aria-labelledby="yeni">
-  <h2 id="yeni">En yeni ilanlar</h2>
+  <div class="row"><h2 id="yeni">En yeni ilanlar</h2><a class="more" href="/ilanlar/">Tüm ilanları gör</a></div>
   {% if latest %}
   <div class="grid grid-4">{% for item in latest %}{% include "components/card.html" %}{% endfor %}</div>
-  <p class="actions"><a class="btn" href="/ilanlar/">Tüm ilanları gör</a></p>
   {% else %}
   <div class="state"><p>Bu bölgede henüz ilan yok.</p><p><a class="btn btn-primary" href="/ilan-ver/?tur=want">Alım talebi oluştur</a></p></div>
   {% endif %}

@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block title %}İlanlarım{% endblock %}
 {% block content %}
-<div class="row"><h1>İlanlarım</h1><a class="btn btn-primary" href="/ilan-ver/">+ İlan ver</a></div>
+<div class="row"><h1>İlanlarım</h1><a class="btn btn-primary" href="/ilan-ver/">İlan ver</a></div>
 <nav class="tabs tabs-scroll" aria-label="İlan durumları">
   {% for key, label, count in tabs %}<a href="?sekme={{ key }}" {% if key == tab %}aria-current="page"{% endif %}>{{ label }} ({{ count }})</a>{% endfor %}
 </nav>
