@@ -41,28 +41,41 @@ def apply(Province, Species, Breed):
             Breed.objects.update_or_create(species=species, slug=breed_slug, defaults={"title": breed_title, "position": index})
 
 
-# Kaynak: github.com/volkansenturk/turkiye-iller-ilceler, commit a518acb (2019). Liste DASK adres kodu sisteminden derlenmiş.
-DISTRICT_SOURCE = "turkiye-iller-ilceler@a518acb"
+# İlçe adları: github.com/volkansenturk/turkiye-iller-ilceler, commit a518acb (DASK adres kodu, 2019).
+# Güncellik denetimi: github.com/ubeydeozdmr/turkiye-api 2025 listesiyle karşılaştırıldı (MIT).
+# Koordinatlar: github.com/AEKHer/il-ilce-koordinat, commit cc0df81 (MIT, OpenStreetMap Nominatim'den derlenmiş).
+# coord_source "elle" olan 7 satır kaynakta yanlış ilçeye düşüyordu, ilçe merkezine göre elle düzeltildi.
+DISTRICT_SOURCE = "iller-ilceler@a518acb+koordinat@cc0df81"
+RENAMED = {("71", "Bahşili"): "Bahşılı"}
 
 
 def district_rows():
-    """Paketle gelen ilçe listesi: (il kodu, ad). Koordinat içermez."""
+    """Paketle gelen ilçe listesi: (il kodu, ad, enlem, boylam)."""
     import csv
     from pathlib import Path
 
     path = Path(__file__).resolve().parent / "data" / "ilceler.csv"
     with open(path, encoding="utf-8", newline="") as handle:
-        return [(row["province_code"], row["name"]) for row in csv.DictReader(handle)]
+        return [(row["province_code"], row["name"], float(row["lat"]), float(row["lon"])) for row in csv.DictReader(handle)]
 
 
 def apply_districts(Province, District):
-    """Eksik ilçeleri ekler. Var olan kaydın koordinatına ve kaynağına dokunmaz."""
+    """Eksik ilçeleri ekler, koordinatı boş olanları doldurur. Var olan koordinata dokunmaz."""
     provinces = {p.code: p for p in Province.objects.all()}
-    existing = set(District.objects.values_list("province__code", "name"))
-    new = [
-        District(province=provinces[code], name=name, source_version=DISTRICT_SOURCE)
-        for code, name in district_rows()
-        if code in provinces and (code, name) not in existing
-    ]
+    for (code, old), new in RENAMED.items():
+        if not District.objects.filter(province__code=code, name=new).exists():
+            District.objects.filter(province__code=code, name=old).update(name=new)
+    existing = {(d.province.code, d.name): d for d in District.objects.select_related("province")}
+    new, fill = [], []
+    for code, name, lat, lon in district_rows():
+        if code not in provinces:
+            continue
+        current = existing.get((code, name))
+        if current is None:
+            new.append(District(province=provinces[code], name=name, lat=lat, lon=lon, source_version=DISTRICT_SOURCE))
+        elif current.lat is None:
+            current.lat, current.lon, current.source_version = lat, lon, DISTRICT_SOURCE
+            fill.append(current)
     District.objects.bulk_create(new)
-    return len(new)
+    District.objects.bulk_update(fill, ["lat", "lon", "source_version"])
+    return len(new) + len(fill)

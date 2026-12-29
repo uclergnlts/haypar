@@ -30,7 +30,7 @@ Belgelerin açık bırakmadığı ya da iki belge arasında yorum gerektiren yer
 
 ## Veri ve güvenlik
 
-21. **İlçe listesi proje sahibinin gösterdiği kaynaktan alındı** (volkansenturk/turkiye-iller-ilceler, commit a518acb, 973 ilçe). Adlar BÜYÜK HARFTEN Türkçe kurallarıyla düzeltildi (İ/ı ayrımı). Depoda lisans dosyası yok ve koordinat yok. Koordinatsız ilçede mesafe araması ve yarıçaplı talep kapalıdır, il merkezinden tahmin yürütülmez. Liste 2019 tarihlidir, sonradan değişen ilçeler olabilir.
+21. **İlçe adları ve koordinatları GitHub'daki açık kaynaklardan alındı**, ayrıntı NOTICE.md'de. Adlar proje sahibinin gösterdiği depodan, koordinatlar MIT lisanslı ve OpenStreetMap kaynaklı bir depodan geldi. Veri körü körüne alınmadı: güncel bir listeyle ve ilçe sınırlarıyla karşılaştırıldı, yanlış ilçeye düşen 7 nokta elle düzeltildi. Yol mesafesi veren depolar lisanssız ya da dış servise bağlı olduğu için alınmadı, mesafe kuş uçuşu kalır.
 22. **Demo parolaları üretilir ve bir kez gösterilir.** Depoda ya da dosyada parola yok.
 23. **Demo görselleri uygulamanın çizdiği çizimlerdir.** Gerçek fotoğraf ve gerçek kişi verisi kullanılmadı.
 24. **HSTS alt alan adlarına ve preload listesine yayılmıyor.** Aynı alan adındaki başka siteleri etkileyebileceği için karar alan adı sahibine bırakıldı.

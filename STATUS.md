@@ -1,6 +1,8 @@
 # Durum
 
-Sürüm 1.2.0. Son güncelleme: 29 Aralık 2026.
+Sürüm 1.3.0. Son güncelleme: 29 Aralık 2026.
+
+1.3.0: 973 ilçenin koordinatı eklendi, mesafe araması her ilçede çalışıyor.
 
 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi (DECISIONS.md, madde 28–30).
 
@@ -22,8 +24,7 @@ Sürüm 1.2.0. Son güncelleme: 29 Aralık 2026.
 
 ## Açık işler
 
-- İlçe koordinatları: mesafe araması yalnız altı demo ilçesinde çalışıyor. Koordinatlı bir kaynak `import_districts` ile eklenmeli.
-- İlçe listesinin kaynağında lisans dosyası yok ve liste 2019 tarihli. Yayın öncesi kullanım izni ve güncellik doğrulanmalı.
+- İlçe adlarının alındığı depoda lisans dosyası yok. Yayın öncesi kullanım izni doğrulanmalı (NOTICE.md).
 - Yayın öncesi işletme bilgileri, kurallar ve kişisel veri metinlerinin yetkili kişi tarafından doğrulanması.
 - Docker hedeflerinin ve WebKit testlerinin ağ erişimi olan bir makinede bir kez çalıştırılması.
 
