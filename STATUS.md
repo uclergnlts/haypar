@@ -1,6 +1,8 @@
 # Durum
 
-Sürüm 1.3.0. Son güncelleme: 29 Aralık 2026.
+Sürüm 1.3.1. Son güncelleme: 29 Aralık 2026.
+
+1.3.1: güvenlik denetimi yapıldı, iki eksik düzeltildi (docs/GUVENLIK.md).
 
 1.3.0: 973 ilçenin koordinatı eklendi, mesafe araması her ilçede çalışıyor.
 

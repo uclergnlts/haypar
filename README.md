@@ -1,6 +1,6 @@
 # Mera
 
-Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.3.0, yerel teslim.
+Yetiştirici ile alıcıyı buluşturan canlı hayvan ilan pazarı. Sürüm 1.3.1, yerel teslim.
 
 Mera yalnız ilan yayınlar. Sitede ödeme alınmaz, kapora tutulmaz, kimlik ya da hayvan sağlığı doğrulanmaz.
 
@@ -142,4 +142,4 @@ ops              Caddy, giriş betiği, .env üretici
 docs/kanit       ekran görüntüleri ve hız ölçümü çıktısı
 ```
 
-Diğer belgeler: [NOTICE.md](NOTICE.md) veri kaynakları, [RELEASE.md](RELEASE.md) teslim raporu, [DECISIONS.md](DECISIONS.md) verilen kararlar, [STATUS.md](STATUS.md) aşama durumu.
+Diğer belgeler: [docs/GUVENLIK.md](docs/GUVENLIK.md) güvenlik denetimi, [NOTICE.md](NOTICE.md) veri kaynakları, [RELEASE.md](RELEASE.md) teslim raporu, [DECISIONS.md](DECISIONS.md) verilen kararlar, [STATUS.md](STATUS.md) aşama durumu.

@@ -489,6 +489,7 @@ class MediaTests(DemoTestCase):
         media = Media.objects.get(pk=response.json()["data"]["media_id"])
         for key in (media.private_key, media.source_key):
             self.assertRegex(key, r"^[0-9a-f]{32}$")  # rastgele ad
+        store.quarantine_path(media.source_key).write_bytes(b"\0\0\0\x18ftypmp42" + b"\0" * 64)  # video çözücüye kadar gitsin
         with mock.patch("apps.listings.media._run") as run:
             run.return_value = mock.Mock(returncode=1, stdout=b"")
             store.probe_video.__wrapped__ if hasattr(store.probe_video, "__wrapped__") else None

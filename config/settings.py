@@ -253,6 +253,8 @@ elif PUBLIC_ORIGIN.startswith("http"):
 RATE_LIMITS = {
     "login": (10, 15 * 60),
     "verify_mail": (3, 60 * 60),
+    "register": (10, 60 * 60),  # adres başına
+    "forgot": (10, 60 * 60),  # adres başına
     "message": (30, 60),
     "new_thread": (20, 24 * 60 * 60),
     "report": (10, 24 * 60 * 60),

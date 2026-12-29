@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| Sürüm | 1.3.0 (git etiketi `v1.3.0`). 1.1.0: 81 ilin 973 ilçesi eklendi. 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi. 1.3.0: ilçe koordinatları eklendi |
+| Sürüm | 1.3.1 (git etiketi `v1.3.1`). 1.1.0: 81 ilin 973 ilçesi eklendi. 1.2.0: arayüz ui-skills kurallarına göre gözden geçirildi. 1.3.0: ilçe koordinatları eklendi. 1.3.1: güvenlik denetimi, rapor `docs/GUVENLIK.md` |
 | Tarih | 29 Aralık 2026 |
 | Yayın kararı | **Yerel teslim.** Herkese açık dağıtım yapılmadı, yetki varsayılmadı |
 | Çalışan adres | http://localhost:8000 (yerel) |
@@ -19,9 +19,10 @@ Ortam: Linux x86_64, 4 çekirdek, Python 3.12.3, PostgreSQL 16.16, Django 5.2, C
 |---|---|---|---|---|
 | Birim ve PostgreSQL entegrasyon | `make local-test` (apps) | 131 | 0 | 0 |
 | Kabul K01–K20 | `make local-test` (tests.acceptance) | 25 | 0 | 0 |
+| Güvenlik denetimi | `make local-test` (tests.acceptance.test_guvenlik) | 28 | 0 | 0 |
 | Gerçek tarayıcı, Chromium | `make local-e2e E2E_BROWSERS=chromium` | 13 | 0 | 0 |
 | Gerçek tarayıcı, WebKit | `make local-e2e E2E_BROWSERS=webkit` | 0 | 0 | 13 |
-| **Toplam** | | **169** | **0** | **13** |
+| **Toplam** | | **197** | **0** | **13** |
 
 K01–K20 satırlarının her biri ayrı kimlikli testtir (`tests/acceptance/test_kabul.py`, sınıflar `K01`…`K20`). K02, K03, K04, K07, K10, K18, K19 ve K20 ayrıca gerçek tarayıcıda da denenir (`tests/e2e/test_tarayici.py`, `test_t_k…`). K18 üç ayrı tarayıcı oturumuyla (satıcı, alıcı, bağımsız moderatör) ve bir anonim ziyaretçiyle baştan sona çalışır.
 

@@ -157,8 +157,23 @@ def process_image(source, out_dir):
         raise MediaRejected("corrupt_image") from exc
 
 
+_DEMUXER = {"mp4": "mov", "webm": "matroska"}
+
+
+def _input_args(source):
+    """Çözücüyü dosyanın gerçek türüne sabitler ve yalnız yerel dosya okumaya izin verir.
+
+    Böylece video kılığındaki bir oynatma listesi başka dosyaları ya da ağ adreslerini okutamaz.
+    """
+    with open(source, "rb") as handle:
+        found = sniff(handle.read(16))
+    if found is None or found[0] != "video":
+        raise MediaRejected("corrupt_video")
+    return ["-protocol_whitelist", "file", "-f", _DEMUXER[found[1]], "-i", str(source)]
+
+
 def probe_video(source):
-    result = _run([settings.FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", str(source)], 30)
+    result = _run([settings.FFPROBE_BIN, "-v", "error", "-show_entries", "format=duration:stream=codec_type", "-of", "json", *_input_args(source)], 30)
     if result.returncode != 0:
         raise MediaRejected("corrupt_video")
     try:
@@ -178,13 +193,13 @@ def process_video(source, out_dir):
     out_dir.mkdir(parents=True, exist_ok=True)
     video, poster = out_dir / "video.mp4", out_dir / "poster.jpg"
     encode = _run([
-        settings.FFMPEG_BIN, "-nostdin", "-y", "-v", "error", "-i", str(source), "-an", "-sn", "-map_metadata", "-1",
+        settings.FFMPEG_BIN, "-nostdin", "-y", "-v", "error", *_input_args(source), "-an", "-sn", "-map_metadata", "-1",
         "-vf", "scale=-2:'min(720,ih)'", "-c:v", "libx264", "-preset", "veryfast", "-crf", "26", "-pix_fmt", "yuv420p",
         "-movflags", "+faststart", "-t", str(settings.MAX_VIDEO_SECONDS), str(video),
     ])  # fmt: skip
     if encode.returncode != 0 or not video.exists():
         raise MediaRejected("encode_failed")
-    still = _run([settings.FFMPEG_BIN, "-nostdin", "-y", "-v", "error", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", str(poster)], 60)
+    still = _run([settings.FFMPEG_BIN, "-nostdin", "-y", "-v", "error", "-protocol_whitelist", "file", "-f", "mov", "-i", str(video), "-frames:v", "1", "-vf", "scale=960:-2", str(poster)], 60)
     if still.returncode != 0 or not poster.exists():
         raise MediaRejected("poster_failed")
     return video.stat().st_size + poster.stat().st_size, int(duration * 1000)

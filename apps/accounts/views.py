@@ -6,6 +6,7 @@ from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods, require_POST
 
+from apps.core import ratelimit
 from apps.core.auth import login_required
 from apps.core.errors import FieldErrors
 from apps.core.forms import apply_errors, invalid
@@ -28,6 +29,7 @@ def register(request):
         return render(request, "accounts/register.html", {**context, "form": form})
     if not form.is_valid():
         return invalid(request, form, "accounts/register.html", context)
+    ratelimit.hit("register", f"ip:{ratelimit.client_ip(request)}")
     mail_error = None
     try:
         user = services.register(form.cleaned_data, next_path)
@@ -110,6 +112,7 @@ def forgot(request):
         return render(request, "accounts/forgot.html", {"form": form})
     if not form.is_valid():
         return invalid(request, form, "accounts/forgot.html")
+    ratelimit.hit("forgot", f"ip:{ratelimit.client_ip(request)}")
     mail_error = None
     try:
         services.request_reset(form.cleaned_data["email"])
